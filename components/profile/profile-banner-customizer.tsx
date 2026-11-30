@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import {
   X,
-  Sparkles,
   Image as ImageIcon,
   Video,
   Upload,
@@ -113,23 +112,26 @@ export function ProfileBannerCustomizer({
 
   return (
     <div
-      className="fixed inset-0 z-[150] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-[150] flex items-center justify-center bg-black/75 p-4"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl border border-slate-700 bg-[#0B1120] p-4 sm:p-6 shadow-2xl text-white custom-scrollbar"
+        role="dialog"
+        aria-modal="true"
+        className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-border bg-card p-4 text-card-foreground shadow-2xl sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* HEADER */}
-        <div className="flex items-center justify-between border-b border-slate-800 pb-3 sm:pb-4">
-          <div className="flex items-center gap-2.5 sm:gap-3">
-            <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 shrink-0">
-              <Sparkles size={18} />
+        <div className="flex items-center justify-between border-b border-border pb-3 sm:pb-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-secondary text-primary">
+              <Sliders size={18} />
             </div>
             <div>
-              <h3 className="text-base sm:text-lg font-bold">Kustomisasi Background</h3>
-              <p className="text-[11px] sm:text-xs text-slate-400">
-                Pilih foto biasa atau live video/animasi bergerak gaya TikTok.
+              <h3 className="text-base font-bold text-foreground sm:text-lg">
+                Kustomisasi Background
+              </h3>
+              <p className="text-xs text-muted-foreground">
+                Pilih latar preset atau unggah gambar/video sendiri.
               </p>
             </div>
           </div>
@@ -137,38 +139,37 @@ export function ProfileBannerCustomizer({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl p-1.5 sm:p-2 text-slate-400 hover:bg-slate-800 hover:text-white transition"
+            aria-label="Tutup"
+            className="flex h-11 w-11 items-center justify-center rounded-md border border-border bg-secondary text-foreground transition hover:bg-accent"
           >
             <X size={18} />
           </button>
         </div>
 
-        {/* LIVE PREVIEW BANNER */}
-        <div className="my-4 sm:my-5 overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-950 shadow-inner">
-          <div className="flex items-center justify-between px-3 py-1.5 bg-slate-900 border-b border-slate-800 text-[10px] sm:text-[11px] text-slate-400">
-            <span className="flex items-center gap-1.5 font-medium">
-              <Eye size={12} className="text-cyan-400" />
-              Preview Tampilan Profil
+        <div className="my-4 overflow-hidden rounded-md border border-border bg-background sm:my-5">
+          <div className="flex items-center justify-between border-b border-border bg-secondary px-3 py-1.5 text-xs text-muted-foreground">
+            <span className="flex items-center gap-1.5 font-medium text-foreground">
+              <Eye size={13} className="text-primary" />
+              <span>Preview Tampilan Profil</span>
             </span>
-            <span>{localConfig.enabled ? "Aktif" : "Dinonaktifkan"}</span>
+            <span>{localConfig.enabled ? "Aktif" : "Nonaktif"}</span>
           </div>
 
           <div className="relative">
-            <ProfileBannerView config={localConfig} className="h-28 sm:h-32 w-full" />
+            <ProfileBannerView config={localConfig} className="h-28 w-full sm:h-32" />
             {!localConfig.enabled && (
-              <div className="h-28 sm:h-32 flex items-center justify-center bg-slate-900 text-xs text-slate-500">
-                Background dinonaktifkan (polos)
+              <div className="flex h-28 items-center justify-center bg-secondary text-xs text-muted-foreground sm:h-32">
+                Background dinonaktifkan
               </div>
             )}
           </div>
         </div>
 
-        {/* MASTER ON/OFF TOGGLE */}
-        <div className="mb-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+        <div className="mb-4 flex items-center justify-between rounded-md border border-border bg-secondary p-3">
           <div>
-            <p className="text-xs font-semibold text-slate-200">Tampilkan Background</p>
-            <p className="text-[11px] text-slate-400">
-              Nyalakan atau matikan sampul banner di kartu profil.
+            <p className="text-xs font-semibold text-foreground">Tampilkan Background</p>
+            <p className="text-[11px] text-muted-foreground">
+              Aktifkan atau matikan sampul di kartu profil.
             </p>
           </div>
 
@@ -176,27 +177,26 @@ export function ProfileBannerCustomizer({
             type="checkbox"
             checked={localConfig.enabled}
             onChange={(e) => handleToggleEnabled(e.target.checked)}
-            className="h-5 w-5 accent-cyan-500 cursor-pointer"
+            aria-label="Tampilkan background profil"
+            className="h-5 w-5 cursor-pointer accent-[var(--primary)]"
           />
         </div>
 
-        {/* TABS: [🔴 LIVE ANIMATED TIKTOK] vs [📷 FOTO BIASA] */}
-        <div className="grid grid-cols-2 gap-2 rounded-2xl border border-slate-800 bg-[#060A14] p-1.5 mb-4">
+        <div className="mb-4 grid grid-cols-2 gap-2 rounded-md border border-border bg-secondary p-1.5">
           <button
             type="button"
             onClick={() => {
               setActiveTab("live");
               setLocalConfig((prev) => ({ ...prev, mode: "live" }));
             }}
-            className={`flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-semibold transition ${
+            className={`flex min-h-[40px] items-center justify-center gap-2 rounded-sm py-2 text-xs font-semibold transition ${
               activeTab === "live"
-                ? "bg-gradient-to-r from-red-500/20 to-pink-500/20 text-pink-300 border border-pink-500/40 shadow-sm"
-                : "text-slate-400 hover:text-white"
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            <span className="h-2 w-2 rounded-full bg-red-500 animate-ping" />
             <Video size={15} />
-            <span>Live Video / Animasi</span>
+            <span>Animasi</span>
           </button>
 
           <button
@@ -205,26 +205,23 @@ export function ProfileBannerCustomizer({
               setActiveTab("image");
               setLocalConfig((prev) => ({ ...prev, mode: "image" }));
             }}
-            className={`flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-semibold transition ${
+            className={`flex min-h-[40px] items-center justify-center gap-2 rounded-sm py-2 text-xs font-semibold transition ${
               activeTab === "image"
-                ? "bg-gradient-to-r from-cyan-500/20 to-blue-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm"
-                : "text-slate-400 hover:text-white"
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <ImageIcon size={15} />
-            <span>Foto Biasa Estetik</span>
+            <span>Gambar Statis</span>
           </button>
         </div>
 
-        {/* PRESET GRID */}
-        <div className="space-y-2 mb-4">
-          <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-            {activeTab === "live"
-              ? "Pilih Efek Live Animasi (TikTok Style)"
-              : "Pilih Wallpaper Foto Biasa"}
+        <div className="mb-4 space-y-2">
+          <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            {activeTab === "live" ? "Pilih Preset Animasi" : "Pilih Preset Gambar"}
           </label>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[180px] overflow-y-auto pr-1">
+          <div className="grid max-h-[180px] grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
             {presetsForTab.map((preset) => {
               const isSelected =
                 localConfig.presetId === preset.id && !localConfig.customUrl;
@@ -233,27 +230,27 @@ export function ProfileBannerCustomizer({
                   key={preset.id}
                   type="button"
                   onClick={() => handleSelectPreset(preset.id)}
-                  className={`flex items-center justify-between rounded-xl border p-2.5 text-left transition ${
+                  className={`flex items-center justify-between rounded-md border p-2.5 text-left transition ${
                     isSelected
-                      ? "border-cyan-500 bg-cyan-500/15 text-white ring-1 ring-cyan-500"
-                      : "border-slate-800 bg-slate-900/50 text-slate-300 hover:border-slate-700 hover:bg-slate-900"
+                      ? "border-primary bg-secondary text-foreground"
+                      : "border-border bg-background text-muted-foreground hover:bg-accent"
                   }`}
                 >
                   <div className="min-w-0 pr-2">
                     <div className="flex items-center gap-1.5">
                       <span
-                        className="h-2.5 w-2.5 rounded-full shrink-0"
+                        className="h-2.5 w-2.5 shrink-0 rounded-full"
                         style={{ backgroundColor: preset.accentColor }}
                       />
-                      <p className="text-xs font-semibold truncate">{preset.name}</p>
+                      <p className="truncate text-xs font-semibold text-foreground">{preset.name}</p>
                     </div>
-                    <p className="text-[10px] text-slate-400 line-clamp-1 mt-0.5">
+                    <p className="mt-0.5 line-clamp-1 text-[11px] text-muted-foreground">
                       {preset.description}
                     </p>
                   </div>
 
                   {isSelected && (
-                    <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-500 text-white">
+                    <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
                       <Check size={12} strokeWidth={3} />
                     </div>
                   )}
@@ -263,18 +260,17 @@ export function ProfileBannerCustomizer({
           </div>
         </div>
 
-        {/* UPLOAD CUSTOM FILE (Foto / Video Sendiri) */}
-        <div className="rounded-2xl border border-slate-800 bg-[#060A14] p-3 mb-4">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-slate-300">
+        <div className="mb-4 rounded-md border border-border bg-secondary p-3">
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-xs font-semibold text-foreground">
               Upload Background Sendiri
             </span>
-            <span className="text-[10px] text-slate-500">
-              Mendukung MP4, WebM, GIF, JPG, PNG
+            <span className="text-[11px] text-muted-foreground">
+              MP4, WebM, GIF, JPG, PNG
             </span>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-2">
+          <div className="flex flex-col items-center gap-2 sm:flex-row">
             <input
               type="file"
               accept="image/*,video/mp4,video/webm"
@@ -282,31 +278,28 @@ export function ProfileBannerCustomizer({
                 const file = e.target.files?.[0];
                 if (file) handleCustomFileUpload(file);
               }}
-              className="text-xs text-slate-400 file:mr-2 file:rounded-lg file:border file:border-slate-700 file:bg-slate-800 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-slate-200 hover:file:bg-slate-700 w-full cursor-pointer"
+              className="w-full cursor-pointer text-xs text-muted-foreground file:mr-2 file:rounded-sm file:border file:border-border file:bg-card file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-foreground hover:file:bg-accent"
             />
             {uploading && (
-              <span className="text-xs text-cyan-400 shrink-0 animate-pulse">
-                Mengunggah...
-              </span>
+              <span className="shrink-0 text-xs text-primary">Mengunggah...</span>
             )}
           </div>
         </div>
 
-        {/* FOOTER ACTIONS */}
-        <div className="flex items-center justify-between border-t border-slate-800 pt-4">
+        <div className="flex items-center justify-between border-t border-border pt-4">
           <button
             type="button"
             onClick={handleResetToDefault}
-            className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 transition"
+            className="flex min-h-[40px] items-center gap-1.5 text-xs text-muted-foreground transition hover:text-foreground"
           >
-            <RotateCcw size={12} />
+            <RotateCcw size={13} />
             <span>Reset Bawaan</span>
           </button>
 
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-2 text-xs font-semibold text-white shadow-lg hover:brightness-110 transition active:scale-95"
+            className="min-h-[44px] rounded-md bg-primary px-5 py-2 text-xs font-semibold text-primary-foreground transition hover:opacity-95"
           >
             Selesai
           </button>

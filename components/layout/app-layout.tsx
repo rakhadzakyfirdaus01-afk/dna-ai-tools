@@ -34,7 +34,7 @@ export default function AppLayout({
   // Jika di halaman AI Assistant, tampilkan secara penuh ala ChatGPT (tanpa double sidebar/navbar)
   if (pathname === "/ai-assistant") {
     return (
-      <div className="h-screen w-screen overflow-hidden bg-[#212121] text-foreground">
+      <div className="h-screen w-screen overflow-hidden bg-background text-foreground">
         {children}
         <AppDownloadModal
           isOpen={downloadModalOpen}

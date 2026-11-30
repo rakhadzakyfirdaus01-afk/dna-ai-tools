@@ -8,7 +8,7 @@ import {
   Copy,
   Trash2,
   Download,
-  WandSparkles,
+  Sliders,
 } from "lucide-react";
 import { toast } from "sonner";
 import { addNotification } from "@/components/notifications/notification-store";
@@ -654,7 +654,7 @@ export default function DocumentPage() {
               "",
               ...splitFiles.map(
                 (item) =>
-                  `${item.fileName} — ${item.recordCount} record`
+                  `${item.fileName} (${item.recordCount} record)`
               ),
             ].join("\n")
           : result;
@@ -681,492 +681,282 @@ export default function DocumentPage() {
 
   return (
     <div className="space-y-5 lg:space-y-8">
-
-      {/* HEADER */}
-
-      <div className="rounded-2xl bg-gradient-to-r from-cyan-600 via-sky-600 to-blue-700 p-5 shadow-xl lg:rounded-3xl lg:p-8">
-
+      <div className="rounded-lg border border-border bg-card p-5 lg:p-8">
         <div className="flex items-start gap-3 lg:items-center lg:gap-4">
-
-          <div className="rounded-xl bg-white/10 p-2.5 backdrop-blur lg:rounded-2xl lg:p-3">
-
-            <FileText
-              size={26}
-              className="text-white"
-            />
-
+          <div className="rounded-md border border-border bg-secondary p-2.5 text-primary lg:p-3">
+            <FileText size={24} aria-hidden="true" />
           </div>
-
           <div>
-
-            <h1 className="text-2xl font-bold text-white lg:text-4xl">
+            <h1 className="text-2xl font-bold text-foreground lg:text-3xl">
               {t.aiDocumentTitle}
             </h1>
-
-            <p className="mt-2 text-sm text-white/80 lg:text-base">
+            <p className="mt-1.5 text-sm text-muted-foreground lg:text-base">
               {t.aiDocumentDescription}
             </p>
-
           </div>
-
         </div>
-
       </div>
 
-      {/* CONTENT */}
-
       <div className="grid gap-4 lg:gap-6 xl:grid-cols-2">
-
-        {/* INPUT */}
-
-        <div className="rounded-2xl border border-slate-800 bg-[#111827] p-4 shadow-xl lg:rounded-3xl lg:p-6">
-
-          {/* MODE */}
-
+        <div className="rounded-lg border border-border bg-card p-4 lg:p-6">
           <div className="mb-4">
-
             <label
               htmlFor="document-mode"
-              className="mb-2 block text-sm font-medium text-white"
+              className="mb-2 block text-sm font-medium text-foreground"
             >
-              Mode AI Document
+              Mode Dokumen AI
             </label>
 
             <select
               id="document-mode"
-              value={
-                documentMode
-              }
+              value={documentMode}
               onChange={(e) =>
-                setDocumentMode(
-                  e.target
-                    .value as DocumentMode
-                )
+                setDocumentMode(e.target.value as DocumentMode)
               }
-              className="w-full rounded-xl border border-slate-700 bg-slate-900 p-3 text-white outline-none focus:border-cyan-500 lg:rounded-2xl lg:p-4"
+              className="min-h-[44px] w-full rounded-md border border-border bg-input p-3 text-foreground outline-none focus:border-primary"
             >
-
-              <option value="analyze">
-                Analisis Dokumen
-              </option>
-
-              <option value="create">
-                Buat Dokumen
-              </option>
-
-              <option value="transform">
-                Olah Dokumen
-              </option>
-
+              <option value="analyze">Analisis Dokumen</option>
+              <option value="create">Buat Dokumen</option>
+              <option value="transform">Olah Dokumen</option>
             </select>
-
           </div>
 
-          {/* UPLOAD */}
-
-          {documentMode !==
-            "create" && (
-            <label className="mb-4 flex h-36 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-700 bg-slate-900 transition hover:border-cyan-500 lg:mb-5 lg:h-44 lg:rounded-2xl">
-
-              <Upload
-                size={34}
-                className="mb-3 text-cyan-400"
-              />
-
-              <p className="font-semibold text-white">
-                {documentMode ===
-                "transform"
+          {documentMode !== "create" && (
+            <label className="mb-4 flex h-36 cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-border bg-secondary transition hover:border-primary lg:mb-5 lg:h-44">
+              <Upload size={30} className="mb-2.5 text-primary" aria-hidden="true" />
+              <p className="font-semibold text-foreground">
+                {documentMode === "transform"
                   ? "Upload dokumen yang ingin diolah"
                   : t.uploadDocument}
               </p>
-
-              <p className="mt-2 text-sm text-slate-400">
+              <p className="mt-1.5 text-sm text-muted-foreground">
                 PDF, Word, Excel, TXT
               </p>
-
               {file && (
-                <p className="mt-4 break-all text-center text-sm text-cyan-400">
+                <p className="mt-3 break-all text-center font-mono text-xs text-primary">
                   {file.name}
                 </p>
               )}
-
               <input
                 hidden
                 type="file"
                 accept=".pdf,.doc,.docx,.txt,.xls,.xlsx"
                 onChange={(e) => {
-                  setFile(
-                    e.target.files?.[0] ??
-                      null
-                  );
+                  setFile(e.target.files?.[0] ?? null);
                 }}
               />
-
             </label>
           )}
 
-          {/* PROMPT */}
-
           <textarea
             value={prompt}
-            onChange={(e) =>
-              setPrompt(
-                e.target.value
-              )
-            }
+            onChange={(e) => setPrompt(e.target.value)}
+            aria-label="Instruksi dokumen"
             placeholder={
-              documentMode ===
-              "analyze"
+              documentMode === "analyze"
                 ? t.askAboutDocument
-                : documentMode ===
-                    "create"
-                  ? "Contoh: Buatkan surat izin tidak masuk sekolah karena sakit..."
-                  : "Contoh: Sortir data berdasarkan kota Sidoarjo, hanya READY, orientasi POTRAIT, lalu urutkan ukuran dari terbesar ke terkecil."
+                : documentMode === "create"
+                ? "Contoh: Buatkan surat keterangan resmi..."
+                : "Contoh: Sortir data berdasarkan kota, lalu urutkan ukuran."
             }
-            className="h-44 w-full resize-none rounded-xl border border-slate-700 bg-slate-900 p-4 text-white outline-none focus:border-cyan-500 lg:h-52 lg:rounded-2xl lg:p-5"
+            className="h-44 w-full resize-none rounded-md border border-border bg-input p-4 text-foreground outline-none focus:border-primary lg:h-52 lg:p-5"
           />
 
-          {/* OUTPUT FORMAT */}
-
-          {documentMode !==
-            "analyze" && (
+          {documentMode !== "analyze" && (
             <div className="mt-4">
-
               <label
                 htmlFor="document-type"
-                className="mb-2 block text-sm font-medium text-white"
+                className="mb-2 block text-sm font-medium text-foreground"
               >
                 Format Output
               </label>
 
               <select
                 id="document-type"
-                value={
-                  documentType
-                }
+                value={documentType}
                 onChange={(e) =>
-                  setDocumentType(
-                    e.target
-                      .value as DocumentType
-                  )
+                  setDocumentType(e.target.value as DocumentType)
                 }
-                className="w-full rounded-xl border border-slate-700 bg-slate-900 p-3 text-white outline-none focus:border-cyan-500 lg:rounded-2xl lg:p-4"
+                className="min-h-[44px] w-full rounded-md border border-border bg-input p-3 text-foreground outline-none focus:border-primary"
               >
-
-                <option value="pdf">
-                  PDF
-                </option>
-
-                <option value="word">
-                  Word
-                </option>
-
-                <option value="excel">
-                  Excel
-                </option>
-
+                <option value="pdf">PDF</option>
+                <option value="word">Word</option>
+                <option value="excel">Excel</option>
               </select>
-
             </div>
           )}
 
-          {/* BUTTONS */}
-
           <div className="mt-4 flex flex-col gap-3 lg:mt-5 lg:flex-row">
-
-            {/* ANALYZE */}
-
-            {documentMode ===
-              "analyze" && (
+            {documentMode === "analyze" && (
               <button
-                onClick={
-                  analyze
-                }
-                disabled={
-                  loading ||
-                  !file
-                }
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 font-medium text-white transition hover:bg-cyan-600 disabled:cursor-not-allowed disabled:opacity-50 lg:w-auto lg:rounded-2xl lg:px-6"
+                type="button"
+                onClick={analyze}
+                disabled={loading || !file}
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 font-semibold text-primary-foreground transition hover:opacity-95 disabled:opacity-50 lg:w-auto lg:px-6"
               >
-
-                <Play
-                  size={18}
-                />
-
-                {loading
-                  ? t.analyzing
-                  : t.analyze}
-
+                <Play size={16} />
+                <span>{loading ? t.analyzing : t.analyze}</span>
               </button>
             )}
 
-            {/* CREATE */}
-
-            {documentMode ===
-              "create" && (
+            {documentMode === "create" && (
               <button
-                onClick={
-                  createDocument
-                }
-                disabled={
-                  loading ||
-                  !prompt.trim()
-                }
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-purple-500 px-5 py-3 font-medium text-white transition hover:bg-purple-600 disabled:cursor-not-allowed disabled:opacity-50 lg:w-auto lg:rounded-2xl lg:px-6"
+                type="button"
+                onClick={createDocument}
+                disabled={loading || !prompt.trim()}
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 font-semibold text-primary-foreground transition hover:opacity-95 disabled:opacity-50 lg:w-auto lg:px-6"
               >
-
-                <Download
-                  size={18}
-                />
-
-                {loading
-                  ? "Membuat..."
-                  : "Buat Dokumen"}
-
+                <Download size={16} />
+                <span>{loading ? "Membuat..." : "Buat Dokumen"}</span>
               </button>
             )}
 
-            {/* TRANSFORM */}
-
-            {documentMode ===
-              "transform" && (
+            {documentMode === "transform" && (
               <button
-                onClick={
-                  transformDocument
-                }
-                disabled={
-                  loading ||
-                  !file ||
-                  !prompt.trim()
-                }
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 font-medium text-white transition hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-50 lg:w-auto lg:rounded-2xl lg:px-6"
+                type="button"
+                onClick={transformDocument}
+                disabled={loading || !file || !prompt.trim()}
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 font-semibold text-primary-foreground transition hover:opacity-95 disabled:opacity-50 lg:w-auto lg:px-6"
               >
-
-                <WandSparkles
-                  size={18}
-                />
-
-                {loading
-                  ? "Mengolah..."
-                  : "Olah & Buat Dokumen"}
-
+                <Sliders size={16} />
+                <span>{loading ? "Mengolah..." : "Olah & Buat Dokumen"}</span>
               </button>
             )}
-
-            {/* CLEAR */}
 
             <button
-              onClick={
-                clearAll
-              }
-              disabled={
-                !file &&
-                !prompt &&
-                !result &&
-                splitFiles.length === 0
-              }
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-500 px-5 py-3 font-medium text-white transition hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50 lg:w-auto lg:rounded-2xl lg:px-6"
+              type="button"
+              onClick={clearAll}
+              disabled={!file && !prompt && !result && splitFiles.length === 0}
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border border-border bg-secondary px-5 py-2.5 font-semibold text-foreground transition hover:bg-accent disabled:opacity-50 lg:w-auto lg:px-6"
             >
-
-              <Trash2
-                size={18}
-              />
-
-              {t.clear}
-
+              <Trash2 size={16} />
+              <span>{t.clear}</span>
             </button>
-
           </div>
-
         </div>
 
-        {/* RESULT */}
-
-        <div className="rounded-2xl border border-slate-800 bg-[#111827] p-4 shadow-xl lg:rounded-3xl lg:p-6">
-
+        <div className="rounded-lg border border-border bg-card p-4 lg:p-6">
           <div className="mb-5 flex items-center justify-between gap-3">
-            <h2 className="text-lg font-semibold text-white">
-              Hasil
-            </h2>
+            <h2 className="text-lg font-semibold text-foreground">Hasil</h2>
 
             <button
-              onClick={
-                copyResult
-              }
-              disabled={
-                !result &&
-                splitFiles.length === 0
-              }
-              title={
-                t.copied
-              }
-              className="rounded-xl border border-slate-700 bg-slate-900 p-2.5 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 lg:rounded-2xl lg:p-3"
+              type="button"
+              onClick={copyResult}
+              disabled={!result && splitFiles.length === 0}
+              title={t.copied}
+              aria-label={t.copied}
+              className="flex h-11 w-11 items-center justify-center rounded-md border border-border bg-secondary text-foreground transition hover:bg-accent disabled:opacity-50"
             >
-              <Copy
-                size={18}
-              />
+              <Copy size={18} />
             </button>
           </div>
 
-          {splitSummary &&
-          splitFiles.length > 0 ? (
+          {splitSummary && splitFiles.length > 0 ? (
             <div className="space-y-4">
-
               <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-                <div className="rounded-xl border border-slate-700 bg-slate-900 p-4">
-                  <p className="text-xs text-slate-400">
-                    Record sumber
-                  </p>
-                  <p className="mt-1 text-xl font-bold text-white">
-                    {
-                      splitSummary.originalRecords
-                    }
+                <div className="rounded-md border border-border bg-secondary p-4">
+                  <p className="text-xs text-muted-foreground">Record sumber</p>
+                  <p className="mt-1 text-xl font-bold text-foreground">
+                    {splitSummary.originalRecords}
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-slate-700 bg-slate-900 p-4">
-                  <p className="text-xs text-slate-400">
-                    Record hasil
-                  </p>
-                  <p className="mt-1 text-xl font-bold text-emerald-400">
-                    {
-                      splitSummary.resultRecords
-                    }
+                <div className="rounded-md border border-border bg-secondary p-4">
+                  <p className="text-xs text-muted-foreground">Record hasil</p>
+                  <p className="mt-1 text-xl font-bold text-foreground">
+                    {splitSummary.resultRecords}
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-slate-700 bg-slate-900 p-4">
-                  <p className="text-xs text-slate-400">
-                    Jumlah file
-                  </p>
-                  <p className="mt-1 text-xl font-bold text-white">
-                    {
-                      splitSummary.fileCount
-                    }
+                <div className="rounded-md border border-border bg-secondary p-4">
+                  <p className="text-xs text-muted-foreground">Jumlah file</p>
+                  <p className="mt-1 text-xl font-bold text-foreground">
+                    {splitSummary.fileCount}
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-slate-700 bg-slate-900 p-4">
-                  <p className="text-xs text-slate-400">
-                    Berdasarkan
-                  </p>
-                  <p className="mt-1 truncate text-xl font-bold text-cyan-400">
-                    {
-                      splitSummary.splitColumn
-                    }
+                <div className="rounded-md border border-border bg-secondary p-4">
+                  <p className="text-xs text-muted-foreground">Berdasarkan</p>
+                  <p className="mt-1 truncate text-xl font-bold text-primary">
+                    {splitSummary.splitColumn}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-900/60 bg-emerald-950/30 p-4">
+              <div className="flex items-center justify-between gap-3 rounded-md border border-border bg-secondary p-4">
                 <div>
-                  <p className="font-semibold text-emerald-400">
-                    Pemisahan berhasil
-                  </p>
-                  <p className="mt-1 text-sm text-slate-400">
+                  <p className="font-semibold text-foreground">Pemisahan berhasil</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
                     Semua record sumber tetap dipertahankan.
                   </p>
                 </div>
 
-                <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-400">
+                <span className="rounded-sm border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground">
                   VALID
                 </span>
               </div>
 
               <button
-                onClick={
-                  downloadAllSplitFiles
-                }
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 font-semibold text-white transition hover:bg-cyan-600 lg:rounded-2xl"
+                type="button"
+                onClick={downloadAllSplitFiles}
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 font-semibold text-primary-foreground transition hover:opacity-95"
               >
-                <Download
-                  size={18}
-                />
-                Download Semua File
+                <Download size={18} />
+                <span>Download Semua File</span>
               </button>
 
-              <div className="h-[250px] space-y-2 overflow-auto rounded-xl border border-slate-700 bg-slate-900 p-3 lg:h-[390px] lg:rounded-2xl lg:p-4">
-                {splitFiles.map(
-                  (
-                    item,
-                    index
-                  ) => (
-                    <div
-                      key={`${item.fileName}-${index}`}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#111827] p-3"
-                    >
-                      <div className="min-w-0">
-                        <p className="truncate font-medium text-white">
-                          {item.fileName}
-                        </p>
-
-                        <p className="mt-1 text-xs text-slate-400">
-                          {
-                            item.recordCount
-                          }{" "}
-                          record
-                        </p>
-                      </div>
-
-                      <button
-                        onClick={() =>
-                          downloadSplitFile(
-                            item
-                          )
-                        }
-                        className="flex shrink-0 items-center gap-2 rounded-lg bg-emerald-500 px-3 py-2 text-sm font-medium text-white transition hover:bg-emerald-600"
-                      >
-                        <Download
-                          size={16}
-                        />
-                        Download
-                      </button>
+              <div className="h-[250px] space-y-2 overflow-auto rounded-md border border-border bg-secondary p-3 lg:h-[390px] lg:p-4">
+                {splitFiles.map((item, index) => (
+                  <div
+                    key={`${item.fileName}-${index}`}
+                    className="flex items-center justify-between gap-3 rounded-md border border-border bg-card p-3"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate font-medium text-foreground">
+                        {item.fileName}
+                      </p>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {item.recordCount} record
+                      </p>
                     </div>
-                  )
-                )}
-              </div>
 
+                    <button
+                      type="button"
+                      onClick={() => downloadSplitFile(item)}
+                      className="flex min-h-[40px] shrink-0 items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground transition hover:opacity-95"
+                    >
+                      <Download size={15} />
+                      <span>Download</span>
+                    </button>
+                  </div>
+                ))}
+              </div>
             </div>
           ) : result ? (
-
-            <div className="h-[320px] overflow-auto rounded-xl border border-slate-700 bg-slate-900 p-5 lg:h-[500px] lg:rounded-2xl">
-              <pre className="whitespace-pre-wrap break-words text-sm leading-7 text-slate-300">
+            <div className="h-[320px] overflow-auto rounded-md border border-border bg-secondary p-5 lg:h-[500px]">
+              <pre className="whitespace-pre-wrap break-words text-sm leading-7 text-foreground">
                 {result}
               </pre>
             </div>
-
           ) : (
-
-            <div className="flex h-[320px] items-center justify-center rounded-xl border-2 border-dashed border-slate-700 bg-slate-900 lg:h-[500px] lg:rounded-2xl">
-              <div className="text-center">
-                <FileText
-                  size={64}
-                  className="mx-auto mb-5 text-slate-600"
-                />
-
-                <h2 className="text-2xl font-bold text-white">
+            <div className="flex h-[320px] items-center justify-center rounded-md border border-dashed border-border bg-secondary lg:h-[500px]">
+              <div className="px-4 text-center">
+                <FileText size={48} className="mx-auto mb-4 text-muted-foreground" aria-hidden="true" />
+                <h2 className="text-xl font-bold text-foreground">
                   {t.aiDocumentAnalyzer}
                 </h2>
-
-                <p className="mt-3 text-slate-400">
-                  {documentMode ===
-                    "analyze"
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {documentMode === "analyze"
                     ? t.uploadDocumentToAnalyze
-                    : documentMode ===
-                        "create"
-                      ? "Tulis instruksi untuk membuat dokumen."
-                      : "Upload dokumen dan tulis instruksi pengolahannya."}
+                    : documentMode === "create"
+                    ? "Tulis instruksi untuk membuat dokumen."
+                    : "Upload dokumen dan tulis instruksi pengolahannya."}
                 </p>
               </div>
             </div>
-
           )}
-
-
         </div>
-
       </div>
-
     </div>
   );
 }

@@ -9,7 +9,6 @@ import {
   Download,
   Loader2,
   Palette,
-  Sparkles,
   Plus,
   PanelLeft,
   PanelLeftClose,
@@ -24,7 +23,8 @@ import {
   Upload,
   RefreshCw,
   SplitSquareVertical,
-  Wand2,
+  Paperclip,
+  Camera,
 } from "lucide-react";
 import { useLanguage } from "@/components/shared/language-provider";
 import {
@@ -59,11 +59,11 @@ export const DESIGN_CATEGORIES: {
   icon: string;
   badgeColor: string;
 }[] = [
-  { id: "all", labelId: "Semua", labelEn: "All", icon: "🎨", badgeColor: "bg-slate-800 text-slate-300 border-slate-700" },
-  { id: "poster", labelId: "Poster & Iklan", labelEn: "Poster & Ads", icon: "📢", badgeColor: "bg-pink-500/10 text-pink-300 border-pink-500/30" },
-  { id: "social", labelId: "Social Media", labelEn: "Social Media", icon: "📱", badgeColor: "bg-purple-500/10 text-purple-300 border-purple-500/30" },
-  { id: "logo", labelId: "Logo & Banner", labelEn: "Logo & Banner", icon: "✨", badgeColor: "bg-amber-500/10 text-amber-300 border-amber-500/30" },
-  { id: "general", labelId: "Umum", labelEn: "General", icon: "📁", badgeColor: "bg-blue-500/10 text-blue-300 border-blue-500/30" },
+  { id: "all", labelId: "Semua", labelEn: "All", icon: "", badgeColor: "bg-secondary text-foreground border-border" },
+  { id: "poster", labelId: "Poster & Iklan", labelEn: "Poster & Ads", icon: "", badgeColor: "bg-primary/10 text-primary border-primary/30" },
+  { id: "social", labelId: "Social Media", labelEn: "Social Media", icon: "", badgeColor: "bg-secondary text-foreground border-border" },
+  { id: "logo", labelId: "Logo & Banner", labelEn: "Logo & Banner", icon: "", badgeColor: "bg-secondary text-foreground border-border" },
+  { id: "general", labelId: "Umum", labelEn: "General", icon: "", badgeColor: "bg-secondary text-muted-foreground border-border" },
 ];
 
 export type StudioCategory = "all" | "product" | "portrait" | "creative" | "general";
@@ -89,11 +89,11 @@ export const STUDIO_CATEGORIES: {
   icon: string;
   badgeColor: string;
 }[] = [
-  { id: "all", labelId: "Semua", labelEn: "All", icon: "✂️", badgeColor: "bg-slate-800 text-slate-300 border-slate-700" },
-  { id: "product", labelId: "Produk", labelEn: "Product", icon: "🛍️", badgeColor: "bg-pink-500/10 text-pink-300 border-pink-500/30" },
-  { id: "portrait", labelId: "Potret", labelEn: "Portrait", icon: "👤", badgeColor: "bg-purple-500/10 text-purple-300 border-purple-500/30" },
-  { id: "creative", labelId: "Bunga & Flora", labelEn: "Flora & Art", icon: "🌸", badgeColor: "bg-emerald-500/10 text-emerald-300 border-emerald-500/30" },
-  { id: "general", labelId: "Umum", labelEn: "General", icon: "📁", badgeColor: "bg-blue-500/10 text-blue-300 border-blue-500/30" },
+  { id: "all", labelId: "Semua", labelEn: "All", icon: "", badgeColor: "bg-secondary text-foreground border-border" },
+  { id: "product", labelId: "Produk", labelEn: "Product", icon: "", badgeColor: "bg-primary/10 text-primary border-primary/30" },
+  { id: "portrait", labelId: "Potret", labelEn: "Portrait", icon: "", badgeColor: "bg-secondary text-foreground border-border" },
+  { id: "creative", labelId: "Bunga & Flora", labelEn: "Flora & Art", icon: "", badgeColor: "bg-secondary text-foreground border-border" },
+  { id: "general", labelId: "Umum", labelEn: "General", icon: "", badgeColor: "bg-secondary text-muted-foreground border-border" },
 ];
 
 const DESIGN_SESSIONS_STORAGE_KEY = "dna_ai_design_sessions_v1";
@@ -1639,15 +1639,15 @@ function AIDesignContent() {
   }
 
   const renderSidebarContent = () => (
-    <div className="flex flex-col h-full p-4 space-y-3">
+    <div className="flex flex-col h-full p-4 space-y-3 bg-sidebar text-sidebar-foreground">
       {/* HEADER */}
       <div className="flex items-center justify-between gap-2 px-1">
         <div className="flex items-center gap-2">
-          <Palette size={18} className="text-pink-400" />
-          <span className="text-xs sm:text-sm font-bold text-white tracking-wide">
+          <Palette size={18} className="text-primary" />
+          <span className="text-xs sm:text-sm font-bold text-foreground tracking-wide">
             {isEnglish ? "Designs & Sessions" : "Daftar Desain AI"}
           </span>
-          <span className="rounded-full bg-pink-500/10 px-2 py-0.5 text-[10px] font-semibold text-pink-400 border border-pink-500/20">
+          <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-semibold text-foreground border border-border">
             {sessions.length}
           </span>
         </div>
@@ -1658,7 +1658,8 @@ function AIDesignContent() {
             setSidebarOpen(false);
             setMobileSidebarOpen(false);
           }}
-          className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white md:hidden"
+          aria-label={isEnglish ? "Close" : "Tutup"}
+          className="flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground md:hidden"
           title={isEnglish ? "Close" : "Tutup"}
         >
           <X size={18} />
@@ -1669,7 +1670,7 @@ function AIDesignContent() {
       <button
         type="button"
         onClick={() => handleCreateNewDesign()}
-        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-purple-500 to-pink-600 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-lg transition hover:scale-[1.02] active:scale-[0.98]"
+        className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs sm:text-sm font-semibold text-primary-foreground transition hover:opacity-90 active:opacity-80"
       >
         <Plus size={16} />
         <span>{isEnglish ? "+ New Design" : "+ Desain Baru"}</span>
@@ -1677,19 +1678,21 @@ function AIDesignContent() {
 
       {/* SEARCH INPUT */}
       <div className="relative">
-        <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+        <Search size={13} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
         <input
           type="text"
           value={sessionSearch}
           onChange={(e) => setSessionSearch(e.target.value)}
           placeholder={isEnglish ? "Search designs..." : "Cari desain..."}
-          className="w-full rounded-xl border border-slate-700 bg-slate-950 pl-8 pr-7 py-1.5 text-xs text-slate-200 outline-none placeholder:text-slate-500 focus:border-pink-500/50"
+          aria-label={isEnglish ? "Search designs" : "Cari desain"}
+          className="min-h-[40px] w-full rounded-xl border border-border bg-background pl-8 pr-8 py-1.5 text-xs text-foreground outline-none placeholder:text-muted-foreground focus:border-primary"
         />
         {sessionSearch && (
           <button
             type="button"
             onClick={() => setSessionSearch("")}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+            aria-label={isEnglish ? "Clear search" : "Hapus pencarian"}
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
           >
             <X size={12} />
           </button>
@@ -1698,10 +1701,10 @@ function AIDesignContent() {
 
       {/* FOLDER / CATEGORY TABS */}
       <div>
-        <div className="mb-1 flex items-center justify-between px-1 text-[11px] font-semibold text-slate-400">
+        <div className="mb-1 flex items-center justify-between px-1 text-[11px] font-semibold text-muted-foreground">
           <span>{isEnglish ? "FOLDERS" : "FOLDER SESI"}</span>
         </div>
-        <div className="flex items-center gap-1 overflow-x-auto pb-1 no-scrollbar">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
           {DESIGN_CATEGORIES.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (
@@ -1709,13 +1712,12 @@ function AIDesignContent() {
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`flex shrink-0 items-center gap-1 rounded-xl px-2.5 py-1 text-[11px] font-medium transition ${
+                className={`flex shrink-0 items-center gap-1 rounded-xl border px-3 py-1.5 text-[11px] font-medium transition ${
                   isActive
-                    ? "bg-pink-500/20 text-pink-300 border border-pink-500/40 shadow-[0_0_10px_rgba(236,72,153,0.2)]"
-                    : "bg-slate-950 text-slate-400 hover:bg-slate-800 hover:text-slate-200 border border-transparent"
+                    ? "bg-primary text-primary-foreground border-primary"
+                    : "bg-background text-muted-foreground hover:bg-accent hover:text-foreground border-border"
                 }`}
               >
-                <span>{cat.icon}</span>
                 <span>{isEnglish ? cat.labelEn : cat.labelId}</span>
               </button>
             );
@@ -1726,12 +1728,12 @@ function AIDesignContent() {
       {/* DESIGNS LIST */}
       <div className="flex-1 overflow-y-auto space-y-1.5 pr-1 text-xs">
         {filteredSessions.length === 0 ? (
-          <div className="p-4 text-center text-slate-500">
+          <div className="p-4 text-center text-muted-foreground">
             <p>{isEnglish ? "No designs found." : "Belum ada desain di folder ini."}</p>
             <button
               type="button"
               onClick={() => handleCreateNewDesign(selectedCategory === "all" ? "poster" : selectedCategory)}
-              className="mt-2 text-pink-400 hover:underline"
+              className="mt-2 font-medium text-primary hover:underline"
             >
               {isEnglish ? "+ Create new design" : "+ Buat desain baru"}
             </button>
@@ -1739,7 +1741,6 @@ function AIDesignContent() {
         ) : (
           filteredSessions.map((session) => {
             const isActive = session.id === activeSessionId;
-            const catMeta = DESIGN_CATEGORIES.find((c) => c.id === session.category) || DESIGN_CATEGORIES[1];
             const isEditing = editingSessionId === session.id;
 
             return (
@@ -1748,8 +1749,8 @@ function AIDesignContent() {
                 onClick={() => handleSelectSession(session.id)}
                 className={`group relative flex items-center justify-between rounded-xl px-3 py-2.5 transition cursor-pointer border ${
                   isActive
-                    ? "bg-pink-500/10 border-pink-500/40 text-white shadow-[0_0_12px_rgba(236,72,153,0.15)]"
-                    : "bg-slate-950/70 border-slate-800 text-slate-300 hover:bg-slate-800/60 hover:text-white hover:border-slate-700"
+                    ? "bg-accent border-primary text-foreground"
+                    : "bg-background/70 border-border text-muted-foreground hover:bg-accent hover:text-foreground"
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0 flex-1">
@@ -1757,10 +1758,10 @@ function AIDesignContent() {
                     <img
                       src={session.imageUrl}
                       alt="Thumbnail"
-                      className="h-8 w-8 rounded-lg object-cover border border-slate-700 shrink-0"
+                      className="h-8 w-8 rounded-lg object-cover border border-border shrink-0"
                     />
                   ) : (
-                    <span className="text-sm shrink-0">{catMeta.icon}</span>
+                    <Palette size={14} className={`shrink-0 ${isActive ? "text-primary" : "text-muted-foreground"}`} />
                   )}
 
                   {isEditing ? (
@@ -1778,19 +1779,19 @@ function AIDesignContent() {
                         onChange={(e) => setEditingTitle(e.target.value)}
                         onBlur={() => handleSaveRename(session.id)}
                         autoFocus
-                        className="w-full rounded bg-slate-950 px-1.5 py-0.5 text-xs text-white outline-none border border-pink-500"
+                        className="w-full rounded bg-background px-1.5 py-0.5 text-xs text-foreground outline-none border border-primary"
                       />
-                      <button type="submit" className="text-pink-400 hover:text-white">
+                      <button type="submit" aria-label="Simpan" className="text-primary hover:text-foreground">
                         <Check size={12} />
                       </button>
                     </form>
                   ) : (
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-medium leading-5">
+                      <p className="truncate font-medium leading-5 text-foreground">
                         {session.title}
                       </p>
-                      <p className="text-[10px] text-slate-500">
-                        {session.imageUrl ? (isEnglish ? "Visual ready" : "Gambar siap") : (isEnglish ? "Draft" : "Draf")} • {formatTimeAgo(session.updatedAt, locale)}
+                      <p className="text-[10px] text-muted-foreground">
+                        {session.imageUrl ? (isEnglish ? "Visual ready" : "Gambar siap") : (isEnglish ? "Draft" : "Draf")} / {formatTimeAgo(session.updatedAt, locale)}
                       </p>
                     </div>
                   )}
@@ -1800,7 +1801,7 @@ function AIDesignContent() {
                 {!isEditing && (
                   <div
                     className={`flex items-center gap-1 shrink-0 ${
-                      isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                      isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus-within:opacity-100"
                     } transition`}
                     onClick={(e) => e.stopPropagation()}
                   >
@@ -1813,15 +1814,16 @@ function AIDesignContent() {
                             categoryMenuSessionId === session.id ? null : session.id
                           )
                         }
-                        className="rounded p-1 text-slate-400 hover:bg-slate-700 hover:text-pink-300 transition"
+                        aria-label={isEnglish ? "Move to folder" : "Pindah folder"}
+                        className="rounded p-1.5 text-muted-foreground hover:bg-secondary hover:text-foreground transition"
                         title={isEnglish ? "Move to folder" : "Pindah folder"}
                       >
-                        <Folder size={12} />
+                        <Folder size={13} />
                       </button>
 
                       {categoryMenuSessionId === session.id && (
-                        <div className="absolute right-0 top-full z-40 mt-1 w-36 rounded-xl border border-slate-700 bg-slate-900 p-1 shadow-2xl backdrop-blur">
-                          <div className="px-2 py-1 text-[10px] font-semibold text-slate-400 uppercase">
+                        <div className="absolute right-0 top-full z-40 mt-1 w-40 rounded-xl border border-border bg-card p-1 shadow-lg">
+                          <div className="px-2 py-1 text-[10px] font-semibold text-muted-foreground uppercase">
                             {isEnglish ? "Select Folder" : "Pilih Folder"}
                           </div>
                           {DESIGN_CATEGORIES.filter((c) => c.id !== "all").map((cat) => (
@@ -1829,9 +1831,9 @@ function AIDesignContent() {
                               key={cat.id}
                               type="button"
                               onClick={(e) => handleChangeCategory(session.id, cat.id as any, e)}
-                              className="flex w-full items-center gap-1.5 rounded-lg px-2 py-1 text-[11px] text-left text-slate-200 hover:bg-slate-800 transition"
+                              className="flex w-full items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] text-left text-foreground hover:bg-accent transition"
                             >
-                              <span>{cat.icon}</span>
+                              <Folder size={11} className="shrink-0 text-muted-foreground" />
                               <span className="truncate">{isEnglish ? cat.labelEn : cat.labelId}</span>
                             </button>
                           ))}
@@ -1843,20 +1845,22 @@ function AIDesignContent() {
                     <button
                       type="button"
                       onClick={(e) => handleStartRename(session, e)}
-                      className="rounded p-1 text-slate-400 hover:bg-slate-700 hover:text-white transition"
+                      aria-label={isEnglish ? "Rename" : "Ubah nama"}
+                      className="rounded p-1.5 text-muted-foreground hover:bg-secondary hover:text-foreground transition"
                       title={isEnglish ? "Rename" : "Ubah nama"}
                     >
-                      <Edit3 size={12} />
+                      <Edit3 size={13} />
                     </button>
 
                     {/* Delete */}
                     <button
                       type="button"
                       onClick={(e) => handleDeleteSession(session.id, e)}
-                      className="rounded p-1 text-slate-400 hover:bg-red-500/20 hover:text-red-400 transition"
+                      aria-label={isEnglish ? "Delete" : "Hapus desain"}
+                      className="rounded p-1.5 text-muted-foreground hover:bg-red-500/15 hover:text-red-500 transition"
                       title={isEnglish ? "Delete" : "Hapus desain"}
                     >
-                      <Trash2 size={12} />
+                      <Trash2 size={13} />
                     </button>
                   </div>
                 )}
@@ -1869,15 +1873,15 @@ function AIDesignContent() {
   );
 
   const renderStudioSidebarContent = () => (
-    <div className="flex flex-col h-full p-4 space-y-3">
+    <div className="flex flex-col h-full p-4 space-y-3 bg-sidebar text-sidebar-foreground">
       {/* HEADER */}
       <div className="flex items-center justify-between gap-2 px-1">
         <div className="flex items-center gap-2">
-          <Layers size={18} className="text-pink-400" />
-          <span className="text-xs sm:text-sm font-bold text-white tracking-wide">
+          <Layers size={18} className="text-primary" />
+          <span className="text-xs sm:text-sm font-bold text-foreground tracking-wide">
             {isEnglish ? "Cutout Sessions" : "Daftar Hapus Background"}
           </span>
-          <span className="rounded-full bg-pink-500/10 px-2 py-0.5 text-[10px] font-semibold text-pink-400 border border-pink-500/20">
+          <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-semibold text-foreground border border-border">
             {studioSessions.length}
           </span>
         </div>
@@ -1888,7 +1892,8 @@ function AIDesignContent() {
             setSidebarOpen(false);
             setMobileSidebarOpen(false);
           }}
-          className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white md:hidden"
+          aria-label={isEnglish ? "Close" : "Tutup"}
+          className="flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground md:hidden"
           title={isEnglish ? "Close" : "Tutup"}
         >
           <X size={18} />
@@ -1899,7 +1904,7 @@ function AIDesignContent() {
       <button
         type="button"
         onClick={() => handleCreateNewStudioSession(selectedStudioCategory === "all" ? "product" : selectedStudioCategory)}
-        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-purple-500 to-pink-600 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-lg transition hover:scale-[1.02] active:scale-[0.98]"
+        className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs sm:text-sm font-semibold text-primary-foreground transition hover:opacity-90 active:opacity-80"
       >
         <Plus size={16} />
         <span>{isEnglish ? "+ New Cutout" : "+ Sesi Baru"}</span>
@@ -1907,19 +1912,21 @@ function AIDesignContent() {
 
       {/* SEARCH INPUT */}
       <div className="relative">
-        <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+        <Search size={13} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
         <input
           type="text"
           value={studioSessionSearch}
           onChange={(e) => setStudioSessionSearch(e.target.value)}
           placeholder={isEnglish ? "Search cutouts..." : "Cari hasil..."}
-          className="w-full rounded-xl border border-slate-700 bg-slate-950 pl-8 pr-7 py-1.5 text-xs text-slate-200 outline-none placeholder:text-slate-500 focus:border-pink-500/50"
+          aria-label={isEnglish ? "Search cutouts" : "Cari hasil"}
+          className="min-h-[40px] w-full rounded-xl border border-border bg-background pl-8 pr-8 py-1.5 text-xs text-foreground outline-none placeholder:text-muted-foreground focus:border-primary"
         />
         {studioSessionSearch && (
           <button
             type="button"
             onClick={() => setStudioSessionSearch("")}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+            aria-label={isEnglish ? "Clear search" : "Hapus pencarian"}
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
           >
             <X size={12} />
           </button>
@@ -1928,10 +1935,10 @@ function AIDesignContent() {
 
       {/* FOLDER / CATEGORY TABS */}
       <div>
-        <div className="mb-1 flex items-center justify-between px-1 text-[11px] font-semibold text-slate-400">
+        <div className="mb-1 flex items-center justify-between px-1 text-[11px] font-semibold text-muted-foreground">
           <span>{isEnglish ? "FOLDERS" : "FOLDER SESI"}</span>
         </div>
-        <div className="flex items-center gap-1 overflow-x-auto pb-1 no-scrollbar">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
           {STUDIO_CATEGORIES.map((cat) => {
             const isActive = selectedStudioCategory === cat.id;
             return (
@@ -1939,13 +1946,12 @@ function AIDesignContent() {
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedStudioCategory(cat.id)}
-                className={`flex shrink-0 items-center gap-1 rounded-xl px-2.5 py-1 text-[11px] font-medium transition ${
+                className={`flex shrink-0 items-center gap-1 rounded-xl border px-3 py-1.5 text-[11px] font-medium transition ${
                   isActive
-                    ? "bg-pink-500/20 text-pink-300 border border-pink-500/40 shadow-[0_0_10px_rgba(236,72,153,0.2)]"
-                    : "bg-slate-950 text-slate-400 hover:bg-slate-800 hover:text-slate-200 border border-transparent"
+                    ? "bg-primary text-primary-foreground border-primary"
+                    : "bg-background text-muted-foreground hover:bg-accent hover:text-foreground border-border"
                 }`}
               >
-                <span>{cat.icon}</span>
                 <span>{isEnglish ? cat.labelEn : cat.labelId}</span>
               </button>
             );
@@ -1956,12 +1962,12 @@ function AIDesignContent() {
       {/* SESSIONS LIST */}
       <div className="flex-1 overflow-y-auto space-y-1.5 pr-1 text-xs">
         {filteredStudioSessions.length === 0 ? (
-          <div className="p-4 text-center text-slate-500">
+          <div className="p-4 text-center text-muted-foreground">
             <p>{isEnglish ? "No cutouts found in this folder." : "Belum ada hasil di folder ini."}</p>
             <button
               type="button"
               onClick={() => handleCreateNewStudioSession(selectedStudioCategory === "all" ? "product" : selectedStudioCategory)}
-              className="mt-2 text-pink-400 hover:underline"
+              className="mt-2 font-medium text-primary hover:underline"
             >
               {isEnglish ? "+ New Cutout" : "+ Buat sesi baru"}
             </button>
@@ -1971,7 +1977,6 @@ function AIDesignContent() {
             const isActive = session.id === activeStudioSessionId;
             const isEditing = editingStudioSessionId === session.id;
             const bgItem = BACKGROUND_CATALOG.find((b) => b.id === session.selectedBgId);
-            const icon = bgItem ? getBackgroundIcon(bgItem) : "✂️";
 
             return (
               <div
@@ -1979,8 +1984,8 @@ function AIDesignContent() {
                 onClick={() => handleSelectStudioSession(session.id)}
                 className={`group relative flex items-center justify-between rounded-xl px-3 py-2.5 transition cursor-pointer border ${
                   isActive
-                    ? "bg-pink-500/10 border-pink-500/40 text-white shadow-[0_0_12px_rgba(236,72,153,0.15)]"
-                    : "bg-slate-950/70 border-slate-800 text-slate-300 hover:bg-slate-800/60 hover:text-white hover:border-slate-700"
+                    ? "bg-accent border-primary text-foreground"
+                    : "bg-background/70 border-border text-muted-foreground hover:bg-accent hover:text-foreground"
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0 flex-1">
@@ -1988,10 +1993,10 @@ function AIDesignContent() {
                     <img
                       src={session.resultUrl || session.previewUrl}
                       alt="Thumbnail"
-                      className="h-8 w-8 rounded-lg object-contain bg-slate-900 border border-slate-700 shrink-0"
+                      className="h-8 w-8 rounded-lg object-contain bg-secondary border border-border shrink-0"
                     />
                   ) : (
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-800 border border-slate-700 text-slate-400 shrink-0">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-secondary border border-border text-muted-foreground shrink-0">
                       <Layers size={14} />
                     </div>
                   )}
@@ -2008,36 +2013,37 @@ function AIDesignContent() {
                             if (e.key === "Escape") setEditingStudioSessionId(null);
                           }}
                           autoFocus
-                          className="w-full rounded border border-pink-500 bg-slate-950 px-1.5 py-0.5 text-xs text-white outline-none"
+                          className="w-full rounded border border-primary bg-background px-1.5 py-0.5 text-xs text-foreground outline-none"
                         />
                         <button
                           type="button"
                           onClick={() => handleSaveRenameStudio(session.id)}
-                          className="rounded p-1 text-green-400 hover:bg-green-500/20"
+                          aria-label="Simpan"
+                          className="rounded p-1 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/15"
                         >
                           <Check size={12} />
                         </button>
                         <button
                           type="button"
                           onClick={() => setEditingStudioSessionId(null)}
-                          className="rounded p-1 text-slate-400 hover:bg-slate-700"
+                          aria-label="Batal"
+                          className="rounded p-1 text-muted-foreground hover:bg-secondary"
                         >
                           <X size={12} />
                         </button>
                       </div>
                     ) : (
                       <>
-                        <p className="truncate font-medium text-slate-200 group-hover:text-white">
+                        <p className="truncate font-medium text-foreground">
                           {session.title}
                         </p>
-                        <div className="flex items-center gap-1.5 text-[10px] text-slate-400">
-                          <span>{icon}</span>
+                        <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
                           <span>
                             {session.hasResult
                               ? (bgItem ? (isEnglish ? bgItem.nameEn : bgItem.nameId) : (isEnglish ? "Result Ready" : "Hasil Siap"))
                               : (isEnglish ? "Draft" : "Draf")}
                           </span>
-                          <span>•</span>
+                          <span>/</span>
                           <span>{formatTimeAgo(session.updatedAt, locale)}</span>
                         </div>
                       </>
@@ -2048,7 +2054,7 @@ function AIDesignContent() {
                 {!isEditing && (
                   <div
                     className={`flex items-center gap-1 shrink-0 ${
-                      isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                      isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus-within:opacity-100"
                     } transition`}
                     onClick={(e) => e.stopPropagation()}
                   >
@@ -2061,15 +2067,16 @@ function AIDesignContent() {
                             categoryMenuStudioSessionId === session.id ? null : session.id
                           )
                         }
-                        className="rounded p-1 text-slate-400 hover:bg-slate-700 hover:text-pink-300 transition"
+                        aria-label={isEnglish ? "Move to folder" : "Pindah folder"}
+                        className="rounded p-1.5 text-muted-foreground hover:bg-secondary hover:text-foreground transition"
                         title={isEnglish ? "Move to folder" : "Pindah folder"}
                       >
-                        <Folder size={12} />
+                        <Folder size={13} />
                       </button>
 
                       {categoryMenuStudioSessionId === session.id && (
-                        <div className="absolute right-0 top-full z-40 mt-1 w-36 rounded-xl border border-slate-700 bg-slate-900 p-1 shadow-2xl backdrop-blur">
-                          <div className="px-2 py-1 text-[10px] font-semibold text-slate-400 uppercase">
+                        <div className="absolute right-0 top-full z-40 mt-1 w-40 rounded-xl border border-border bg-card p-1 shadow-lg">
+                          <div className="px-2 py-1 text-[10px] font-semibold text-muted-foreground uppercase">
                             {isEnglish ? "Select Folder" : "Pilih Folder"}
                           </div>
                           {STUDIO_CATEGORIES.filter((c) => c.id !== "all").map((cat) => (
@@ -2077,9 +2084,9 @@ function AIDesignContent() {
                               key={cat.id}
                               type="button"
                               onClick={(e) => handleChangeStudioCategory(session.id, cat.id as any, e)}
-                              className="flex w-full items-center gap-1.5 rounded-lg px-2 py-1 text-[11px] text-left text-slate-200 hover:bg-slate-800 transition"
+                              className="flex w-full items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] text-left text-foreground hover:bg-accent transition"
                             >
-                              <span>{cat.icon}</span>
+                              <Folder size={11} className="shrink-0 text-muted-foreground" />
                               <span className="truncate">{isEnglish ? cat.labelEn : cat.labelId}</span>
                             </button>
                           ))}
@@ -2095,20 +2102,22 @@ function AIDesignContent() {
                         setEditingStudioSessionId(session.id);
                         setEditingStudioTitle(session.title);
                       }}
-                      className="rounded p-1 text-slate-400 hover:bg-slate-700 hover:text-white transition"
+                      aria-label={isEnglish ? "Rename" : "Ubah nama"}
+                      className="rounded p-1.5 text-muted-foreground hover:bg-secondary hover:text-foreground transition"
                       title={isEnglish ? "Rename" : "Ubah nama"}
                     >
-                      <Edit3 size={12} />
+                      <Edit3 size={13} />
                     </button>
 
                     {/* Delete */}
                     <button
                       type="button"
                       onClick={(e) => handleDeleteStudioSession(session.id, e)}
-                      className="rounded p-1 text-slate-400 hover:bg-red-500/20 hover:text-red-400 transition"
+                      aria-label={isEnglish ? "Delete" : "Hapus sesi"}
+                      className="rounded p-1.5 text-muted-foreground hover:bg-red-500/15 hover:text-red-500 transition"
                       title={isEnglish ? "Delete" : "Hapus sesi"}
                     >
-                      <Trash2 size={12} />
+                      <Trash2 size={13} />
                     </button>
                   </div>
                 )}
@@ -2121,24 +2130,24 @@ function AIDesignContent() {
   );
 
   return (
-    <div className="min-h-[calc(100vh-120px)] px-4 py-6 lg:px-6">
+    <div className="min-h-[calc(100vh-120px)] bg-background text-foreground px-4 py-6 lg:px-6">
       <div className="mx-auto w-full max-w-6xl">
 
         {/* HEADER */}
-        <div className="mb-6 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 p-6 text-white shadow-xl">
+        <div className="mb-6 rounded-2xl border border-border bg-card p-6 text-foreground">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
 
             <div className="flex items-center gap-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/10">
-                <Palette size={30} />
+              <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-border bg-secondary">
+                <Palette size={28} className="text-primary" />
               </div>
 
               <div>
-                <h1 className="text-3xl font-bold">
+                <h1 className="text-3xl font-bold text-foreground">
                   AI Design
                 </h1>
 
-                <p className="mt-1 text-white/80">
+                <p className="mt-1 text-sm text-muted-foreground">
                   {activeMainTab === "remove-bg"
                     ? isEnglish
                       ? "1-Click instant transparent PNG background remover with crystal clarity."
@@ -2155,10 +2164,10 @@ function AIDesignContent() {
                   setSidebarOpen((prev) => !prev);
                   setMobileSidebarOpen((prev) => !prev);
                 }}
-                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-3.5 py-3 text-sm font-semibold transition ${
+                className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-3.5 py-2.5 text-sm font-semibold transition ${
                   sidebarOpen || mobileSidebarOpen
-                    ? "border-pink-300 bg-white/20 text-white shadow-[0_0_12px_rgba(255,255,255,0.3)]"
-                    : "border-white/20 bg-white/10 text-white hover:bg-white/20"
+                    ? "border-primary bg-accent text-foreground"
+                    : "border-border bg-secondary text-foreground hover:bg-accent"
                 }`}
                 title={
                   sidebarOpen
@@ -2166,13 +2175,13 @@ function AIDesignContent() {
                     : (isEnglish ? "Show History" : "Daftar Hasil")
                 }
               >
-                <PanelLeft size={18} />
+                <PanelLeft size={18} className="text-primary" />
                 <span className="hidden sm:inline">
                   {activeMainTab === "remove-bg"
                     ? (isEnglish ? "Cutouts" : "Daftar Hasil")
                     : (isEnglish ? "Designs" : "Daftar Desain")}
                 </span>
-                <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs font-semibold">
+                <span className="rounded-full border border-border bg-background px-2 py-0.5 text-xs font-semibold text-foreground">
                   {activeMainTab === "remove-bg" ? studioSessions.length : sessions.length}
                 </span>
               </button>
@@ -2186,7 +2195,7 @@ function AIDesignContent() {
                     handleCreateNewDesign();
                   }
                 }}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-purple-700 shadow-lg transition hover:bg-white/90 active:scale-95"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90 active:opacity-80"
                 title={
                   activeMainTab === "remove-bg"
                     ? (isEnglish ? "New Cutout" : "+ Sesi Baru")
@@ -2205,7 +2214,7 @@ function AIDesignContent() {
                 onClick={() =>
                   router.push("/ai-assistant")
                 }
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-border bg-secondary px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-accent"
               >
                 <ArrowLeft size={18} />
                 {ui.backToAssistant}
@@ -2216,14 +2225,14 @@ function AIDesignContent() {
         </div>
 
         {/* MODE TABS (DESIGN / REMOVE-BG) */}
-        <div className="mb-6 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-800 bg-slate-900/90 p-1.5 shadow-xl backdrop-blur">
+        <div className="mb-6 flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-card p-1.5">
           <button
             type="button"
             onClick={() => setActiveMainTab("design")}
-            className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition ${
+            className={`flex min-h-[42px] items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition ${
               activeMainTab === "design"
-                ? "bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg shadow-purple-600/25"
-                : "text-slate-400 hover:text-white hover:bg-slate-800/50"
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground hover:bg-secondary"
             }`}
           >
             <Palette size={16} />
@@ -2235,15 +2244,19 @@ function AIDesignContent() {
             onClick={() => {
               setActiveMainTab("remove-bg");
             }}
-            className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition ${
+            className={`flex min-h-[42px] items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition ${
               activeMainTab === "remove-bg"
-                ? "bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg shadow-purple-600/25"
-                : "text-slate-400 hover:text-white hover:bg-slate-800/50"
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground hover:bg-secondary"
             }`}
           >
             <Layers size={16} />
             <span>{isEnglish ? "Remove Background" : "Hapus Background"}</span>
-            <span className="rounded-full bg-pink-500/20 px-2 py-0.5 text-[10px] font-bold text-pink-300 border border-pink-500/30">
+            <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold border ${
+              activeMainTab === "remove-bg"
+                ? "bg-black/20 text-primary-foreground border-transparent"
+                : "bg-secondary text-foreground border-border"
+            }`}>
               1-Click
             </span>
           </button>
@@ -2254,7 +2267,7 @@ function AIDesignContent() {
         <div className="relative flex gap-6 items-start">
           {/* DESKTOP SIDEBAR */}
           {sidebarOpen && (
-            <aside className="hidden md:flex w-72 lg:w-80 shrink-0 flex-col rounded-2xl border border-slate-700 bg-slate-900 shadow-xl overflow-hidden min-h-[580px] max-h-[780px] transition-all duration-300">
+            <aside className="hidden md:flex w-72 lg:w-80 shrink-0 flex-col rounded-2xl border border-border bg-sidebar overflow-hidden min-h-[580px] max-h-[780px] transition-all duration-200">
               {renderSidebarContent()}
             </aside>
           )}
@@ -2262,11 +2275,11 @@ function AIDesignContent() {
           {/* MOBILE DRAWER */}
           {mobileSidebarOpen && (
             <div
-              className="fixed inset-0 z-50 flex md:hidden bg-black/75 backdrop-blur-sm animate-in fade-in duration-200"
+              className="fixed inset-0 z-50 flex md:hidden bg-black/75"
               onClick={() => setMobileSidebarOpen(false)}
             >
               <div
-                className="w-80 max-w-[85vw] h-full flex flex-col bg-slate-900 border-r border-slate-700 shadow-2xl animate-in slide-in-from-left duration-200"
+                className="w-80 max-w-[85vw] h-full flex flex-col bg-sidebar border-r border-border shadow-xl"
                 onClick={(e) => e.stopPropagation()}
               >
                 {renderSidebarContent()}
@@ -2276,20 +2289,22 @@ function AIDesignContent() {
 
           <div className="flex-1 min-w-0 space-y-6">
             {/* GENERATOR */}
-            <div className="rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-xl lg:p-8">
+            <div className="rounded-2xl border border-border bg-card p-6 lg:p-8">
 
           <div className="mb-5 flex items-center gap-3">
-            <Sparkles
-              className="text-purple-400"
-              size={24}
-            />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-secondary">
+              <Palette
+                className="text-primary"
+                size={20}
+              />
+            </div>
 
             <div>
-              <h2 className="text-2xl font-bold text-white">
+              <h2 className="text-2xl font-bold text-foreground">
                 {ui.createTitle}
               </h2>
 
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="mt-1 text-sm text-muted-foreground">
                 {ui.createDescription}
               </p>
             </div>
@@ -2304,7 +2319,7 @@ function AIDesignContent() {
             }}
             disabled={loading}
             placeholder={ui.placeholder}
-            className="min-h-[220px] w-full resize-y rounded-xl border border-slate-700 bg-slate-950 p-5 text-white outline-none transition placeholder:text-slate-500 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 disabled:cursor-not-allowed disabled:opacity-60"
+            className="min-h-[220px] w-full resize-y rounded-xl border border-border bg-background p-5 text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-ring/20 disabled:cursor-not-allowed disabled:opacity-60"
           />
 
           {/* IMAGE INPUT */}
@@ -2320,9 +2335,9 @@ function AIDesignContent() {
 
             <label
               htmlFor="ai-design-attachment"
-              className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-700"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-border bg-secondary px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-accent"
             >
-              <span>📎</span>
+              <Paperclip size={16} />
               {ui.attach}
             </label>
 
@@ -2338,17 +2353,17 @@ function AIDesignContent() {
 
             <label
               htmlFor="ai-design-camera"
-              className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-700 md:hidden"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-border bg-secondary px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-accent md:hidden"
             >
-              <span>📷</span>
+              <Camera size={16} />
               {ui.camera}
             </label>
           </div>
 
           {referencePreview && (
-            <div className="mt-4 overflow-hidden rounded-2xl border border-slate-700 bg-slate-950 p-3">
+            <div className="mt-4 overflow-hidden rounded-2xl border border-border bg-background p-3">
               <div className="mb-3 flex items-center justify-between gap-3">
-                <span className="text-sm font-medium text-slate-300">
+                <span className="text-sm font-medium text-foreground">
                   {ui.attachedImage}
                 </span>
 
@@ -2356,7 +2371,7 @@ function AIDesignContent() {
                   type="button"
                   onClick={removeReferenceImage}
                   disabled={loading}
-                  className="rounded-lg px-3 py-1.5 text-xs font-semibold text-red-300 transition hover:bg-red-500/10 disabled:opacity-50"
+                  className="rounded-lg px-3 py-1.5 text-xs font-semibold text-red-600 dark:text-red-300 transition hover:bg-red-500/10 disabled:opacity-50"
                 >
                   {ui.removeImage}
                 </button>
@@ -2368,7 +2383,7 @@ function AIDesignContent() {
                 className="max-h-80 w-full rounded-xl object-contain"
               />
 
-              <p className="mt-2 truncate text-xs text-slate-500">
+              <p className="mt-2 truncate text-xs text-muted-foreground">
                 {referenceImage?.name}
               </p>
             </div>
@@ -2376,18 +2391,18 @@ function AIDesignContent() {
 
           {/* ERROR */}
           {error && (
-            <div className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300">
+            <div className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-700 dark:text-red-300">
               {error}
             </div>
           )}
 
           {/* STATUS */}
           {status && (
-            <div className="mt-4 flex items-center gap-3 rounded-xl border border-purple-500/20 bg-purple-500/10 p-4 text-sm text-purple-300">
+            <div className="mt-4 flex items-center gap-3 rounded-xl border border-border bg-secondary p-4 text-sm text-foreground">
               {loading && (
                 <Loader2
                   size={18}
-                  className="animate-spin"
+                  className="animate-spin text-primary"
                 />
               )}
 
@@ -2402,7 +2417,7 @@ function AIDesignContent() {
             disabled={
               loading || !prompt.trim()
             }
-            className="mt-5 flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-4 font-semibold text-white transition hover:scale-[1.01] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
+            className="mt-5 flex min-h-[48px] w-full items-center justify-center gap-3 rounded-xl bg-primary px-6 py-4 font-semibold text-primary-foreground transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? (
               <>
@@ -2424,15 +2439,15 @@ function AIDesignContent() {
         </div>
 
         {/* HASIL */}
-        <div className="mt-8 rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-xl lg:p-8">
+        <div className="mt-8 rounded-2xl border border-border bg-card p-6 lg:p-8">
 
           <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-bold text-white">
+              <h2 className="text-2xl font-bold text-foreground">
                 {ui.resultTitle}
               </h2>
 
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="mt-1 text-sm text-muted-foreground">
                 {ui.resultDescription}
               </p>
             </div>
@@ -2443,7 +2458,7 @@ function AIDesignContent() {
                 download="ai-design.png"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-600 bg-slate-800 px-5 py-3 font-semibold text-white transition hover:bg-slate-700"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-border bg-secondary px-5 py-2.5 font-semibold text-foreground transition hover:bg-accent"
               >
                 <Download size={18} />
                 {ui.download}
@@ -2452,17 +2467,17 @@ function AIDesignContent() {
           </div>
 
           {/* IMAGE RESULT */}
-          <div className="relative flex min-h-[500px] w-full items-center justify-center overflow-hidden rounded-xl border border-slate-700 bg-slate-950 p-4">
+          <div className="relative flex min-h-[500px] w-full items-center justify-center overflow-hidden rounded-xl border border-border bg-background p-4">
             {imageRendering && (
-              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-slate-950/80 backdrop-blur-sm">
-                <Loader2 size={36} className="animate-spin text-purple-400" />
-                <p className="text-sm font-semibold text-white">
-                  {isEnglish ? "Rendering Ultra-HD Visual..." : "Sedang Merender Visual Ultra-HD..."}
+              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-background/85">
+                <Loader2 size={36} className="animate-spin text-primary" />
+                <p className="text-sm font-semibold text-foreground">
+                  {isEnglish ? "Rendering Ultra-HD Visual..." : "Sedang Merender Visual HD..."}
                 </p>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-muted-foreground">
                   {isEnglish
                     ? "Detailing textures, lighting, and composition..."
-                    : "Menyempurnakan tekstur, pencahayaan, dan komposisi 8K..."}
+                    : "Menyempurnakan tekstur, pencahayaan, dan komposisi..."}
                 </p>
               </div>
             )}
@@ -2490,13 +2505,13 @@ function AIDesignContent() {
                 }`}
               />
             ) : (
-              <div className="text-center text-slate-500">
+              <div className="text-center text-muted-foreground">
                 <Palette
                   size={50}
-                  className="mx-auto mb-4 opacity-40"
+                  className="mx-auto mb-4 opacity-50"
                 />
 
-                <p className="text-lg font-medium">
+                <p className="text-lg font-medium text-foreground">
                   {ui.noDesign}
                 </p>
 
@@ -2517,7 +2532,7 @@ function AIDesignContent() {
           <div className="relative flex gap-6 items-start">
             {/* DESKTOP SIDEBAR FOR STUDIO */}
             {sidebarOpen && (
-              <aside className="hidden md:flex w-72 lg:w-80 shrink-0 flex-col rounded-2xl border border-slate-700 bg-slate-900 shadow-xl overflow-hidden min-h-[580px] max-h-[820px] transition-all duration-300">
+              <aside className="hidden md:flex w-72 lg:w-80 shrink-0 flex-col rounded-2xl border border-border bg-sidebar overflow-hidden min-h-[580px] max-h-[820px] transition-all duration-200">
                 {renderStudioSidebarContent()}
               </aside>
             )}
@@ -2525,11 +2540,11 @@ function AIDesignContent() {
             {/* MOBILE DRAWER FOR STUDIO */}
             {mobileSidebarOpen && (
               <div
-                className="fixed inset-0 z-50 flex md:hidden bg-black/75 backdrop-blur-sm animate-in fade-in duration-200"
+                className="fixed inset-0 z-50 flex md:hidden bg-black/75"
                 onClick={() => setMobileSidebarOpen(false)}
               >
                 <div
-                  className="w-80 max-w-[85vw] h-full flex flex-col bg-slate-900 border-r border-slate-700 shadow-2xl animate-in slide-in-from-left duration-200"
+                  className="w-80 max-w-[85vw] h-full flex flex-col bg-sidebar border-r border-border shadow-xl"
                   onClick={(e) => e.stopPropagation()}
                 >
                   {renderStudioSidebarContent()}
@@ -2542,11 +2557,11 @@ function AIDesignContent() {
             {/* Left Column: Upload & Controls */}
             <div className="space-y-6 lg:col-span-5">
               {/* Box Upload Foto */}
-              <div className="rounded-2xl border border-slate-700 bg-slate-900/80 p-6 shadow-xl backdrop-blur">
-                <h2 className="text-base font-semibold text-white">
+              <div className="rounded-2xl border border-border bg-card p-6">
+                <h2 className="text-base font-semibold text-foreground">
                   {isEnglish ? "Upload Object / Product Photo" : "Unggah Foto Objek / Produk"}
                 </h2>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-muted-foreground">
                   {isEnglish
                     ? "Supports JPG, PNG, WebP (Higher clarity produces better results)"
                     : "Format JPG, PNG, atau WebP (Foto yang jelas menghasilkan kualitas terbaik)"}
@@ -2563,21 +2578,21 @@ function AIDesignContent() {
                 {!studioPreviewUrl ? (
                   <div
                     onClick={() => studioFileInputRef.current?.click()}
-                    className="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-700 bg-slate-950/60 p-8 transition hover:border-pink-500 hover:bg-slate-900/60"
+                    className="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-border bg-background p-8 transition hover:border-primary hover:bg-secondary/50"
                   >
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-pink-500/10 text-pink-400">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-secondary border border-border text-primary">
                       <Upload className="h-6 w-6" />
                     </div>
-                    <p className="mt-3 text-sm font-medium text-white">
+                    <p className="mt-3 text-sm font-medium text-foreground">
                       {isEnglish ? "Click to upload photo" : "Klik untuk upload foto"}
                     </p>
-                    <p className="mt-1 text-xs text-slate-400">
+                    <p className="mt-1 text-xs text-muted-foreground">
                       {isEnglish ? "or drag and drop here" : "atau drag & drop gambar ke sini"}
                     </p>
                   </div>
                 ) : (
                   <div className="mt-4 space-y-3">
-                    <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+                    <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-border bg-background">
                       <NextImage
                         src={studioPreviewUrl}
                         alt="Preview Produk"
@@ -2589,7 +2604,7 @@ function AIDesignContent() {
                     <button
                       type="button"
                       onClick={() => studioFileInputRef.current?.click()}
-                      className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 py-2.5 text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition"
+                      className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl border border-border bg-secondary py-2.5 text-xs font-semibold text-foreground hover:bg-accent transition"
                     >
                       <RefreshCw className="h-3.5 w-3.5" />
                       {isEnglish ? "Change Photo" : "Ganti Foto Lain"}
@@ -2600,29 +2615,29 @@ function AIDesignContent() {
 
 
 
-              {/* Opsi Background 200+ Pilihan (Bunga, Alam, Studio, Gradien, Warna Solid, Abstrak, Interior) */}
+              {/* Opsi Background */}
               {activeMainTab === "remove-bg" && (
-                <div className="rounded-2xl border border-slate-700 bg-slate-900/80 p-5 shadow-xl backdrop-blur">
+                <div className="rounded-2xl border border-border bg-card p-5">
                   {/* Header & Status Terpilih */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
                     <div>
-                      <h2 className="text-sm font-bold text-white flex items-center gap-1.5">
-                        <Sparkles className="h-4 w-4 text-pink-400" />
+                      <h2 className="text-sm font-bold text-foreground flex items-center gap-1.5">
+                        <Layers className="h-4 w-4 text-primary" />
                         {isEnglish ? "Background Catalog (200+ Choices)" : "Pilihan Background (200+ Variasi)"}
                       </h2>
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-[11px] text-muted-foreground">
                         {isEnglish ? "Choose floral, nature, podium materials, gradients, or solid colors" : "Pilih bunga & flora, alam, podium marmer/kayu, gradien, atau warna"}
                       </p>
                     </div>
 
                     {/* Terpilih badge */}
-                    <div className="inline-flex items-center gap-2 rounded-xl border border-pink-500/40 bg-pink-500/15 px-3 py-1.5 text-xs font-semibold text-pink-200 shadow-sm">
+                    <div className="inline-flex items-center gap-2 rounded-xl border border-border bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground">
                       <span className="text-base">{getBackgroundIcon(selectedBgItem)}</span>
                       <div className="flex flex-col text-left">
-                        <span className="text-[9px] text-pink-300/80 uppercase tracking-wider font-bold">
+                        <span className="text-[9px] text-primary uppercase tracking-wider font-bold">
                           {isEnglish ? "Selected Background" : "Latar Terpilih"}
                         </span>
-                        <span className="truncate max-w-[140px] text-white">
+                        <span className="truncate max-w-[140px] text-foreground">
                           {isEnglish ? selectedBgItem.nameEn : selectedBgItem.nameId}
                         </span>
                       </div>
@@ -2632,19 +2647,21 @@ function AIDesignContent() {
                   {/* Search & Custom Color bar */}
                   <div className="mt-3 flex items-center gap-2">
                     <div className="relative flex-1">
-                      <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                      <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                       <input
                         type="text"
                         value={bgSearch}
                         onChange={(e) => setBgSearch(e.target.value)}
                         placeholder={isEnglish ? "Search 200+ backgrounds (e.g. sakura, mawar, pantai, marmer)..." : "Cari 200+ background (misal: sakura, mawar, pantai, marmer)..."}
-                        className="w-full rounded-xl border border-slate-800 bg-slate-950 py-2 pl-9 pr-8 text-xs text-white placeholder-slate-500 focus:border-pink-500 focus:outline-none transition"
+                        aria-label={isEnglish ? "Search backgrounds" : "Cari background"}
+                        className="min-h-[40px] w-full rounded-xl border border-border bg-background py-2 pl-9 pr-8 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition"
                       />
                       {bgSearch && (
                         <button
                           type="button"
                           onClick={() => setBgSearch("")}
-                          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+                          aria-label={isEnglish ? "Clear background search" : "Hapus pencarian background"}
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                         >
                           <X className="h-3.5 w-3.5" />
                         </button>
@@ -2653,11 +2670,11 @@ function AIDesignContent() {
 
                     {/* Custom Color Input */}
                     <label
-                      className="relative flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-950 px-2.5 py-2 text-xs font-medium text-slate-300 hover:border-slate-700 transition"
+                      className="relative flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl border border-border bg-background px-2.5 py-2 text-xs font-medium text-foreground hover:border-primary transition"
                       title={isEnglish ? "Pick custom hex color" : "Pilih warna hex custom"}
                     >
                       <div
-                        className="h-4 w-4 rounded-full border border-slate-600 shadow-sm"
+                        className="h-4 w-4 rounded-full border border-border"
                         style={{ backgroundColor: customHexColor }}
                       />
                       <span className="text-[11px] hidden sm:inline">{isEnglish ? "Custom" : "Kustom"}</span>
@@ -2671,7 +2688,7 @@ function AIDesignContent() {
                   </div>
 
                   {/* Category Pills */}
-                  <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-thin scrollbar-thumb-slate-700">
+                  <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-1">
                     {BACKGROUND_CATEGORIES.map((cat) => {
                       const isActive = bgCategory === cat.id;
                       return (
@@ -2679,13 +2696,12 @@ function AIDesignContent() {
                           key={cat.id}
                           type="button"
                           onClick={() => setBgCategory(cat.id)}
-                          className={`flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-medium transition ${
+                          className={`flex shrink-0 items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition ${
                             isActive
-                              ? "bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-sm"
-                              : "border border-slate-800 bg-slate-950 text-slate-400 hover:bg-slate-800 hover:text-white"
+                              ? "border-primary bg-primary text-primary-foreground"
+                              : "border-border bg-background text-muted-foreground hover:bg-secondary hover:text-foreground"
                           }`}
                         >
-                          <span>{cat.icon}</span>
                           <span>{isEnglish ? cat.nameEn : cat.nameId}</span>
                         </button>
                       );
@@ -2694,7 +2710,7 @@ function AIDesignContent() {
 
                   {/* Scrollable Background Catalog Grid */}
                   <div className="mt-3">
-                    <div className="flex items-center justify-between text-[11px] text-slate-400 mb-1.5 px-0.5">
+                    <div className="flex items-center justify-between text-[11px] text-muted-foreground mb-1.5 px-0.5">
                       <span>
                         {isEnglish
                           ? `Showing ${filteredBackgrounds.length} presets`
@@ -2704,14 +2720,14 @@ function AIDesignContent() {
                         <button
                           type="button"
                           onClick={() => handleSelectBackground(BACKGROUND_CATALOG[0])}
-                          className="text-pink-400 hover:text-pink-300 transition font-medium"
+                          className="text-primary hover:underline transition font-medium"
                         >
                           {isEnglish ? "Reset to Transparent" : "Reset ke Transparan"}
                         </button>
                       )}
                     </div>
 
-                    <div className="grid max-h-[320px] grid-cols-4 sm:grid-cols-6 gap-2.5 overflow-y-auto rounded-xl border border-slate-800/80 bg-slate-950/60 p-2.5 scrollbar-thin scrollbar-thumb-slate-700">
+                    <div className="grid max-h-[320px] grid-cols-4 sm:grid-cols-6 gap-2.5 overflow-y-auto rounded-xl border border-border bg-background p-2.5">
                       {filteredBackgrounds.map((item) => {
                         const isSelected = selectedBgItem.id === item.id;
                         return (
@@ -2722,32 +2738,26 @@ function AIDesignContent() {
                             title={isEnglish ? item.nameEn : item.nameId}
                             className={`group relative flex flex-col items-center rounded-xl p-1.5 text-center transition ${
                               isSelected
-                                ? "bg-pink-500/20 ring-2 ring-pink-500 shadow-md shadow-pink-500/10"
-                                : "border border-slate-800/80 bg-slate-900/60 hover:border-slate-600 hover:bg-slate-800/60"
+                                ? "bg-secondary ring-2 ring-primary"
+                                : "border border-border bg-card hover:bg-secondary"
                             }`}
                           >
-                            {/* Preview Thumbnail with Real Photo & Logo */}
+                            {/* Preview Thumbnail */}
                             <div
-                              className="relative h-16 w-full rounded-lg overflow-hidden border border-slate-700/60 shadow-inner bg-slate-900"
+                              className="relative h-16 w-full rounded-lg overflow-hidden border border-border bg-secondary"
                               style={{
                                 background: item.cssBackground || (item.value ? item.value : undefined),
                                 backgroundColor: item.fallbackColor || undefined,
                               }}
                             >
-                              {/* Real Image Preview */}
                               {item.type === "image" && item.url && (
                                 <img
                                   src={getBackgroundThumbnail(item) || item.url}
                                   alt={item.nameId}
                                   loading="lazy"
-                                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
+                                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                                 />
                               )}
-
-                              {/* Logo / Emoji Badge in bottom-left */}
-                              <div className="absolute bottom-1 left-1 flex h-5 w-5 items-center justify-center rounded-md bg-black/75 backdrop-blur-sm text-xs shadow-md border border-white/10">
-                                <span>{getBackgroundIcon(item)}</span>
-                              </div>
 
                               {item.type === "transparent" && (
                                 <div className="absolute inset-0 flex items-center justify-center">
@@ -2758,7 +2768,7 @@ function AIDesignContent() {
                               )}
 
                               {isSelected && (
-                                <div className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-pink-500 text-white shadow ring-2 ring-white/50">
+                                <div className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-primary-foreground shadow">
                                   <Check className="h-2.5 w-2.5 stroke-[3]" />
                                 </div>
                               )}
@@ -2766,7 +2776,7 @@ function AIDesignContent() {
 
                             {/* Name Label */}
                             <span className={`mt-1.5 block w-full truncate text-[10px] leading-tight font-medium ${
-                              isSelected ? "text-pink-300 font-bold" : "text-slate-300 group-hover:text-white"
+                              isSelected ? "text-primary font-bold" : "text-foreground"
                             }`}>
                               {isEnglish ? item.nameEn : item.nameId}
                             </span>
@@ -2783,7 +2793,7 @@ function AIDesignContent() {
                 type="button"
                 onClick={handleStudioProcess}
                 disabled={studioLoading || !studioFile}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 py-4 font-semibold text-white shadow-lg shadow-purple-600/25 transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-primary py-4 font-semibold text-primary-foreground transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {studioLoading ? (
                   <>
@@ -2808,7 +2818,7 @@ function AIDesignContent() {
               </button>
 
               {studioError && (
-                <div className="rounded-xl border border-red-500/40 bg-red-950/40 p-4 text-xs text-red-200">
+                <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-xs text-red-700 dark:text-red-300">
                   {studioError}
                 </div>
               )}
@@ -2816,15 +2826,15 @@ function AIDesignContent() {
 
             {/* Right Column: Hasil Visual & Before/After */}
             <div className="lg:col-span-7">
-              <div className="h-full rounded-2xl border border-slate-700 bg-slate-900/80 p-6 shadow-xl backdrop-blur">
+              <div className="h-full rounded-2xl border border-border bg-card p-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <h2 className="text-lg font-bold text-white">
+                    <h2 className="text-lg font-bold text-foreground">
                       {isEnglish ? "Result Showcase" : "Hasil Visual"}
                     </h2>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-muted-foreground">
                       {isEnglish
-                        ? "High-definition AI visual output with professional detail"
+                        ? "High-definition AI visual output with crisp foreground separation"
                         : "Preview hasil olahan AI dengan resolusi tajam dan jernih"}
                     </p>
                   </div>
@@ -2835,10 +2845,10 @@ function AIDesignContent() {
                         <button
                           type="button"
                           onClick={() => setStudioShowCompare(!studioShowCompare)}
-                          className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                          className={`flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                             studioShowCompare
-                              ? "border-pink-500 bg-pink-500/20 text-pink-300"
-                              : "border-slate-700 bg-slate-800 text-slate-300 hover:text-white"
+                              ? "border-primary bg-primary text-primary-foreground"
+                              : "border-border bg-secondary text-foreground hover:bg-accent"
                           }`}
                         >
                           <SplitSquareVertical className="h-3.5 w-3.5" />
@@ -2854,7 +2864,7 @@ function AIDesignContent() {
                       <button
                         type="button"
                         onClick={downloadStudioImage}
-                        className="flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-slate-200"
+                        className="flex min-h-[38px] items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground transition hover:opacity-90"
                       >
                         <Download className="h-3.5 w-3.5" />
                         Download HD
@@ -2863,20 +2873,18 @@ function AIDesignContent() {
                   )}
                 </div>
 
-
-
                 {/* Canvas / Gambar Result */}
-                <div className="mt-6 flex min-h-[480px] items-center justify-center rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+                <div className="mt-6 flex min-h-[480px] items-center justify-center rounded-xl border border-border bg-background p-4">
                   {studioLoading ? (
                     <div className="flex flex-col items-center gap-3 text-center">
-                      <Loader2 className="h-10 w-10 animate-spin text-pink-500" />
-                      <p className="text-sm font-medium text-white">
+                      <Loader2 className="h-10 w-10 animate-spin text-primary" />
+                      <p className="text-sm font-medium text-foreground">
                         {studioProgress ||
                           (isEnglish
                             ? "Isolating Background..."
                             : "Sedang Mengisolasi Objek...")}
                       </p>
-                      <p className="max-w-xs text-xs text-slate-400">
+                      <p className="max-w-xs text-xs text-muted-foreground">
                         {isEnglish
                           ? "Neural network is separating foreground subject with pixel precision."
                           : "Neural network sedang memisahkan objek latar depan dengan presisi piksel tinggi."}
@@ -2886,20 +2894,22 @@ function AIDesignContent() {
                     studioShowCompare && studioPreviewUrl ? (
                       <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
                         <div className="flex flex-col items-center">
-                          <span className="mb-2 text-xs font-medium text-slate-400">
+                          <span className="mb-2 text-xs font-medium text-muted-foreground">
                             {isEnglish ? "Original (Before)" : "Foto Asli (Before)"}
                           </span>
-                          <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-slate-800">
+                          <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-border bg-secondary">
                             <NextImage src={studioPreviewUrl} alt="Before" fill className="object-contain" unoptimized />
                           </div>
                         </div>
                         <div className="flex flex-col items-center">
-                          <span className="mb-2 text-xs font-medium text-pink-400">
+                          <span className="mb-2 text-xs font-medium text-primary">
                             {isEnglish ? "AI Processed (After)" : "Hasil AI (After)"}
                           </span>
                           <div
-                            className={`relative aspect-square w-full overflow-hidden rounded-xl border border-pink-500/40 ${
-                              selectedBgItem.type === "transparent" ? "bg-[radial-gradient(#334155_1.5px,transparent_1.5px)] [background-size:16px_16px] bg-slate-950" : "bg-slate-950"
+                            className={`relative aspect-square w-full overflow-hidden rounded-xl border border-primary ${
+                              selectedBgItem.type === "transparent"
+                                ? "bg-[radial-gradient(#767268_1.5px,transparent_1.5px)] [background-size:16px_16px] bg-secondary"
+                                : "bg-secondary"
                             }`}
                           >
                             <NextImage src={studioResultUrl} alt="After" fill className="object-contain" unoptimized />
@@ -2908,8 +2918,10 @@ function AIDesignContent() {
                       </div>
                     ) : (
                       <div
-                        className={`relative aspect-square max-h-[520px] w-full overflow-hidden rounded-xl border border-slate-800 ${
-                          selectedBgItem.type === "transparent" ? "bg-[radial-gradient(#334155_1.5px,transparent_1.5px)] [background-size:16px_16px] bg-slate-950" : "bg-slate-950"
+                        className={`relative aspect-square max-h-[520px] w-full overflow-hidden rounded-xl border border-border ${
+                          selectedBgItem.type === "transparent"
+                            ? "bg-[radial-gradient(#767268_1.5px,transparent_1.5px)] [background-size:16px_16px] bg-secondary"
+                            : "bg-secondary"
                         }`}
                       >
                         <NextImage
@@ -2922,7 +2934,7 @@ function AIDesignContent() {
                       </div>
                     )
                   ) : selectedBgItem.id !== "transparent" ? (
-                    <div className="relative flex aspect-square max-h-[520px] w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-pink-500/30 p-6 text-center">
+                    <div className="relative flex aspect-square max-h-[520px] w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-border p-6 text-center">
                       {/* Background Visual Showcase */}
                       {selectedBgItem.type === "image" && selectedBgItem.url ? (
                         <img
@@ -2938,22 +2950,22 @@ function AIDesignContent() {
                           }}
                         />
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-slate-950/20" />
+                      <div className="absolute inset-0 bg-black/50" />
 
                       {/* Content Card over Background Showcase */}
-                      <div className="relative z-10 flex flex-col items-center gap-3 max-w-sm rounded-2xl border border-white/20 bg-slate-950/80 p-5 shadow-2xl backdrop-blur-md">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-pink-500/20 text-2xl border border-pink-500/40 shadow-inner">
+                      <div className="relative z-10 flex flex-col items-center gap-3 max-w-sm rounded-2xl border border-border bg-card p-5 shadow-xl">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-2xl border border-border">
                           {getBackgroundIcon(selectedBgItem)}
                         </div>
                         <div>
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-pink-400">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-primary">
                             {isEnglish ? "Active Background Preview" : "Pratinjau Latar Terpilih"}
                           </span>
-                          <h3 className="text-base font-bold text-white">
+                          <h3 className="text-base font-bold text-foreground">
                             {isEnglish ? selectedBgItem.nameEn : selectedBgItem.nameId}
                           </h3>
                         </div>
-                        <p className="text-xs text-slate-300">
+                        <p className="text-xs text-muted-foreground">
                           {studioFile
                             ? isEnglish
                               ? "Photo uploaded! Click the button below to isolate your subject and place it on this background."
@@ -2967,21 +2979,21 @@ function AIDesignContent() {
                             type="button"
                             onClick={handleStudioProcess}
                             disabled={studioLoading}
-                            className="mt-1 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-pink-500/25 transition hover:scale-105 active:scale-95"
+                            className="mt-1 flex min-h-[42px] items-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground transition hover:opacity-90"
                           >
-                            <Sparkles className="h-3.5 w-3.5" />
+                            <Layers className="h-3.5 w-3.5" />
                             {isEnglish ? "Apply to Photo Now" : "Terapkan ke Foto Sekarang"}
                           </button>
                         )}
                       </div>
                     </div>
                   ) : (
-                    <div className="flex flex-col items-center gap-2 text-center text-slate-500">
-                      <Sparkles className="h-10 w-10 text-slate-700" />
-                      <p className="text-sm font-medium">{isEnglish ? "No result yet" : "Belum ada hasil"}</p>
+                    <div className="flex flex-col items-center gap-2 text-center text-muted-foreground">
+                      <Layers className="h-10 w-10 opacity-50" />
+                      <p className="text-sm font-medium text-foreground">{isEnglish ? "No result yet" : "Belum ada hasil"}</p>
                       <p className="max-w-xs text-xs">
                         {isEnglish
-                          ? "Upload your image on the left panel and click the generate button."
+                          ? "Upload your image on the left panel and click the process button."
                           : "Unggah gambar di panel sebelah kiri lalu klik tombol proses."}
                       </p>
                     </div>

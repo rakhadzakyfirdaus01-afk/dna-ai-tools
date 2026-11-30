@@ -89,179 +89,107 @@ export default function OcrPage() {
 
   return (
     <div className="space-y-5 lg:space-y-8">
-
-      {/* Header */}
-
-      <div className="rounded-2xl bg-gradient-to-r from-cyan-600 via-sky-600 to-blue-700 p-5 shadow-xl lg:rounded-3xl lg:p-8">
-
+      <div className="rounded-lg border border-border bg-card p-5 lg:p-8">
         <div className="flex items-start gap-3 lg:items-center lg:gap-4">
-
-          <div className="rounded-xl bg-white/10 p-2.5 backdrop-blur lg:rounded-2xl lg:p-3">
-
-            <ScanText
-              size={26}
-              className="text-white"
-            />
-
+          <div className="rounded-md border border-border bg-secondary p-2.5 text-primary lg:p-3">
+            <ScanText size={24} aria-hidden="true" />
           </div>
-
           <div>
-
-            <h1 className="text-2xl font-bold text-white lg:text-4xl">
+            <h1 className="text-2xl font-bold text-foreground lg:text-3xl">
               {t.ocrTitle}
             </h1>
-
-            <p className="mt-2 text-sm text-white/80 lg:text-base">
+            <p className="mt-1.5 text-sm text-muted-foreground lg:text-base">
               {t.ocrDescription}
             </p>
-
           </div>
-
         </div>
-
       </div>
 
-      {/* Main Content */}
-
       <div className="grid gap-4 lg:gap-6 xl:grid-cols-2">
-
-        {/* Input Section */}
-
-        <div className="rounded-2xl border border-slate-800 bg-[#111827] p-4 shadow-xl lg:rounded-3xl lg:p-6">
-
-          <label className="mb-4 flex h-36 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-700 bg-slate-900 transition hover:border-cyan-500 lg:mb-5 lg:h-44 lg:rounded-2xl">
-
-            <Upload
-              size={34}
-              className="mb-3 text-cyan-400"
-            />
-
-            <p className="font-semibold text-white">
-              {t.uploadImage}
-            </p>
-
-            <p className="mt-2 text-sm text-slate-400">
-              {t.imageFormats}
-            </p>
-
+        <div className="rounded-lg border border-border bg-card p-4 lg:p-6">
+          <label className="mb-4 flex h-36 cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-border bg-secondary transition hover:border-primary lg:mb-5 lg:h-44">
+            <Upload size={30} className="mb-2.5 text-primary" aria-hidden="true" />
+            <p className="font-semibold text-foreground">{t.uploadImage}</p>
+            <p className="mt-1.5 text-sm text-muted-foreground">{t.imageFormats}</p>
             {image && (
-              <p className="mt-4 break-all text-center text-sm text-cyan-400">
+              <p className="mt-3 break-all text-center font-mono text-xs text-primary">
                 {image.name}
               </p>
             )}
-
             <input
               hidden
               type="file"
               accept="image/png,image/jpeg,image/jpg,image/webp"
-              onChange={(e) =>
-                setImage(e.target.files?.[0] || null)
-              }
+              onChange={(e) => setImage(e.target.files?.[0] || null)}
             />
-
           </label>
-
-          {/* Prompt */}
 
           <textarea
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder={t.askAboutImage}
-            className="h-44 w-full resize-none rounded-xl border border-slate-700 bg-slate-900 p-4 text-white outline-none focus:border-cyan-500 lg:h-52 lg:rounded-2xl lg:p-5"
+            aria-label={t.askAboutImage}
+            className="h-44 w-full resize-none rounded-md border border-border bg-input p-4 text-foreground outline-none focus:border-primary lg:h-52 lg:p-5"
           />
 
-          {/* Buttons */}
-
           <div className="mt-4 flex flex-col gap-3 lg:mt-5 lg:flex-row">
-
             <button
+              type="button"
               onClick={analyze}
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 font-medium text-white transition hover:bg-cyan-600 disabled:cursor-not-allowed disabled:opacity-50 lg:w-auto lg:rounded-2xl lg:px-6"
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 font-semibold text-primary-foreground transition hover:opacity-95 disabled:opacity-50 lg:w-auto lg:px-6"
             >
-
-              <Play size={18} />
-
-              {loading
-                ? t.analyzing
-                : t.analyze}
-
+              <Play size={16} aria-hidden="true" />
+              <span>{loading ? t.analyzing : t.analyze}</span>
             </button>
 
             <button
+              type="button"
               onClick={clearAll}
               disabled={!image && !prompt && !result}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-500 px-5 py-3 font-medium text-white transition hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50 lg:w-auto lg:rounded-2xl lg:px-6"
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border border-border bg-secondary px-5 py-2.5 font-semibold text-foreground transition hover:bg-accent disabled:opacity-50 lg:w-auto lg:px-6"
             >
-
-              <Trash2 size={18} />
-
-              {t.clear}
-
+              <Trash2 size={16} aria-hidden="true" />
+              <span>{t.clear}</span>
             </button>
-
           </div>
-
         </div>
 
-        {/* Result Section */}
-
-        <div className="rounded-2xl border border-slate-800 bg-[#111827] p-4 shadow-xl lg:rounded-3xl lg:p-6">
-
+        <div className="rounded-lg border border-border bg-card p-4 lg:p-6">
           <div className="mb-4 flex justify-end lg:mb-5">
-
             <button
+              type="button"
               onClick={copyResult}
               disabled={!result}
               title={t.copyResult}
-              className="rounded-xl border border-slate-700 bg-slate-900 p-2.5 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 lg:rounded-2xl lg:p-3"
+              aria-label={t.copyResult}
+              className="flex h-11 w-11 items-center justify-center rounded-md border border-border bg-secondary text-foreground transition hover:bg-accent disabled:opacity-50"
             >
-
               <Copy size={18} />
-
             </button>
-
           </div>
 
           {result ? (
-
-            <div className="h-[320px] overflow-auto rounded-xl border border-slate-700 bg-slate-900 p-4 lg:h-[500px] lg:rounded-2xl lg:p-5">
-
-              <pre className="whitespace-pre-wrap break-words text-sm leading-7 text-slate-300">
+            <div className="h-[320px] overflow-auto rounded-md border border-border bg-secondary p-4 lg:h-[500px] lg:p-5">
+              <pre className="whitespace-pre-wrap break-words text-sm leading-7 text-foreground">
                 {result}
               </pre>
-
             </div>
-
           ) : (
-
-            <div className="flex h-[320px] items-center justify-center rounded-xl border-2 border-dashed border-slate-700 bg-slate-900 lg:h-[500px] lg:rounded-2xl">
-
-              <div className="text-center">
-
-                <ScanText
-                  size={48}
-                  className="mx-auto mb-5 text-slate-600"
-                />
-
-                <h2 className="text-xl font-bold text-white lg:text-2xl">
+            <div className="flex h-[320px] items-center justify-center rounded-md border border-dashed border-border bg-secondary lg:h-[500px]">
+              <div className="px-4 text-center">
+                <ScanText size={42} className="mx-auto mb-4 text-muted-foreground" aria-hidden="true" />
+                <h2 className="text-xl font-bold text-foreground lg:text-2xl">
                   {t.ocrAnalyzer}
                 </h2>
-
-                <p className="mt-3 text-sm text-slate-400 lg:text-base">
+                <p className="mt-2 text-sm text-muted-foreground lg:text-base">
                   {t.uploadImageToAnalyze}
                 </p>
-
               </div>
-
             </div>
-
           )}
-
         </div>
-
       </div>
-
     </div>
   );
 }

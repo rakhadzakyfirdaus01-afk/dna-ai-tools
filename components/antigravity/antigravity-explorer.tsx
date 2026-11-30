@@ -12,7 +12,6 @@ import {
   Trash2,
   ChevronRight,
   ChevronDown,
-  Sparkles,
   Search,
   Check,
 } from "lucide-react";
@@ -109,7 +108,7 @@ export function AntigravityExplorer({
       case "css":
         return <FileCode2 size={13} className="text-pink-400 shrink-0" />;
       default:
-        return <File size={13} className="text-slate-400 shrink-0" />;
+        return <File size={13} className="text-muted-foreground shrink-0" />;
     }
   };
 
@@ -127,22 +126,22 @@ export function AntigravityExplorer({
                   type="button"
                   onClick={() => toggleFolder(entry.path)}
                   style={{ paddingLeft: `${depth * 12 + 8}px` }}
-                  className="flex w-full items-center gap-1.5 py-1 text-xs text-slate-300 hover:bg-slate-800/60 rounded transition group text-left"
+                  className="flex w-full items-center gap-1.5 py-1 text-xs text-foreground hover:bg-accent rounded transition group text-left"
                 >
                   {isExpanded ? (
-                    <ChevronDown size={12} className="text-slate-500 group-hover:text-slate-300" />
+                    <ChevronDown size={12} className="text-muted-foreground group-hover:text-foreground" />
                   ) : (
-                    <ChevronRight size={12} className="text-slate-500 group-hover:text-slate-300" />
+                    <ChevronRight size={12} className="text-muted-foreground group-hover:text-foreground" />
                   )}
                   {isExpanded ? (
-                    <FolderOpen size={14} className="text-cyan-400 shrink-0" />
+                    <FolderOpen size={14} className="text-primary shrink-0" />
                   ) : (
-                    <Folder size={14} className="text-cyan-500 shrink-0" />
+                    <Folder size={14} className="text-primary shrink-0" />
                   )}
                   <span className="truncate font-medium">{entry.name}</span>
                 </button>
                 {isExpanded && entry.children && (
-                  <div className="border-l border-slate-800/60 ml-2">
+                  <div className="border-l border-border ml-2">
                     {renderTree(entry.children, depth + 1)}
                   </div>
                 )}
@@ -158,8 +157,8 @@ export function AntigravityExplorer({
               style={{ paddingLeft: `${depth * 12 + 16}px` }}
               className={`flex w-full items-center gap-2 py-1 text-xs rounded transition text-left group ${
                 isActive
-                  ? "bg-cyan-500/15 text-cyan-300 font-semibold border-l-2 border-cyan-400"
-                  : "text-slate-300 hover:bg-slate-800/60 hover:text-white"
+                  ? "bg-accent text-foreground font-semibold border-l-2 border-primary"
+                  : "text-muted-foreground hover:bg-accent hover:text-foreground"
               }`}
             >
               {getFileIcon(entry.name)}
@@ -172,17 +171,18 @@ export function AntigravityExplorer({
   };
 
   return (
-    <div className="flex flex-col h-full bg-[#0d131f] border-r border-[#1e2738] select-none text-xs">
+    <div className="flex flex-col h-full bg-sidebar border-r border-border select-none text-xs">
       {/* Header Bar */}
-      <div className="flex items-center justify-between border-b border-slate-800/80 px-3 py-2 bg-[#090d16]">
-        <span className="font-bold uppercase tracking-wider text-[11px] text-slate-400">
+      <div className="flex items-center justify-between border-b border-border px-3 py-2 bg-card">
+        <span className="font-bold uppercase tracking-wider text-[11px] text-muted-foreground">
           Explorer
         </span>
         <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={() => setIsCreatingFile(true)}
-            className="flex h-6 w-6 items-center justify-center rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300 transition"
+            aria-label="New File"
+            className="flex h-7 w-7 items-center justify-center rounded hover:bg-accent text-muted-foreground hover:text-foreground transition"
             title="New File..."
           >
             <Plus size={13} />
@@ -191,7 +191,8 @@ export function AntigravityExplorer({
             type="button"
             onClick={fetchTree}
             disabled={isLoading}
-            className="flex h-6 w-6 items-center justify-center rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300 transition"
+            aria-label="Refresh Explorer"
+            className="flex h-7 w-7 items-center justify-center rounded hover:bg-accent text-muted-foreground hover:text-foreground transition"
             title="Refresh Explorer"
           >
             <RefreshCw size={12} className={isLoading ? "animate-spin" : ""} />
@@ -200,21 +201,21 @@ export function AntigravityExplorer({
       </div>
 
       {/* Workspace Root Header */}
-      <div className="px-3 py-1.5 bg-[#0b101c] border-b border-slate-800/40 text-[10px] text-slate-500 flex items-center justify-between font-mono">
+      <div className="px-3 py-1.5 bg-secondary border-b border-border text-[10px] text-muted-foreground flex items-center justify-between font-mono">
         <span className="truncate">WORKSPACE: {workspaceInfo?.workspaceId || "sandbox"}</span>
-        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
       </div>
 
       {/* New File Inline Form */}
       {isCreatingFile && (
-        <form onSubmit={handleCreateFile} className="p-2 border-b border-slate-800 bg-[#121929]">
+        <form onSubmit={handleCreateFile} className="p-2 border-b border-border bg-card">
           <input
             type="text"
             autoFocus
             value={newFileName}
             onChange={(e) => setNewFileName(e.target.value)}
             placeholder="nama-file.js atau src/app.ts"
-            className="w-full bg-slate-900 border border-cyan-500/60 rounded px-2 py-1 text-xs text-white outline-none font-mono"
+            className="w-full bg-background border border-primary rounded px-2 py-1 text-xs text-foreground outline-none font-mono"
             onKeyDown={(e) => {
               if (e.key === "Escape") setIsCreatingFile(false);
             }}
@@ -223,13 +224,13 @@ export function AntigravityExplorer({
             <button
               type="button"
               onClick={() => setIsCreatingFile(false)}
-              className="px-2 py-0.5 rounded text-[10px] text-slate-400 hover:text-white"
+              className="px-2 py-0.5 rounded text-[10px] text-muted-foreground hover:text-foreground"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-2 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white text-[10px] font-semibold"
+              className="px-2 py-0.5 rounded bg-primary hover:opacity-90 text-primary-foreground text-[10px] font-semibold"
             >
               Create
             </button>
@@ -240,13 +241,13 @@ export function AntigravityExplorer({
       {/* File Tree List */}
       <div className="flex-1 overflow-y-auto p-1.5 custom-scrollbar">
         {tree.length === 0 && !isLoading ? (
-          <div className="flex flex-col items-center justify-center p-6 text-center text-slate-500 space-y-2">
-            <FolderOpen size={28} className="text-slate-600" />
+          <div className="flex flex-col items-center justify-center p-6 text-center text-muted-foreground space-y-2">
+            <FolderOpen size={28} className="text-muted-foreground/60" />
             <p className="text-xs">Workspace sandbox kosong.</p>
             <button
               type="button"
               onClick={() => setIsCreatingFile(true)}
-              className="text-[11px] text-cyan-400 hover:underline flex items-center gap-1"
+              className="text-[11px] text-primary hover:underline flex items-center gap-1"
             >
               <Plus size={11} />
               <span>Buat berkas baru</span>

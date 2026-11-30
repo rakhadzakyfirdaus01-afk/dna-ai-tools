@@ -94,22 +94,24 @@ export default function DashboardContent() {
     <div className="space-y-5 lg:space-y-8">
       {/* Welcome */}
 
-      <div className="rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-700 p-5 shadow-lg lg:rounded-3xl lg:p-8">
-        <p className="text-sm text-white/80 lg:text-base">
+      <div className="rounded-lg border border-border bg-card p-5 lg:p-8">
+        <p className="text-sm text-muted-foreground lg:text-base">
           {t.welcomeBack}
         </p>
 
-        <h1 className="mt-2 break-words text-2xl font-bold text-white lg:text-4xl">
-          {session?.user?.name ?? "User"}
+        <h1 className="mt-1.5 break-words text-2xl font-bold text-foreground lg:text-3xl">
+          {session?.user?.name ?? "Pengguna"}
         </h1>
 
-        <p className="mt-2 text-sm text-white/80 lg:text-base">
+        <p className="mt-2 text-sm text-muted-foreground lg:text-base">
           {t.welcomeDescription}
         </p>
 
-        <p className="mt-2 break-all text-sm text-white/80 lg:text-base">
-          {session?.user?.email}
-        </p>
+        {session?.user?.email && (
+          <p className="mt-2 break-all font-mono text-xs text-primary lg:text-sm">
+            {session.user.email}
+          </p>
+        )}
       </div>
 
       {/* Stats */}

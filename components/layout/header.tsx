@@ -109,56 +109,36 @@ export default function Header({
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-800 bg-[#0F172A]/90 backdrop-blur">
-
-      <div className="flex h-14 items-center justify-between px-3 lg:h-20 lg:px-8">
-
-        {/* LEFT */}
-
+    <header className="sticky top-0 z-40 border-b border-border bg-[var(--navbar-bg)] text-foreground backdrop-blur">
+      <div className="flex h-16 items-center justify-between px-3 lg:h-20 lg:px-8">
         <div className="flex items-center gap-2">
-
           <button
+            type="button"
             onClick={() => setMobileMenu(!mobileMenu)}
-            className="rounded-xl bg-slate-900 p-2 transition hover:bg-slate-800 lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-md border border-border bg-secondary text-foreground transition hover:bg-accent lg:hidden"
+            aria-label="Toggle Menu"
           >
-            <Menu size={22} />
+            <Menu size={20} />
           </button>
 
           <div>
-
-            <p className="hidden text-xs text-slate-400 lg:block lg:text-sm">
+            <p className="hidden text-xs text-muted-foreground lg:block lg:text-sm">
               {today}
             </p>
-
-            <h1 className="mt-1 text-lg font-bold text-white lg:text-2xl">
+            <h1 className="mt-0.5 text-lg font-bold text-foreground lg:text-2xl">
               DNA AI Platform
             </h1>
-
           </div>
-
         </div>
 
-        {/* RIGHT */}
-
         <div className="flex items-center gap-1.5 lg:gap-4">
-
-          {/* LANGUAGE */}
-
-          <div className="scale-90 lg:scale-100">
+          <div className="scale-95 lg:scale-100">
             <LanguageSwitcher />
           </div>
 
-          {/* SEARCH */}
-
           <div className="relative hidden lg:block">
-
-            <div className="flex h-11 w-80 items-center gap-3 rounded-xl border border-slate-700 bg-slate-900 px-4">
-
-              <Search
-                size={18}
-                className="text-slate-500"
-              />
-
+            <div className="flex h-11 w-80 items-center gap-3 rounded-md border border-border bg-secondary px-4">
+              <Search size={18} className="text-muted-foreground" />
               <input
                 value={search}
                 onChange={(e) => {
@@ -167,110 +147,83 @@ export default function Header({
                 }}
                 onFocus={() => setOpen(true)}
                 placeholder={t.search}
-                className="w-full bg-transparent text-white outline-none"
+                className="w-full bg-transparent text-foreground outline-none placeholder:text-muted-foreground"
               />
-
             </div>
 
             {open && search && (
-
-              <div className="absolute left-0 top-14 w-80 rounded-xl border border-slate-700 bg-[#0F172A] p-2">
-
+              <div className="absolute left-0 top-14 w-80 rounded-md border border-border bg-card p-2 shadow-lg">
                 {result.length > 0 ? (
-
                   result.map((item) => (
-
                     <button
+                      type="button"
                       key={item.path}
                       onClick={() => {
                         router.push(item.path);
                         setSearch("");
                         setOpen(false);
                       }}
-                      className="w-full rounded-lg px-4 py-3 text-left text-white hover:bg-slate-800"
+                      className="min-h-[44px] w-full rounded-md px-4 py-2 text-left text-foreground hover:bg-accent"
                     >
                       {item.name}
                     </button>
-
                   ))
-
                 ) : (
-
-                  <p className="px-4 py-3 text-sm text-slate-500">
+                  <p className="px-4 py-3 text-sm text-muted-foreground">
                     Tidak ditemukan.
                   </p>
-
                 )}
-
               </div>
-
             )}
-
           </div>
 
-          {/* NOTIFICATION */}
-
           <button
+            type="button"
             onClick={() => {
-              window.dispatchEvent(
-                new CustomEvent("open-notifications")
-              );
+              window.dispatchEvent(new CustomEvent("open-notifications"));
             }}
-            title="Notifications"
-            className="rounded-lg bg-slate-900 p-2.5 transition hover:bg-slate-800 lg:rounded-xl lg:p-3"
+            title="Notifikasi"
+            aria-label="Notifikasi"
+            className="flex h-11 w-11 items-center justify-center rounded-md border border-border bg-secondary text-foreground transition hover:bg-accent"
           >
-            <Bell size={20} />
+            <Bell size={18} />
           </button>
 
-          {/* PROFILE */}
-
           <div className="flex items-center gap-3">
-
             <div className="hidden text-right lg:block">
-
-              <p className="text-sm font-semibold text-white">
-                {session?.user?.name ?? "User"}
+              <p className="text-sm font-semibold text-foreground">
+                {session?.user?.name ?? "Pengguna"}
               </p>
-
-              <p className="text-xs text-cyan-400">
-                {t.user}
-              </p>
-
+              {session?.user?.email && (
+                <p className="text-xs font-mono text-muted-foreground">
+                  {session.user.email}
+                </p>
+              )}
               <button
-                onClick={() =>
-                  signOut({
-                    callbackUrl: "/login",
-                  })
-                }
-                className="text-xs text-red-400"
+                type="button"
+                onClick={() => signOut({ callbackUrl: "/login" })}
+                className="text-xs font-semibold text-primary hover:underline"
               >
                 {t.logout}
               </button>
-
             </div>
 
-            <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 text-base font-bold lg:h-12 lg:w-12 lg:text-lg">
-
+            <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-border bg-secondary text-base font-bold text-foreground lg:h-11 lg:w-11">
               {profileImage ? (
                 <ProfileAvatar
                   src={profileImage}
                   alt="Profile"
-                  size={48}
+                  size={44}
                   className="h-full w-full"
                   showLiveBadge={false}
                 />
               ) : (
                 session?.user?.name?.charAt(0) ?? "U"
               )}
-
             </div>
-
           </div>
-
         </div>
-
       </div>
-
     </header>
   );
 }

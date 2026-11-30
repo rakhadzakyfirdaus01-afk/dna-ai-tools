@@ -8,7 +8,6 @@ import {
   Download,
   FolderOpen,
   Search,
-  Sparkles,
   Terminal,
   Settings,
   HelpCircle,
@@ -85,40 +84,37 @@ export function AntigravityTitlebar({
   };
 
   return (
-    <header className="flex h-10 w-full items-center justify-between border-b border-[#1f293d] bg-[#090d16] px-2 text-xs select-none z-50 shrink-0">
+    <header className="flex h-11 w-full items-center justify-between border-b border-border bg-sidebar px-2 text-xs select-none z-50 shrink-0 text-foreground">
       {/* LEFT: DNA AI BRANDING & MENU BAR */}
       <div className="flex items-center gap-2">
-        {/* DNA AI Logo with Antigravity Neon Helix Glow */}
-        <div className="flex items-center gap-1.5 px-1.5 py-0.5 rounded-md hover:bg-slate-800/60 transition cursor-pointer">
-          <div className="relative flex h-5 w-5 items-center justify-center rounded-md bg-gradient-to-tr from-cyan-600 via-indigo-600 to-fuchsia-600 p-0.5 shadow-sm shadow-cyan-500/30">
-            <div className="flex h-full w-full items-center justify-center rounded-[3px] bg-[#090d16]">
-              <Sparkles className="h-3 w-3 text-cyan-400" />
-            </div>
+        <div className="flex items-center gap-1.5 px-1.5 py-0.5 rounded-md hover:bg-accent transition cursor-pointer">
+          <div className="flex h-5 w-5 items-center justify-center rounded-md border border-border bg-card">
+            <Terminal className="h-3 w-3 text-primary" />
           </div>
-          <span className="font-bold tracking-tight text-slate-100 flex items-center gap-1">
+          <span className="font-bold tracking-tight text-foreground flex items-center gap-1">
             DNA AI
-            <span className="text-[10px] px-1 py-0.2 rounded bg-cyan-950/80 text-cyan-400 border border-cyan-800/40 font-mono">
+            <span className="text-[10px] px-1.5 py-0.5 rounded bg-secondary text-foreground border border-border font-mono">
               Antigravity 2.0
             </span>
           </span>
         </div>
 
         {/* Dropdown Menus */}
-        <div className="relative flex items-center gap-0.5 text-slate-300">
+        <div className="relative flex items-center gap-0.5 text-muted-foreground">
           {/* File Menu */}
           <div className="relative">
             <button
               type="button"
               onClick={() => setActiveMenu(activeMenu === "file" ? null : "file")}
-              className={`px-2 py-1 rounded hover:bg-slate-800/80 hover:text-white transition ${
-                activeMenu === "file" ? "bg-slate-800 text-white" : ""
+              className={`px-2 py-1 rounded hover:bg-accent hover:text-foreground transition ${
+                activeMenu === "file" ? "bg-accent text-foreground" : ""
               }`}
             >
               File
             </button>
             {activeMenu === "file" && (
               <div
-                className="absolute left-0 top-full mt-1 w-48 rounded-lg border border-slate-800 bg-[#0d1322] p-1 shadow-2xl z-50 text-slate-300"
+                className="absolute left-0 top-full mt-1 w-48 rounded-lg border border-border bg-card p-1 shadow-xl z-50 text-foreground"
                 onMouseLeave={() => setActiveMenu(null)}
               >
                 <button
@@ -127,10 +123,10 @@ export function AntigravityTitlebar({
                     onNewFile?.();
                     setActiveMenu(null);
                   }}
-                  className="flex w-full items-center justify-between px-2.5 py-1.5 rounded hover:bg-cyan-600 hover:text-white text-left transition"
+                  className="flex w-full items-center justify-between px-2.5 py-1.5 rounded hover:bg-primary hover:text-primary-foreground text-left transition"
                 >
                   <span>New File...</span>
-                  <span className="text-[10px] text-slate-500">Ctrl+N</span>
+                  <span className="text-[10px] text-muted-foreground">Ctrl+N</span>
                 </button>
                 <button
                   type="button"
@@ -138,19 +134,19 @@ export function AntigravityTitlebar({
                     onRefreshWorkspace?.();
                     setActiveMenu(null);
                   }}
-                  className="flex w-full items-center justify-between px-2.5 py-1.5 rounded hover:bg-cyan-600 hover:text-white text-left transition"
+                  className="flex w-full items-center justify-between px-2.5 py-1.5 rounded hover:bg-primary hover:text-primary-foreground text-left transition"
                 >
                   <span>Refresh Workspace</span>
-                  <span className="text-[10px] text-slate-500">Ctrl+R</span>
+                  <span className="text-[10px] text-muted-foreground">Ctrl+R</span>
                 </button>
-                <div className="my-1 border-t border-slate-800" />
+                <div className="my-1 border-t border-border" />
                 <button
                   type="button"
                   onClick={() => {
                     handleInstallClick();
                     setActiveMenu(null);
                   }}
-                  className="flex w-full items-center gap-2 px-2.5 py-1.5 rounded hover:bg-cyan-600 hover:text-white text-left transition"
+                  className="flex w-full items-center gap-2 px-2.5 py-1.5 rounded hover:bg-primary hover:text-primary-foreground text-left transition"
                 >
                   <Download size={13} />
                   <span>Install Desktop App</span>
@@ -163,7 +159,7 @@ export function AntigravityTitlebar({
           <button
             type="button"
             onClick={() => onOpenCommandPalette?.()}
-            className="px-2 py-1 rounded hover:bg-slate-800/80 hover:text-white transition"
+            className="px-2 py-1 rounded hover:bg-accent hover:text-foreground transition"
           >
             Edit
           </button>
@@ -173,15 +169,15 @@ export function AntigravityTitlebar({
             <button
               type="button"
               onClick={() => setActiveMenu(activeMenu === "view" ? null : "view")}
-              className={`px-2 py-1 rounded hover:bg-slate-800/80 hover:text-white transition ${
-                activeMenu === "view" ? "bg-slate-800 text-white" : ""
+              className={`px-2 py-1 rounded hover:bg-accent hover:text-foreground transition ${
+                activeMenu === "view" ? "bg-accent text-foreground" : ""
               }`}
             >
               View
             </button>
             {activeMenu === "view" && (
               <div
-                className="absolute left-0 top-full mt-1 w-48 rounded-lg border border-slate-800 bg-[#0d1322] p-1 shadow-2xl z-50 text-slate-300"
+                className="absolute left-0 top-full mt-1 w-48 rounded-lg border border-border bg-card p-1 shadow-xl z-50 text-foreground"
                 onMouseLeave={() => setActiveMenu(null)}
               >
                 <button
@@ -190,10 +186,10 @@ export function AntigravityTitlebar({
                     onToggleExplorer?.();
                     setActiveMenu(null);
                   }}
-                  className="flex w-full items-center justify-between px-2.5 py-1.5 rounded hover:bg-cyan-600 hover:text-white text-left transition"
+                  className="flex w-full items-center justify-between px-2.5 py-1.5 rounded hover:bg-primary hover:text-primary-foreground text-left transition"
                 >
                   <span>Toggle Explorer</span>
-                  <span className="text-[10px] text-slate-500">Ctrl+B</span>
+                  <span className="text-[10px] text-muted-foreground">Ctrl+B</span>
                 </button>
                 <button
                   type="button"
@@ -201,22 +197,22 @@ export function AntigravityTitlebar({
                     onToggleTerminal?.();
                     setActiveMenu(null);
                   }}
-                  className="flex w-full items-center justify-between px-2.5 py-1.5 rounded hover:bg-cyan-600 hover:text-white text-left transition"
+                  className="flex w-full items-center justify-between px-2.5 py-1.5 rounded hover:bg-primary hover:text-primary-foreground text-left transition"
                 >
                   <span>Toggle Terminal</span>
-                  <span className="text-[10px] text-slate-500">Ctrl+`</span>
+                  <span className="text-[10px] text-muted-foreground">Ctrl+`</span>
                 </button>
-                <div className="my-1 border-t border-slate-800" />
+                <div className="my-1 border-t border-border" />
                 <button
                   type="button"
                   onClick={() => {
                     toggleFullscreen();
                     setActiveMenu(null);
                   }}
-                  className="flex w-full items-center justify-between px-2.5 py-1.5 rounded hover:bg-cyan-600 hover:text-white text-left transition"
+                  className="flex w-full items-center justify-between px-2.5 py-1.5 rounded hover:bg-primary hover:text-primary-foreground text-left transition"
                 >
                   <span>Toggle Fullscreen</span>
-                  <span className="text-[10px] text-slate-500">F11</span>
+                  <span className="text-[10px] text-muted-foreground">F11</span>
                 </button>
               </div>
             )}
@@ -226,7 +222,7 @@ export function AntigravityTitlebar({
           <button
             type="button"
             onClick={() => onToggleTerminal?.()}
-            className="px-2 py-1 rounded hover:bg-slate-800/80 hover:text-white transition"
+            className="px-2 py-1 rounded hover:bg-accent hover:text-foreground transition"
           >
             Terminal
           </button>
@@ -235,7 +231,7 @@ export function AntigravityTitlebar({
           <button
             type="button"
             onClick={() => alert("DNA AI Antigravity 2.0\nVersi Desktop IDE otonom dengan subagent multi-kolaborasi, security gate terverifikasi, dan workspace terisolasi.")}
-            className="px-2 py-1 rounded hover:bg-slate-800/80 hover:text-white transition"
+            className="px-2 py-1 rounded hover:bg-accent hover:text-foreground transition"
           >
             Help
           </button>
@@ -247,15 +243,15 @@ export function AntigravityTitlebar({
         <button
           type="button"
           onClick={() => onOpenCommandPalette?.()}
-          className="flex w-full items-center justify-between rounded-lg border border-slate-800/90 bg-[#121929]/80 hover:bg-[#162136] hover:border-cyan-500/40 px-3 py-1 text-slate-400 transition shadow-inner group"
+          className="flex w-full items-center justify-between rounded-lg border border-border bg-background hover:border-primary px-3 py-1 text-muted-foreground transition group"
         >
           <div className="flex items-center gap-2 truncate">
-            <Search size={13} className="text-slate-500 group-hover:text-cyan-400 transition" />
-            <span className="truncate text-[11px] text-slate-300 font-mono">
-              {workspaceName} <span className="text-slate-500">• Cari simbol, file, atau perintah (/plan, /goal)</span>
+            <Search size={13} className="text-muted-foreground group-hover:text-primary transition" />
+            <span className="truncate text-[11px] text-foreground font-mono">
+              {workspaceName} <span className="text-muted-foreground">/ Cari simbol, file, atau perintah (/plan, /goal)</span>
             </span>
           </div>
-          <span className="rounded bg-slate-800/80 border border-slate-700/60 px-1.5 py-0.2 text-[10px] text-slate-400 font-mono shrink-0">
+          <span className="rounded bg-secondary border border-border px-1.5 py-0.5 text-[10px] text-muted-foreground font-mono shrink-0">
             Ctrl+P
           </span>
         </button>
@@ -267,25 +263,26 @@ export function AntigravityTitlebar({
         <button
           type="button"
           onClick={handleInstallClick}
-          className="flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-gradient-to-r from-cyan-600/20 to-indigo-600/20 hover:from-cyan-600/30 hover:to-indigo-600/30 px-2 py-0.5 text-[11px] font-semibold text-cyan-300 shadow-sm transition"
-          title="Install DNA AI sebagai aplikasi desktop mandiri (mirip Microsoft Word / APK)"
+          className="flex items-center gap-1.5 rounded-lg border border-border bg-secondary hover:bg-accent px-2.5 py-1 text-[11px] font-semibold text-foreground transition"
+          title="Install DNA AI sebagai aplikasi desktop mandiri"
         >
-          <Download size={12} className="animate-bounce" />
+          <Download size={12} className="text-primary" />
           <span>Install Desktop App</span>
         </button>
 
         {/* Workspace Connection Indicator */}
-        <div className="hidden sm:flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-mono">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+        <div className="hidden sm:flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-600/30 text-emerald-700 dark:text-emerald-300 text-[10px] font-mono">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           <span>Writable Sandbox</span>
         </div>
 
-        {/* Windows Desktop Window Controls (_ [] X) */}
-        <div className="flex items-center ml-1 border-l border-slate-800/80 pl-2">
+        {/* Window Controls */}
+        <div className="flex items-center ml-1 border-l border-border pl-2">
           <button
             type="button"
             onClick={() => {}}
-            className="flex h-7 w-7 items-center justify-center rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200 transition"
+            aria-label="Minimize"
+            className="flex h-7 w-7 items-center justify-center rounded hover:bg-accent text-muted-foreground hover:text-foreground transition"
             title="Minimize"
           >
             <Minus size={13} />
@@ -293,7 +290,8 @@ export function AntigravityTitlebar({
           <button
             type="button"
             onClick={toggleFullscreen}
-            className="flex h-7 w-7 items-center justify-center rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200 transition"
+            aria-label="Maximize"
+            className="flex h-7 w-7 items-center justify-center rounded hover:bg-accent text-muted-foreground hover:text-foreground transition"
             title="Maximize"
           >
             <Square size={11} />
@@ -305,7 +303,8 @@ export function AntigravityTitlebar({
                 window.close();
               }
             }}
-            className="flex h-7 w-7 items-center justify-center rounded hover:bg-red-600 text-slate-400 hover:text-white transition"
+            aria-label="Close"
+            className="flex h-7 w-7 items-center justify-center rounded hover:bg-red-600 text-muted-foreground hover:text-white transition"
             title="Close"
           >
             <X size={13} />

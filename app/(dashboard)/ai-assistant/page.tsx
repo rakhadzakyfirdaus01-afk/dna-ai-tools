@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useSession, signOut } from "next-auth/react";
 import { useLanguage } from "@/components/shared/language-provider";
 import {
   Paperclip,
@@ -10,13 +11,11 @@ import {
   X,
   FileText,
   Image as ImageIcon,
-  Sparkles,
   Camera,
   Link2,
   ChevronDown,
   Check,
   Mic,
-  MicOff,
   Volume2,
   VolumeX,
   Plus,
@@ -26,26 +25,19 @@ import {
   Eye,
   Copy,
   PanelLeft,
-  PanelLeftClose,
   Trash2,
   Edit3,
   Search,
   Folder,
   MessageSquare,
-  MoreVertical,
-  Wand2,
   Gamepad2,
   Lightbulb,
-  Languages,
-  FileScan,
-  Bug,
   Film,
   Palette,
-  History,
-  Terminal,
-  Layout,
   Bot,
   Settings,
+  LogOut,
+  Loader2,
 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -125,14 +117,13 @@ export const CHAT_CATEGORIES: {
   id: ChatCategory;
   labelId: string;
   labelEn: string;
-  icon: string;
   badgeColor: string;
 }[] = [
-  { id: "all", labelId: "Semua", labelEn: "All", icon: "💬", badgeColor: "bg-slate-800 text-slate-300 border-slate-700" },
-  { id: "school", labelId: "Tugas / Kuliah", labelEn: "School / Study", icon: "🎓", badgeColor: "bg-amber-500/10 text-amber-300 border-amber-500/30" },
-  { id: "coding", labelId: "Coding & Tech", labelEn: "Coding & Tech", icon: "💻", badgeColor: "bg-emerald-500/10 text-emerald-300 border-emerald-500/30" },
-  { id: "casual", labelId: "Obrolan Santai", labelEn: "Casual Chat", icon: "☕", badgeColor: "bg-pink-500/10 text-pink-300 border-pink-500/30" },
-  { id: "general", labelId: "Umum", labelEn: "General", icon: "📁", badgeColor: "bg-blue-500/10 text-blue-300 border-blue-500/30" },
+  { id: "all", labelId: "Semua", labelEn: "All", badgeColor: "bg-secondary text-foreground border-border" },
+  { id: "school", labelId: "Belajar", labelEn: "Study", badgeColor: "bg-secondary text-foreground border-border" },
+  { id: "coding", labelId: "Coding", labelEn: "Coding", badgeColor: "bg-secondary text-foreground border-border" },
+  { id: "casual", labelId: "Santai", labelEn: "Casual", badgeColor: "bg-secondary text-foreground border-border" },
+  { id: "general", labelId: "Umum", labelEn: "General", badgeColor: "bg-secondary text-foreground border-border" },
 ];
 
 const SESSIONS_STORAGE_KEY = "dna_ai_assistant_sessions_v1";
@@ -239,6 +230,7 @@ function buildConversationContext(messages: Message[]) {
 }
 
 export default function Page() {
+  const { data: authSession } = useSession();
   const { locale } = useLanguage();
   const isEnglish = locale === "en";
   const router = useRouter();
@@ -527,41 +519,41 @@ export default function Page() {
   }, [isVoicePaused]);
 
   const ui = {
-    title: "Google Antigravity",
+    title: "DNA AI Assistant",
     subtitle: isEnglish
-      ? "Autonomous Coding & Agentic Studio 2.0"
-      : "Studio Agentic AI & Coding Otonom 2.0",
+      ? "Chat, coding, web research, and document analysis."
+      : "Obrolan AI, coding, riset web, dan analisis dokumen.",
     camera: isEnglish ? "Camera" : "Kamera",
     cameraDescription: isEnglish
-      ? "Take a photo to send to Antigravity"
-      : "Ambil foto untuk dikirim ke Antigravity",
+      ? "Take a photo to ask AI"
+      : "Ambil foto untuk dikirim ke AI",
     cancel: isEnglish ? "Cancel" : "Batal",
     takePhoto: isEnglish ? "Take photo" : "Ambil foto",
     upload: isEnglish ? "Attach" : "Lampirkan",
     photoLink: isEnglish ? "Photo Link" : "Link Foto",
     cameraDesktopNote: isEnglish
-      ? "Desktop only sends image URLs. File upload and camera are available on mobile."
-      : "Desktop hanya mengirim URL gambar. Upload file dan kamera tersedia di HP.",
-    placeholder: isEnglish ? "Type a prompt or /slash command..." : "Ketik instruksi atau perintah /slash...",
-    heroTitle: "Google Antigravity Studio",
+      ? "Desktop sends image files or URLs. Camera capture works directly on phones."
+      : "Desktop mengirim file atau URL gambar. Kamera aktif langsung di perangkat seluler.",
+    placeholder: isEnglish ? "Write a question or /slash command..." : "Tulis pertanyaan atau perintah /slash...",
+    heroTitle: isEnglish ? "What would you like to work on?" : "Apa yang ingin kamu kerjakan?",
     heroDescription: isEnglish
-      ? "Advanced agentic coding, interactive live terminal sandbox, artifacts canvas, and autonomous subagent orchestration."
-      : "Agentic coding cerdas, sandbox terminal interaktif langsung, kanvas artefak, dan orkestrasi subagen mandiri.",
-    techTitle: "🤖 AI Tech Assistant",
+      ? "Ask anything, enable Web search for live answers, or pick a /slash mode below."
+      : "Ajukan pertanyaan, aktifkan akses Web untuk jawaban terkini, atau pilih mode /slash.",
+    techTitle: "AI Tech Assistant",
     techDescription: isEnglish
       ? "Debug code and solve technology problems."
       : "Debug kode dan bantu masalah teknologi.",
-    imagePromptTitle: "🖼️ Image Prompt",
+    imagePromptTitle: "Image Prompt",
     imagePromptDescription: isEnglish
       ? "Create image prompts to match your needs."
       : "Buat prompt gambar sesuai kebutuhan.",
-    documentTitle: isEnglish ? "📄 AI Document" : "📄 Dokumen AI",
+    documentTitle: isEnglish ? "AI Document" : "Dokumen AI",
     documentDescription: isEnglish
       ? "Analyze and work with various documents."
       : "Analisis dan olah berbagai dokumen.",
     ocrTranslatorTitle: isEnglish
-      ? "🔎 Text Recognition & 🌐 Translator"
-      : "🔎 Pengenal Teks & 🌐 Penerjemah",
+      ? "Text Recognition & Translator"
+      : "Pengenal Teks & Penerjemah",
     ocrTranslatorDescription: isEnglish
       ? "Read text from images and translate it."
       : "Baca teks dari gambar dan terjemahkan.",
@@ -573,7 +565,7 @@ export default function Page() {
     sentPhotoAlt: isEnglish ? "Sent photo" : "Foto yang dikirim",
     startRecording: isEnglish ? "Start recording" : "Mulai rekaman",
     stopRecording: isEnglish ? "Stop recording" : "Hentikan rekaman",
-    voiceMessage: isEnglish ? "🎤 Voice message" : "🎤 Pesan suara",
+    voiceMessage: isEnglish ? "Voice message" : "Pesan suara",
     voiceProcessingError: isEnglish
       ? "Failed to process voice."
       : "Gagal memproses suara.",
@@ -581,24 +573,24 @@ export default function Page() {
       ? "AI did not generate audio."
       : "AI tidak menghasilkan suara.",
     aiSpeakingStatus: isEnglish
-      ? "🔊 AI is speaking..."
-      : "🔊 AI sedang berbicara...",
+      ? "AI is speaking..."
+      : "AI sedang berbicara...",
     voiceFinishedTitle: isEnglish ? "AI Voice finished" : "AI Voice selesai",
     voiceFinishedMessage: isEnglish
       ? "The AI answer was successfully generated and played."
       : "Jawaban AI berhasil dibuat dan diputar.",
     voiceAudioFailed: isEnglish
-      ? "⚠️ AI voice could not be played."
-      : "⚠️ Suara AI gagal diputar.",
+      ? "AI voice could not be played."
+      : "Suara AI gagal diputar.",
     voiceBlocked: isEnglish
-      ? "⚠️ AI voice was blocked by the browser. Tap the screen and try again."
-      : "⚠️ Suara AI diblokir browser. Coba ketuk layar lalu ulangi.",
+      ? "AI voice was blocked by the browser. Tap the screen and try again."
+      : "Suara AI diblokir browser. Ketuk layar lalu ulangi.",
     voiceGeneralError: isEnglish
       ? "Failed to process AI voice."
       : "Gagal memproses suara AI.",
     aiFinishedTitle: isEnglish ? "AI Assistant finished" : "AI Asisten selesai",
     aiFinishedMessage: isEnglish
-      ? "The request was processed successfully and the AI answer is available."
+      ? "The request was processed and the answer is ready."
       : "Permintaan berhasil diproses dan jawaban AI sudah tersedia.",
     aiGeneralError: isEnglish
       ? "An error occurred while processing the request."
@@ -610,17 +602,17 @@ export default function Page() {
       ? "This browser does not support microphone access."
       : "Browser ini tidak mendukung mikrofon.",
     micDenied: isEnglish
-      ? "Microphone access is blocked by Windows or your browser. Please check Windows Settings (Privacy & security > Microphone: ON) and click the lock/settings icon next to the URL to Allow microphone."
-      : "Akses mikrofon diblokir oleh sistem Windows atau browser. Silakan aktifkan izin mikrofon di Pengaturan Windows (Privasi & keamanan > Mikrofon: ON) serta klik ikon gembok/setelan di samping URL browser lalu pilih Izinkan (Allow).",
+      ? "Microphone access is blocked by Windows or your browser. Allow microphone permissions and try again."
+      : "Akses mikrofon diblokir oleh Windows atau browser. Aktifkan izin mikrofon lalu coba lagi.",
     micNotFound: isEnglish
-      ? "No microphone found on this device. Please connect a microphone and try again."
+      ? "No microphone found on this device. Connect a microphone and try again."
       : "Mikrofon tidak ditemukan pada perangkat ini. Sambungkan mikrofon lalu coba lagi.",
     micBusy: isEnglish
-      ? "The microphone is currently in use by another app (e.g. Discord, Zoom, Game). Please close the other app and try again."
-      : "Mikrofon sedang digunakan oleh aplikasi lain (seperti Discord, Zoom, atau Game). Silakan tutup aplikasi tersebut lalu coba lagi.",
+      ? "The microphone is currently in use by another app. Close the other app and try again."
+      : "Mikrofon sedang digunakan aplikasi lain. Tutup aplikasi tersebut lalu coba lagi.",
     cameraDenied: isEnglish
       ? "Camera permission was denied. Allow camera access for this site and try again."
-      : "Izin kamera ditolak. Izinkan kamera untuk situs ini lalu coba lagi.",
+      : "Izin kamera ditolak. Izinkan akses kamera untuk situs ini lalu coba lagi.",
     cameraNotFound: isEnglish
       ? "No camera was found on this device."
       : "Kamera tidak ditemukan pada perangkat ini.",
@@ -628,14 +620,14 @@ export default function Page() {
       ? "The camera is being used by another application."
       : "Kamera sedang digunakan aplikasi lain.",
     cameraSecurity: isEnglish
-      ? "Camera access is blocked by the browser or security settings."
+      ? "Camera access is blocked by browser security settings."
       : "Akses kamera diblokir oleh browser atau pengaturan keamanan.",
     cameraGeneric: isEnglish
       ? "Could not access the camera."
       : "Tidak dapat mengakses kamera.",
     quotaMessage: isEnglish
-      ? "⚠️ AI usage limit is currently reached.\\n\\nPlease try again after"
-      : "⚠️ Batas penggunaan AI sedang tercapai.\n\nSilakan coba lagi setelah",
+      ? "AI usage limit reached.\n\nPlease try again after"
+      : "Batas penggunaan AI sedang tercapai.\n\nSilakan coba lagi setelah",
     voiceFeature: isEnglish ? "AI Assistant" : "AI Asisten",
     tools: isEnglish ? "Tools" : "Fitur",
     cameraTool: isEnglish ? "Camera" : "Kamera",
@@ -839,7 +831,7 @@ export default function Page() {
         {
           id: Date.now(),
           role: "assistant",
-          content: `⚠️ ${message}`,
+          content: message,
         },
       ]);
     } finally {
@@ -1321,8 +1313,8 @@ export default function Page() {
 
       let contentMsg =
         error instanceof Error
-          ? `⚠️ ${error.message}`
-          : "⚠️ Mikrofon tidak dapat digunakan.";
+          ? error.message
+          : "Mikrofon tidak dapat digunakan.";
 
       if (
         errorName === "NotAllowedError" ||
@@ -1330,18 +1322,18 @@ export default function Page() {
         rawMsg.includes("permission") ||
         rawMsg.includes("denied")
       ) {
-        contentMsg = `⚠️ ${ui.micDenied}`;
+        contentMsg = ui.micDenied;
       } else if (
         errorName === "NotFoundError" ||
         rawMsg.includes("not found")
       ) {
-        contentMsg = `⚠️ ${ui.micNotFound}`;
+        contentMsg = ui.micNotFound;
       } else if (
         errorName === "NotReadableError" ||
         rawMsg.includes("busy") ||
         rawMsg.includes("in use")
       ) {
-        contentMsg = `⚠️ ${ui.micBusy}`;
+        contentMsg = ui.micBusy;
       }
 
       setMessages((prev) => [
@@ -1520,7 +1512,7 @@ export default function Page() {
               id: Date.now() + 1,
               role: "assistant",
               content:
-                `⚠️ Batas penggunaan AI sedang tercapai.\n\n` +
+                `Batas penggunaan AI sedang tercapai.\n\n` +
                 `Silakan coba lagi setelah ${retryText}.`,
             },
           ]);
@@ -1902,7 +1894,7 @@ export default function Page() {
             id: Date.now() + 1,
             role: "assistant",
             content:
-              `⚠️ Batas penggunaan AI sedang tercapai.\n\n` +
+              `Batas penggunaan AI sedang tercapai.\n\n` +
               `Silakan coba lagi setelah ${retryText}.`,
           };
 
@@ -1990,7 +1982,7 @@ export default function Page() {
             : "Jawaban AI untuk tugas Anda sudah siap. Ketuk untuk melihat hasilnya.";
 
         sendBackgroundNotification({
-          title: "DNA AI - Tugas Selesai! ✨",
+          title: "DNA AI - Tugas Selesai",
           body: previewText,
           url: "/ai-assistant",
           tag: "dna-ai-task-done",
@@ -2088,15 +2080,15 @@ export default function Page() {
   }
 
   const renderSidebarContent = () => (
-    <div className="flex flex-col h-full p-3.5 space-y-3">
-      {/* HEADER & NEW CHAT BUTTON */}
+    <div className="flex h-full flex-col space-y-3 p-3.5 text-sidebar-foreground">
+      {/* Sidebar Header */}
       <div className="flex items-center justify-between gap-2 px-1">
         <div className="flex items-center gap-2">
-          <MessageSquare size={17} className="text-cyan-400" />
-          <span className="text-xs sm:text-sm font-bold text-foreground tracking-wide">
-            {isEnglish ? "Chats & Folders" : "Daftar Obrolan"}
+          <MessageSquare size={17} className="text-primary" aria-hidden="true" />
+          <span className="text-sm font-bold tracking-tight text-sidebar-foreground">
+            {isEnglish ? "Conversations" : "Daftar Obrolan"}
           </span>
-          <span className="rounded-full bg-cyan-500/10 px-2 py-0.5 text-[10px] font-semibold text-cyan-400 border border-cyan-500/20">
+          <span className="rounded-sm border border-border bg-card px-1.5 py-0.5 font-mono text-[11px] font-semibold text-muted-foreground">
             {sessions.length}
           </span>
         </div>
@@ -2107,142 +2099,139 @@ export default function Page() {
             setSidebarOpen(false);
             setMobileSidebarOpen(false);
           }}
-          className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white md:hidden"
-          title={isEnglish ? "Close" : "Tutup"}
+          className="flex h-11 w-11 items-center justify-center rounded-md border border-border bg-card text-muted-foreground hover:bg-accent hover:text-foreground md:hidden"
+          aria-label={isEnglish ? "Close sidebar" : "Tutup daftar obrolan"}
         >
           <X size={18} />
         </button>
       </div>
 
-      {/* + CHAT BARU BUTTON */}
+      {/* New Chat Button */}
       <button
         type="button"
         onClick={() => handleCreateNewChat()}
-        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-lg transition hover:opacity-90 active:scale-[0.98]"
+        className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-95"
       >
-        <Plus size={16} />
-        <span>{isEnglish ? "New Chat" : "+ Chat Baru"}</span>
+        <Plus size={16} aria-hidden="true" />
+        <span>{isEnglish ? "New Chat" : "Chat Baru"}</span>
       </button>
 
-      {/* SEARCH INPUT */}
+      {/* Search Sessions */}
       <div className="relative">
-        <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+        <Search
+          size={14}
+          aria-hidden="true"
+          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+        />
         <input
           type="text"
           value={sessionSearch}
           onChange={(e) => setSessionSearch(e.target.value)}
+          aria-label={isEnglish ? "Search conversations" : "Cari obrolan"}
           placeholder={isEnglish ? "Search chats..." : "Cari obrolan..."}
-          className="w-full rounded-xl border border-slate-800 bg-slate-900/80 pl-8 pr-7 py-1.5 text-xs text-slate-200 outline-none placeholder:text-slate-500 focus:border-cyan-500/50"
+          className="min-h-[40px] w-full rounded-md border border-border bg-input pl-9 pr-8 py-1.5 text-xs text-foreground outline-none placeholder:text-muted-foreground focus:border-primary"
         />
         {sessionSearch && (
           <button
             type="button"
             onClick={() => setSessionSearch("")}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+            aria-label={isEnglish ? "Clear search" : "Hapus pencarian"}
+            className="absolute right-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground"
           >
-            <X size={12} />
+            <X size={13} />
           </button>
         )}
       </div>
 
-      {/* SESSION FILTER */}
-      <div className="space-y-1">
-        <div className="flex items-center gap-1 overflow-x-auto pb-0.5 no-scrollbar">
-          {CHAT_CATEGORIES.map((cat) => {
-            const isActive = selectedCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`flex shrink-0 items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-medium transition ${
-                  isActive
-                    ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm"
-                    : "bg-slate-900/60 text-slate-400 hover:bg-slate-800 hover:text-slate-200 border border-transparent"
-                }`}
-              >
-                <span>{cat.icon}</span>
-                <span>{isEnglish ? cat.labelEn : cat.labelId}</span>
-              </button>
-            );
-          })}
-        </div>
+      {/* Category Filter */}
+      <div className="flex items-center gap-1 overflow-x-auto pb-0.5 no-scrollbar">
+        {CHAT_CATEGORIES.map((cat) => {
+          const isActive = selectedCategory === cat.id;
+          return (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setSelectedCategory(cat.id)}
+              className={`min-h-[36px] shrink-0 rounded-md border px-2.5 py-1 text-xs font-medium transition ${
+                isActive
+                  ? "border-primary bg-primary text-primary-foreground font-semibold"
+                  : "border-border bg-card text-muted-foreground hover:bg-accent hover:text-foreground"
+              }`}
+            >
+              {isEnglish ? cat.labelEn : cat.labelId}
+            </button>
+          );
+        })}
       </div>
 
-      {/* CHATS LIST */}
-      <div className="flex-1 overflow-y-auto space-y-1.5 pr-1 text-xs">
+      {/* Sessions List */}
+      <div className="flex-1 space-y-1.5 overflow-y-auto pr-0.5 text-xs">
         {filteredSessions.length === 0 ? (
-          <div className="p-4 text-center text-slate-500">
-            <p>{isEnglish ? "No chats found." : "Belum ada obrolan di folder ini."}</p>
+          <div className="rounded-md border border-border bg-card p-4 text-center text-muted-foreground">
+            <p>{isEnglish ? "No chats in this category." : "Belum ada obrolan di kategori ini."}</p>
             <button
               type="button"
               onClick={() => handleCreateNewChat(selectedCategory === "all" ? "general" : selectedCategory)}
-              className="mt-2 text-cyan-400 hover:underline"
+              className="mt-2 font-semibold text-primary hover:underline"
             >
-              {isEnglish ? "+ Start a new chat" : "+ Mulai chat baru"}
+              {isEnglish ? "Start a new chat" : "Mulai chat baru"}
             </button>
           </div>
         ) : (
           filteredSessions.map((session) => {
             const isActive = session.id === activeSessionId;
-            const catMeta = CHAT_CATEGORIES.find((c) => c.id === session.category) || CHAT_CATEGORIES[4];
             const isEditing = editingSessionId === session.id;
 
             return (
               <div
                 key={session.id}
-                onClick={() => handleSelectSession(session.id)}
-                className={`group relative flex items-center justify-between rounded-xl px-3 py-2.5 transition cursor-pointer border ${
+                className={`group flex items-center justify-between gap-1 rounded-md border px-2.5 py-2 transition ${
                   isActive
-                    ? "bg-cyan-500/10 border-cyan-500/40 text-foreground shadow-[0_0_12px_rgba(6,182,212,0.15)]"
-                    : "bg-slate-900/40 border-slate-800/60 text-slate-300 hover:bg-slate-800/70 hover:text-foreground hover:border-slate-700"
+                    ? "border-primary bg-secondary text-foreground"
+                    : "border-border bg-card text-card-foreground hover:bg-accent"
                 }`}
               >
-                <div className="flex items-center gap-2 min-w-0 flex-1">
-                  <span className="text-sm shrink-0">{catMeta.icon}</span>
-
-                  {isEditing ? (
-                    <form
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        handleSaveRename(session.id);
-                      }}
-                      onClick={(e) => e.stopPropagation()}
-                      className="flex items-center gap-1 flex-1 min-w-0"
-                    >
-                      <input
-                        type="text"
-                        value={editingTitle}
-                        onChange={(e) => setEditingTitle(e.target.value)}
-                        onBlur={() => handleSaveRename(session.id)}
-                        autoFocus
-                        className="w-full rounded bg-slate-950 px-1.5 py-0.5 text-xs text-white outline-none border border-cyan-500"
-                      />
-                      <button type="submit" className="text-cyan-400 hover:text-white">
-                        <Check size={12} />
-                      </button>
-                    </form>
-                  ) : (
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate font-medium leading-5">
-                        {session.title || (isEnglish ? "New Chat" : "Chat Baru")}
-                      </p>
-                      <p className="text-[10px] text-slate-500">
-                        {session.messages?.length || 0} {isEnglish ? "messages" : "pesan"} • {formatTimeAgo(session.updatedAt, locale)}
-                      </p>
-                    </div>
-                  )}
-                </div>
-
-                {/* ACTION BUTTONS (Rename, Change Folder, Delete) */}
-                {!isEditing && (
-                  <div
-                    className={`flex items-center gap-1 shrink-0 ${
-                      isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"
-                    } transition`}
-                    onClick={(e) => e.stopPropagation()}
+                {isEditing ? (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      handleSaveRename(session.id);
+                    }}
+                    className="flex min-w-0 flex-1 items-center gap-1"
                   >
-                    {/* Category / Folder picker */}
+                    <input
+                      type="text"
+                      value={editingTitle}
+                      onChange={(e) => setEditingTitle(e.target.value)}
+                      onBlur={() => handleSaveRename(session.id)}
+                      autoFocus
+                      className="min-h-[34px] w-full rounded-sm border border-primary bg-input px-2 py-0.5 text-xs text-foreground outline-none"
+                    />
+                    <button
+                      type="submit"
+                      aria-label={isEnglish ? "Save title" : "Simpan judul"}
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-primary hover:bg-accent"
+                    >
+                      <Check size={14} />
+                    </button>
+                  </form>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => handleSelectSession(session.id)}
+                    className="min-w-0 flex-1 text-left"
+                  >
+                    <p className="truncate text-xs font-semibold text-foreground">
+                      {session.title || (isEnglish ? "New Chat" : "Chat Baru")}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-muted-foreground">
+                      {session.messages?.length || 0} {isEnglish ? "messages" : "pesan"} · {formatTimeAgo(session.updatedAt, locale)}
+                    </p>
+                  </button>
+                )}
+
+                {!isEditing && (
+                  <div className="flex shrink-0 items-center gap-0.5">
                     <div className="relative">
                       <button
                         type="button"
@@ -2251,25 +2240,22 @@ export default function Page() {
                             categoryMenuSessionId === session.id ? null : session.id
                           )
                         }
-                        className="rounded p-1 text-slate-400 hover:bg-slate-700 hover:text-cyan-300 transition"
-                        title={isEnglish ? "Move to folder" : "Pindah folder"}
+                        className="flex h-8 w-8 items-center justify-center rounded-sm text-muted-foreground transition hover:bg-accent hover:text-foreground"
+                        title={isEnglish ? "Move folder" : "Pindah kategori"}
+                        aria-label={isEnglish ? "Move folder" : "Pindah kategori"}
                       >
-                        <Folder size={12} />
+                        <Folder size={13} />
                       </button>
 
                       {categoryMenuSessionId === session.id && (
-                        <div className="absolute right-0 top-full z-40 mt-1 w-36 rounded-xl border border-slate-700 bg-slate-900 p-1 shadow-2xl backdrop-blur">
-                          <div className="px-2 py-1 text-[10px] font-semibold text-slate-400 uppercase">
-                            {isEnglish ? "Select Folder" : "Pilih Folder"}
-                          </div>
+                        <div className="absolute right-0 top-full z-40 mt-1 w-36 rounded-md border border-border bg-card p-1 shadow-xl">
                           {CHAT_CATEGORIES.filter((c) => c.id !== "all").map((cat) => (
                             <button
                               key={cat.id}
                               type="button"
                               onClick={(e) => handleChangeCategory(session.id, cat.id as any, e)}
-                              className="flex w-full items-center gap-1.5 rounded-lg px-2 py-1 text-[11px] text-left text-slate-200 hover:bg-slate-800 transition"
+                              className="flex min-h-[34px] w-full items-center rounded-sm px-2.5 py-1 text-left text-xs text-card-foreground hover:bg-accent"
                             >
-                              <span>{cat.icon}</span>
                               <span className="truncate">{isEnglish ? cat.labelEn : cat.labelId}</span>
                             </button>
                           ))}
@@ -2277,24 +2263,24 @@ export default function Page() {
                       )}
                     </div>
 
-                    {/* Rename */}
                     <button
                       type="button"
                       onClick={(e) => handleStartRename(session, e)}
-                      className="rounded p-1 text-slate-400 hover:bg-slate-700 hover:text-white transition"
+                      className="flex h-8 w-8 items-center justify-center rounded-sm text-muted-foreground transition hover:bg-accent hover:text-foreground"
                       title={isEnglish ? "Rename" : "Ubah nama"}
+                      aria-label={isEnglish ? "Rename" : "Ubah nama"}
                     >
-                      <Edit3 size={12} />
+                      <Edit3 size={13} />
                     </button>
 
-                    {/* Delete */}
                     <button
                       type="button"
                       onClick={(e) => handleDeleteSession(session.id, e)}
-                      className="rounded p-1 text-slate-400 hover:bg-red-500/20 hover:text-red-400 transition"
+                      className="flex h-8 w-8 items-center justify-center rounded-sm text-muted-foreground transition hover:bg-accent hover:text-primary"
                       title={isEnglish ? "Delete" : "Hapus chat"}
+                      aria-label={isEnglish ? "Delete" : "Hapus chat"}
                     >
-                      <Trash2 size={12} />
+                      <Trash2 size={13} />
                     </button>
                   </div>
                 )}
@@ -2304,90 +2290,97 @@ export default function Page() {
         )}
       </div>
 
-      {/* SIDEBAR FOOTER: BACK TO DASHBOARD, DOWNLOAD & SETTINGS */}
-      <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 shrink-0">
-        <button
-          type="button"
-          onClick={() => router.push("/")}
-          className="flex items-center gap-1.5 px-2 py-1.5 rounded-lg hover:bg-slate-800 hover:text-white transition"
-          title="Kembali ke Dashboard Utama"
-        >
-          <Image src="/logo-dna.png" alt="DNA" width={16} height={16} className="object-contain" />
-          <span className="font-medium text-slate-300">DNA Platform</span>
-        </button>
-        <div className="flex items-center gap-1">
+      {/* Sidebar Account & Footer */}
+      <div className="shrink-0 space-y-2 border-t border-sidebar-border pt-3 text-xs">
+        {authSession?.user?.email && (
+          <div className="flex items-center justify-between gap-2 rounded-md border border-border bg-card px-2.5 py-2">
+            <div className="min-w-0">
+              <p className="truncate font-semibold text-card-foreground">
+                {authSession.user.name || "Akun Gmail"}
+              </p>
+              <p className="truncate font-mono text-[11px] text-muted-foreground">
+                {authSession.user.email}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => signOut({ callbackUrl: "/login" })}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-border bg-secondary text-foreground hover:bg-accent"
+              title={isEnglish ? "Switch Gmail account" : "Ganti akun Gmail"}
+              aria-label={isEnglish ? "Switch Gmail account" : "Ganti akun Gmail"}
+            >
+              <LogOut size={14} />
+            </button>
+          </div>
+        )}
+
+        <div className="flex items-center justify-between gap-1 text-muted-foreground">
           <button
             type="button"
-            onClick={() => router.push("/download")}
-            className="flex items-center gap-1 px-2 py-1.5 rounded-lg hover:bg-slate-800 hover:text-white transition"
-            title={isEnglish ? "Download DNA AI App" : "Unduh Aplikasi DNA AI"}
+            onClick={() => router.push("/dashboard")}
+            className="flex min-h-[40px] items-center gap-2 rounded-md px-2 py-1.5 text-foreground transition hover:bg-accent"
           >
-            <Download size={14} />
-            <span>{isEnglish ? "Get App" : "Unduh"}</span>
+            <Image src="/logo-dna.png" alt="DNA" width={16} height={16} className="object-contain" />
+            <span className="font-semibold">Menu Tools</span>
           </button>
-          <button
-            type="button"
-            onClick={() => router.push("/settings")}
-            className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-white transition"
-            title="Pengaturan Akun"
-          >
-            <Settings size={15} />
-          </button>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => router.push("/download")}
+              className="flex min-h-[40px] items-center gap-1.5 rounded-md px-2.5 py-1.5 text-foreground transition hover:bg-accent"
+              title={isEnglish ? "Download App" : "Unduh Aplikasi"}
+            >
+              <Download size={14} />
+              <span>{isEnglish ? "App" : "Unduh"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => router.push("/settings")}
+              className="flex h-10 w-10 items-center justify-center rounded-md text-foreground transition hover:bg-accent"
+              title={isEnglish ? "Account Settings" : "Pengaturan Akun"}
+              aria-label={isEnglish ? "Account Settings" : "Pengaturan Akun"}
+            >
+              <Settings size={15} />
+            </button>
+          </div>
         </div>
       </div>
     </div>
   );
 
   return (
-    <div className="flex h-screen w-full flex-col overflow-hidden bg-background">
+    <div className="flex h-screen w-full flex-col overflow-hidden bg-background text-foreground">
 
       {/* CAMERA MODAL */}
-
       {cameraOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-
-          <div className="w-full max-w-3xl overflow-hidden rounded-3xl border border-border bg-card shadow-2xl">
-
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4">
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="w-full max-w-3xl overflow-hidden rounded-lg border border-border bg-card shadow-2xl"
+          >
             <div className="flex items-center justify-between border-b border-border px-5 py-4">
-
               <div className="flex items-center gap-3">
-
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600">
-
-                  <Camera
-                    size={20}
-                    className="text-white"
-                  />
-
+                <div className="flex h-10 w-10 items-center justify-center rounded-md bg-primary text-primary-foreground">
+                  <Camera size={20} />
                 </div>
-
                 <div>
-
-                  <h2 className="font-semibold text-foreground">
-                    {ui.camera}
-                  </h2>
-
-                  <p className="text-xs text-muted-foreground">
-                    {ui.cameraDescription}
-                  </p>
-
+                  <h2 className="font-semibold text-foreground">{ui.camera}</h2>
+                  <p className="text-xs text-muted-foreground">{ui.cameraDescription}</p>
                 </div>
-
               </div>
 
               <button
                 type="button"
                 onClick={closeCamera}
-                className="rounded-xl p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+                aria-label={ui.cancel}
+                className="flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground transition hover:bg-accent hover:text-foreground"
               >
                 <X size={20} />
               </button>
-
             </div>
 
-
             <div className="bg-black">
-
               <video
                 ref={videoRef}
                 autoPlay
@@ -2395,63 +2388,47 @@ export default function Page() {
                 muted
                 controls={false}
                 disablePictureInPicture
-                className="block min-h-[280px] max-h-[65vh] w-full object-contain"
+                className="block max-h-[65vh] min-h-[280px] w-full object-contain"
               />
-
             </div>
 
-
             <div className="flex items-center justify-center gap-4 px-5 py-5">
-
               <button
                 type="button"
                 onClick={closeCamera}
-                className="rounded-2xl border border-slate-700 px-5 py-3 text-sm font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white"
+                className="min-h-[44px] rounded-md border border-border bg-secondary px-5 py-2.5 text-sm font-medium text-foreground transition hover:bg-accent"
               >
                 {ui.cancel}
               </button>
 
-
               <button
                 type="button"
                 onClick={capturePhoto}
-                className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-slate-950 shadow-lg transition hover:scale-105"
+                className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition hover:opacity-95"
                 aria-label={ui.takePhoto}
               >
-
-                <div className="flex h-12 w-12 items-center justify-center rounded-full border-4 border-slate-900">
-
-                  <Camera size={22} />
-
-                </div>
-
+                <Camera size={24} />
               </button>
-
             </div>
-
           </div>
-
         </div>
       )}
 
-
       {/* MAIN CONTAINER: SIDEBAR + CHAT AREA */}
-      <div className="relative flex flex-1 gap-0 overflow-hidden h-full">
-        {/* DESKTOP SIDEBAR */}
+      <div className="relative flex h-full flex-1 overflow-hidden">
         {sidebarOpen && (
-          <aside className="hidden md:flex w-72 lg:w-80 shrink-0 flex-col border-r border-border/80 bg-slate-950/95 backdrop-blur overflow-hidden transition-all duration-300">
+          <aside className="hidden w-72 shrink-0 flex-col overflow-hidden border-r border-sidebar-border bg-sidebar lg:w-80 md:flex">
             {renderSidebarContent()}
           </aside>
         )}
 
-        {/* MOBILE DRAWER OVERLAY */}
         {mobileSidebarOpen && (
           <div
-            className="fixed inset-0 z-50 flex md:hidden bg-black/70 backdrop-blur-sm animate-in fade-in duration-200"
+            className="fixed inset-0 z-50 flex bg-black/70 md:hidden"
             onClick={() => setMobileSidebarOpen(false)}
           >
             <div
-              className="w-80 max-w-[85vw] h-full flex flex-col bg-slate-950 border-r border-border shadow-2xl animate-in slide-in-from-left duration-200"
+              className="flex h-full w-80 max-w-[85vw] flex-col border-r border-sidebar-border bg-sidebar shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               {renderSidebarContent()}
@@ -2460,43 +2437,42 @@ export default function Page() {
         )}
 
         {/* CHAT AREA */}
-        <div className="flex flex-1 flex-col overflow-hidden bg-background min-w-0">
-          {/* TOP MINI BAR: Toggle Sidebar, Model Selector, Active Session Title, New Chat */}
-          <div className="flex items-center justify-between border-b border-border/60 bg-background/95 px-4 py-3 backdrop-blur gap-2 z-20">
-            <div className="flex items-center gap-3 min-w-0">
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-background">
+          {/* TOP MINI BAR */}
+          <div className="z-20 flex items-center justify-between gap-2 border-b border-border bg-background px-4 py-2.5">
+            <div className="flex min-w-0 items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => {
                   setSidebarOpen((prev) => !prev);
                   setMobileSidebarOpen((prev) => !prev);
                 }}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-slate-300 transition hover:bg-slate-800 hover:text-white"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border bg-secondary text-foreground transition hover:bg-accent"
                 title={sidebarOpen ? (isEnglish ? "Hide Chat List" : "Sembunyikan Obrolan") : (isEnglish ? "Show Chat List" : "Tampilkan Obrolan")}
                 aria-label="Toggle Chat Sidebar"
               >
                 <PanelLeft size={18} />
               </button>
 
-              {/* Model Selector Dropdown (ChatGPT-Style in Top Bar) */}
               <div className="relative">
                 <button
                   type="button"
                   onClick={() => setModelMenuOpen((prev) => !prev)}
                   disabled={loading}
-                  className="flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-foreground hover:bg-slate-800 transition"
+                  className="flex min-h-[44px] items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground transition hover:bg-accent"
                 >
-                  <Sparkles size={14} className="text-cyan-400" />
-                  <span className="font-bold">
+                  <span>
                     {MODEL_OPTIONS.find((option) => option.id === selectedModel)?.name.split(" ")[0] ?? "DNA AI"}
                   </span>
                   <ChevronDown
                     size={14}
-                    className={`text-slate-400 transition-transform ${modelMenuOpen ? "rotate-180" : ""}`}
+                    aria-hidden="true"
+                    className={`text-muted-foreground transition-transform ${modelMenuOpen ? "rotate-180" : ""}`}
                   />
                 </button>
 
                 {modelMenuOpen && (
-                  <div className="absolute top-full left-0 z-50 mt-1 w-[280px] overflow-hidden rounded-2xl border border-slate-700 bg-slate-900/98 p-1.5 shadow-2xl backdrop-blur-md">
+                  <div className="absolute left-0 top-full z-50 mt-1 w-[280px] overflow-hidden rounded-md border border-border bg-card p-1.5 shadow-xl">
                     {MODEL_OPTIONS.map((option) => (
                       <button
                         key={option.id}
@@ -2505,26 +2481,24 @@ export default function Page() {
                           setSelectedModel(option.id);
                           setModelMenuOpen(false);
                         }}
-                        className={`flex w-full items-start gap-2.5 rounded-xl px-3 py-2.5 text-left transition ${
+                        className={`flex min-h-[44px] w-full items-start gap-2.5 rounded-sm px-3 py-2 text-left transition ${
                           selectedModel === option.id
-                            ? "bg-cyan-500/15 border border-cyan-500/30 text-cyan-300"
-                            : "hover:bg-slate-800 text-slate-200"
+                            ? "border border-primary bg-secondary text-foreground"
+                            : "text-card-foreground hover:bg-accent"
                         }`}
                       >
                         <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-2">
-                            <span className="text-xs font-semibold">{option.name}</span>
-                          </div>
-                          <p className="mt-0.5 text-[11px] text-slate-400 truncate">{option.description}</p>
+                          <span className="block text-xs font-semibold">{option.name}</span>
+                          <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{option.description}</p>
                         </div>
-                        {selectedModel === option.id && <Check size={14} className="mt-0.5 shrink-0 text-cyan-400" />}
+                        {selectedModel === option.id && <Check size={14} className="mt-0.5 shrink-0 text-primary" />}
                       </button>
                     ))}
                   </div>
                 )}
               </div>
 
-              <div className="flex items-center gap-2 min-w-0">
+              <div className="flex min-w-0 items-center gap-2">
                 {editingSessionId === activeSessionId ? (
                   <form
                     onSubmit={(e) => {
@@ -2539,9 +2513,13 @@ export default function Page() {
                       onChange={(e) => setEditingTitle(e.target.value)}
                       onBlur={() => handleSaveRename(activeSessionId)}
                       autoFocus
-                      className="rounded-lg border border-cyan-500/50 bg-slate-900 px-2 py-0.5 text-xs text-white outline-none"
+                      className="min-h-[36px] rounded-sm border border-primary bg-input px-2 py-0.5 text-xs text-foreground outline-none"
                     />
-                    <button type="submit" className="text-cyan-400 hover:text-white">
+                    <button
+                      type="submit"
+                      aria-label={isEnglish ? "Save title" : "Simpan judul"}
+                      className="flex h-9 w-9 items-center justify-center rounded-sm text-primary hover:bg-accent"
+                    >
                       <Check size={14} />
                     </button>
                   </form>
@@ -2549,48 +2527,50 @@ export default function Page() {
                   <button
                     type="button"
                     onClick={(e) => handleStartRename(currentSession, e)}
-                    className="flex items-center gap-1.5 truncate text-left text-xs font-medium text-slate-400 hover:text-cyan-400 transition"
+                    className="flex min-h-[44px] items-center gap-1.5 truncate text-left text-xs font-medium text-muted-foreground transition hover:text-foreground"
                     title={isEnglish ? "Click to rename chat" : "Klik untuk mengubah judul chat"}
                   >
-                    <span className="truncate max-w-[120px] sm:max-w-xs">{currentSession?.title || (isEnglish ? "New Chat" : "Chat Baru")}</span>
-                    <Edit3 size={11} className="opacity-40 hover:opacity-100 shrink-0" />
+                    <span className="max-w-[120px] truncate sm:max-w-xs">{currentSession?.title || (isEnglish ? "New Chat" : "Chat Baru")}</span>
+                    <Edit3 size={12} aria-hidden="true" className="shrink-0 opacity-60" />
                   </button>
                 )}
               </div>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
-              {/* Re-open Canvas if an artifact exists */}
+            <div className="flex shrink-0 items-center gap-2">
               {canvasArtifact && !isCanvasOpen && (
                 <button
                   type="button"
                   onClick={() => setIsCanvasOpen(true)}
-                  className="flex h-8 sm:h-9 items-center gap-1.5 rounded-xl border border-cyan-500/40 bg-cyan-950/60 px-2.5 text-xs font-semibold text-cyan-300 hover:bg-cyan-900 transition shadow-sm"
+                  className="flex min-h-[44px] items-center gap-1.5 rounded-md border border-primary bg-secondary px-3 text-xs font-semibold text-foreground transition hover:bg-accent"
                   title={isEnglish ? "Open Canvas" : "Buka Canvas"}
                 >
-                  <Eye size={14} className="text-cyan-400" />
+                  <Eye size={14} className="text-primary" aria-hidden="true" />
                   <span className="hidden sm:inline">Canvas</span>
                 </button>
               )}
 
-              {/* Instant Export Dropdown (1-Click PDF, Word, Notion) */}
               {messages.length > 0 && (
                 <div className="relative">
                   <button
                     type="button"
                     onClick={() => setExportMenuOpen((prev) => !prev)}
-                    className="flex h-8 sm:h-9 items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-2.5 text-xs font-medium text-slate-200 transition hover:bg-slate-800 hover:text-white"
+                    className="flex min-h-[44px] items-center gap-1.5 rounded-md border border-border bg-card px-3 text-xs font-medium text-foreground transition hover:bg-accent"
                     title={isEnglish ? "Export Chat" : "Ekspor Obrolan"}
                   >
-                    <Download size={14} className="text-cyan-400" />
+                    <Download size={14} className="text-primary" aria-hidden="true" />
                     <span className="hidden sm:inline">{isEnglish ? "Export" : "Ekspor"}</span>
-                    <ChevronDown size={12} className={`text-slate-400 transition-transform ${exportMenuOpen ? "rotate-180" : ""}`} />
+                    <ChevronDown
+                      size={12}
+                      aria-hidden="true"
+                      className={`text-muted-foreground transition-transform ${exportMenuOpen ? "rotate-180" : ""}`}
+                    />
                   </button>
 
                   {exportMenuOpen && (
-                    <div className="absolute right-0 top-full mt-1.5 z-50 w-52 overflow-hidden rounded-2xl border border-slate-700 bg-slate-900/98 p-1.5 shadow-2xl backdrop-blur-md animate-in fade-in zoom-in-95 duration-150">
-                      <div className="px-2.5 py-1.5 text-[11px] font-semibold text-slate-400 border-b border-slate-800">
-                        {isEnglish ? "Instant Export (1-Click)" : "Ekspor Instan (1-Klik)"}
+                    <div className="absolute right-0 top-full z-50 mt-1.5 w-52 overflow-hidden rounded-md border border-border bg-card p-1.5 shadow-xl">
+                      <div className="border-b border-border px-2.5 py-1.5 text-[11px] font-semibold text-muted-foreground">
+                        {isEnglish ? "Export Conversation" : "Ekspor Obrolan"}
                       </div>
                       <button
                         type="button"
@@ -2601,11 +2581,11 @@ export default function Page() {
                             messages,
                             locale: locale === "en" ? "en" : "id",
                           });
-                          toast.success(isEnglish ? "PDF downloaded successfully!" : "PDF obrolan berhasil diunduh!");
+                          toast.success(isEnglish ? "PDF downloaded!" : "PDF obrolan berhasil diunduh.");
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs text-slate-200 hover:bg-slate-800 hover:text-cyan-300 transition"
+                        className="flex min-h-[40px] w-full items-center gap-2.5 rounded-sm px-2.5 py-2 text-left text-xs text-card-foreground transition hover:bg-accent"
                       >
-                        <FileText size={15} className="text-rose-400" />
+                        <FileText size={14} className="text-primary" aria-hidden="true" />
                         <span>{isEnglish ? "Download PDF (.pdf)" : "Unduh PDF (.pdf)"}</span>
                       </button>
 
@@ -2618,11 +2598,11 @@ export default function Page() {
                             messages,
                             locale: locale === "en" ? "en" : "id",
                           });
-                          toast.success(isEnglish ? "Word (.docx) downloaded successfully!" : "Word (.docx) obrolan berhasil diunduh!");
+                          toast.success(isEnglish ? "Word (.docx) downloaded!" : "Word (.docx) berhasil diunduh.");
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs text-slate-200 hover:bg-slate-800 hover:text-blue-300 transition"
+                        className="flex min-h-[40px] w-full items-center gap-2.5 rounded-sm px-2.5 py-2 text-left text-xs text-card-foreground transition hover:bg-accent"
                       >
-                        <FileText size={15} className="text-blue-400" />
+                        <FileText size={14} className="text-primary" aria-hidden="true" />
                         <span>{isEnglish ? "Download Word (.docx)" : "Unduh Word (.docx)"}</span>
                       </button>
 
@@ -2636,12 +2616,12 @@ export default function Page() {
                             locale: locale === "en" ? "en" : "id",
                           });
                           if (ok) {
-                            toast.success(isEnglish ? "Copied Notion format to clipboard!" : "Format Notion berhasil disalin! Silakan paste di Notion.");
+                            toast.success(isEnglish ? "Copied Markdown format!" : "Format Markdown disalin ke clipboard.");
                           }
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs text-slate-200 hover:bg-slate-800 hover:text-amber-300 transition"
+                        className="flex min-h-[40px] w-full items-center gap-2.5 rounded-sm px-2.5 py-2 text-left text-xs text-card-foreground transition hover:bg-accent"
                       >
-                        <Sparkles size={15} className="text-amber-400" />
+                        <Copy size={14} className="text-primary" aria-hidden="true" />
                         <span>{isEnglish ? "Copy for Notion" : "Salin untuk Notion"}</span>
                       </button>
 
@@ -2654,19 +2634,18 @@ export default function Page() {
                             messages,
                             locale: locale === "en" ? "en" : "id",
                           });
-                          toast.success(isEnglish ? "Notion Markdown (.md) downloaded!" : "File Notion (.md) berhasil diunduh!");
+                          toast.success(isEnglish ? "Markdown (.md) downloaded!" : "File Markdown (.md) diunduh.");
                         }}
-                        className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs text-slate-200 hover:bg-slate-800 hover:text-emerald-300 transition"
+                        className="flex min-h-[40px] w-full items-center gap-2.5 rounded-sm px-2.5 py-2 text-left text-xs text-card-foreground transition hover:bg-accent"
                       >
-                        <Download size={15} className="text-emerald-400" />
-                        <span>{isEnglish ? "Download Notion (.md)" : "Unduh Notion (.md)"}</span>
+                        <Download size={14} className="text-primary" aria-hidden="true" />
+                        <span>{isEnglish ? "Download Markdown (.md)" : "Unduh Markdown (.md)"}</span>
                       </button>
                     </div>
                   )}
                 </div>
               )}
 
-              {/* Clear Messages */}
               {messages.length > 0 && (
                 <button
                   type="button"
@@ -2677,292 +2656,163 @@ export default function Page() {
                       prev.map((s) => (s.id === activeSessionId ? { ...s, messages: [], updatedAt: Date.now() } : s))
                     );
                   }}
-                  className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-red-400 transition"
+                  className="flex h-11 w-11 items-center justify-center rounded-md border border-border bg-secondary text-muted-foreground transition hover:bg-accent hover:text-foreground"
                   title={isEnglish ? "Clear messages" : "Hapus pesan"}
+                  aria-label={isEnglish ? "Clear messages" : "Hapus pesan"}
                 >
-                  <Trash2 size={15} />
+                  <Trash2 size={16} />
                 </button>
               )}
 
-              {/* + New Chat Button */}
               <button
                 type="button"
                 onClick={() => handleCreateNewChat()}
-                className="flex h-8 sm:h-9 items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-3 text-xs font-semibold text-white shadow transition hover:opacity-90 active:scale-95"
+                className="flex min-h-[44px] items-center gap-1.5 rounded-md bg-primary px-3.5 text-xs font-semibold text-primary-foreground transition hover:opacity-95"
                 title={isEnglish ? "New Chat" : "Chat Baru"}
               >
-                <Plus size={15} />
+                <Plus size={15} aria-hidden="true" />
                 <span className="hidden sm:inline">{isEnglish ? "New Chat" : "Chat Baru"}</span>
               </button>
             </div>
           </div>
 
           {/* MESSAGES */}
-
-        <div className="flex-1 overflow-y-auto p-4 lg:p-8">
-
-          {messages.length === 0 ? (
-
-            <div className="flex min-h-[500px] items-center justify-center">
-
-              <div className="max-w-2xl text-center">
-
-                <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20">
+          <div className="flex-1 overflow-y-auto p-4 lg:p-8">
+            {messages.length === 0 ? (
+              <div className="mx-auto flex min-h-[440px] max-w-2xl flex-col justify-center">
+                <div className="flex items-center gap-3">
                   <Image
                     src="/logo-dna.png"
                     alt="DNA AI"
-                    width={56}
-                    height={56}
+                    width={36}
+                    height={36}
                     priority
                     className="object-contain"
                   />
+                  <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                    {ui.heroTitle}
+                  </h1>
                 </div>
 
-
-                <h2 className="text-3xl font-bold text-foreground">
-                  {ui.heroTitle}
-                </h2>
-
-
-                <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
                   {ui.heroDescription}
                 </p>
 
-
-                <div className="mt-8 hidden grid-cols-1 gap-3 md:grid md:grid-cols-2">
+                <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   <button
                     type="button"
                     onClick={() => setInput("/plan ")}
-                    className="group rounded-2xl border border-border/80 bg-secondary/60 hover:bg-cyan-500/10 hover:border-cyan-500/40 p-4 text-left transition shadow-sm"
+                    className="flex min-h-[72px] flex-col justify-between rounded-md border border-border bg-card p-3.5 text-left transition hover:border-primary"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-cyan-400 bg-cyan-500/10 px-1.5 py-0.5 rounded border border-cyan-500/20">/plan</span>
-                      <p className="font-semibold text-foreground group-hover:text-cyan-300 transition">
-                        {isEnglish ? "Architecture & Roadmap" : "Perencanaan Arsitektur & Checklist"}
-                      </p>
+                      <span className="rounded-sm border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs font-bold text-primary">
+                        /plan
+                      </span>
+                      <span className="text-sm font-semibold text-card-foreground">
+                        {isEnglish ? "Plan & Checklist" : "Rencana & Checklist"}
+                      </span>
                     </div>
-                    <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
+                    <p className="mt-1.5 text-xs text-muted-foreground">
                       {isEnglish
-                        ? "Design a complete architecture, dependencies, risk analysis, and checklist before building."
-                        : "Rancang blueprint arsitektur sistem, dependensi, mitigasi risiko, dan checklist implementasi."}
+                        ? "Map out system structure and implementation steps."
+                        : "Susun struktur arsitektur dan langkah kerja berurutan."}
                     </p>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setInput("/goal ")}
-                    className="group rounded-2xl border border-border/80 bg-secondary/60 hover:bg-emerald-500/10 hover:border-emerald-500/40 p-4 text-left transition shadow-sm"
+                    className="flex min-h-[72px] flex-col justify-between rounded-md border border-border bg-card p-3.5 text-left transition hover:border-primary"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">/goal</span>
-                      <p className="font-semibold text-foreground group-hover:text-emerald-300 transition">
-                        {isEnglish ? "Autonomous Goal Loop" : "Target Mandiri & Otonom Tuntas"}
-                      </p>
+                      <span className="rounded-sm border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs font-bold text-primary">
+                        /goal
+                      </span>
+                      <span className="text-sm font-semibold text-card-foreground">
+                        {isEnglish ? "Multi-Step Task" : "Eksekusi Bertahap"}
+                      </span>
                     </div>
-                    <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
+                    <p className="mt-1.5 text-xs text-muted-foreground">
                       {isEnglish
-                        ? "Execute full end-to-end solutions autonomously with exhaustive edge-case coverage."
-                        : "Selesaikan target tugas secara mandiri dari awal sampai tuntas tanpa kompromi."}
-                    </p>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setInput("/boost ")}
-                    className="group rounded-2xl border border-border/80 bg-secondary/60 hover:bg-indigo-500/10 hover:border-indigo-500/40 p-4 text-left transition shadow-sm"
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-indigo-400 bg-indigo-500/10 px-1.5 py-0.5 rounded border border-indigo-500/20">/boost</span>
-                      <p className="font-semibold text-foreground group-hover:text-indigo-300 transition">
-                        {isEnglish ? "Deep Thinking & CoT" : "Penalaran Multi-Perspektif Mendalam"}
-                      </p>
-                    </div>
-                    <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
-                      {isEnglish
-                        ? "Multi-agent deep reasoning analyzing code, architecture, performance, and security."
-                        : "Penalaran multi-agen yang membedah arsitektur, kualitas kode, performa, dan keamanan."}
-                    </p>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setInput("/grill-me ")}
-                    className="group rounded-2xl border border-border/80 bg-secondary/60 hover:bg-amber-500/10 hover:border-amber-500/40 p-4 text-left transition shadow-sm"
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20">/grill-me</span>
-                      <p className="font-semibold text-foreground group-hover:text-amber-300 transition">
-                        {isEnglish ? "Interactive Requirements Interview" : "Wawancara Kebutuhan Interaktif"}
-                      </p>
-                    </div>
-                    <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
-                      {isEnglish
-                        ? "AI asks targeted questions with 1-click selectable options to clarify specifications."
-                        : "AI mewawancarai Anda dengan tombol pilihan 1-klik untuk membedah kebutuhan produk."}
+                        ? "Run longer research or coding tasks with step reports."
+                        : "Jalankan tugas riset atau coding panjang secara bertahap."}
                     </p>
                   </button>
                 </div>
-
               </div>
-
-            </div>
-
-          ) : (
-
-            <div className="mx-auto max-w-4xl space-y-6">
-
-              {messages.map(
-                (message) => (
-
+            ) : (
+              <div className="mx-auto max-w-4xl space-y-6">
+                {messages.map((message) => (
                   <div
                     key={message.id}
                     className={`flex ${
-                      message.role === "user"
-                        ? "justify-end"
-                        : "justify-start"
+                      message.role === "user" ? "justify-end" : "justify-start"
                     }`}
                   >
-
                     <div
-                      className={`max-w-[85%] rounded-3xl px-5 py-4 ${
+                      className={`max-w-[90%] rounded-lg px-4 py-3.5 sm:max-w-[82%] ${
                         message.role === "user"
-                          ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md shadow-cyan-950/20"
-                          : "border border-border/70 bg-card/95 text-foreground shadow-lg backdrop-blur-sm"
+                          ? "border border-border bg-secondary text-foreground"
+                          : "border border-border bg-card text-card-foreground"
                       }`}
                     >
-                      {message.role === "assistant" && (
-                        <div className="mb-2.5 flex items-center justify-between border-b border-border/40 pb-2 text-xs">
-                          <div className="flex items-center gap-2">
-                            <div className="flex h-5 w-5 items-center justify-center rounded-lg bg-gradient-to-tr from-cyan-500 to-indigo-600 shadow-sm shadow-cyan-500/30">
-                              <Sparkles size={11} className="text-white" />
-                            </div>
-                            <span className="font-semibold text-foreground">Antigravity Agent</span>
-                            <span className="rounded bg-cyan-500/15 border border-cyan-500/30 px-1.5 py-0.2 text-[9px] font-mono font-medium text-cyan-300">
-                              Deep CoT
-                            </span>
-                          </div>
-                          <span className="text-[10px] text-muted-foreground font-mono">
-                            {MODEL_OPTIONS.find(m => m.id === selectedModel)?.name || "Gemini"}
-                          </span>
-                        </div>
-                      )}
-
                       {message.imagePreview && (
-                        <div className="mb-3 overflow-hidden rounded-2xl">
+                        <div className="mb-3 overflow-hidden rounded-md border border-border">
                           <img
                             src={message.imagePreview}
-                            alt={
-                              message.fileName ||
-                              ui.sentPhotoAlt
-                            }
-                            className="max-h-[420px] max-w-full rounded-2xl object-contain"
+                            alt={message.fileName || ui.sentPhotoAlt}
+                            className="max-h-[420px] max-w-full object-contain"
                           />
                         </div>
                       )}
 
                       {message.fileName && (
-
-                        <div className="mb-3 flex items-center gap-2 rounded-xl bg-black/20 px-3 py-2 text-sm">
-
-                          {message.fileName.match(
-                            /\.(png|jpe?g|webp)$/i
-                          ) ? (
-
-                            <ImageIcon size={16} />
-
+                        <div className="mb-3 flex items-center gap-2 rounded-sm border border-border bg-background px-3 py-2 text-xs text-foreground">
+                          {message.fileName.match(/\.(png|jpe?g|webp)$/i) ? (
+                            <ImageIcon size={15} className="text-primary" aria-hidden="true" />
                           ) : (
-
-                            <FileText size={16} />
-
+                            <FileText size={15} className="text-primary" aria-hidden="true" />
                           )}
-
-                          <span className="truncate">
-                            {message.fileName}
-                          </span>
-
+                          <span className="truncate">{message.fileName}</span>
                         </div>
-
                       )}
-
 
                       {message.role === "assistant" ? (
                         <>
                           {message.agentData && (
-                            <div className="mb-3 rounded-2xl border border-cyan-500/30 bg-slate-950/70 p-3 shadow-md">
-                              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/30 pb-2">
+                            <div className="mb-3 rounded-md border border-border bg-secondary p-3">
+                              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2">
                                 <div className="flex items-center gap-2">
-                                  <Bot size={15} className="text-cyan-400" />
-                                  <span className="text-xs font-semibold text-cyan-300">
-                                    DNA Autonomous Agent
+                                  <Bot size={15} className="text-primary" aria-hidden="true" />
+                                  <span className="text-xs font-semibold text-foreground">
+                                    Mode Tugas Agen
                                   </span>
-                                  <span
-                                    className={`rounded-full px-2 py-0.5 text-[10px] font-medium border ${
-                                      message.agentData.status === "completed"
-                                        ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
-                                        : "bg-amber-500/15 text-amber-300 border-amber-500/30"
-                                    }`}
-                                  >
-                                    {message.agentData.status === "completed" ? "✓ Selesai Terverifikasi" : message.agentData.status}
+                                  <span className="rounded-sm border border-border bg-card px-2 py-0.5 text-[11px] font-medium text-foreground">
+                                    {message.agentData.status === "completed" ? "Selesai" : message.agentData.status}
                                   </span>
                                 </div>
                                 {message.agentData.stepsTaken ? (
-                                  <span className="text-[11px] font-mono text-muted-foreground">
-                                    {message.agentData.stepsTaken} langkah eksekusi
+                                  <span className="font-mono text-[11px] text-muted-foreground">
+                                    {message.agentData.stepsTaken} langkah
                                   </span>
                                 ) : null}
                               </div>
 
-                              {/* Tools Used Badges */}
-                              {message.agentData.toolsUsed && message.agentData.toolsUsed.length > 0 && (
-                                <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                                  <span className="text-[11px] font-medium text-muted-foreground">Tools:</span>
-                                  {message.agentData.toolsUsed.map((tool, idx) => (
-                                    <span
-                                      key={idx}
-                                      className="rounded-md bg-secondary/80 px-2 py-0.5 font-mono text-[10px] text-cyan-300 border border-border/60"
-                                    >
-                                      {tool}
-                                    </span>
-                                  ))}
-                                </div>
-                              )}
-
-                              {/* Subtasks Checklist */}
                               {message.agentData.subtasks && message.agentData.subtasks.length > 0 && (
-                                <div className="mt-2.5 space-y-1.5 border-t border-border/20 pt-2">
-                                  <span className="text-[11px] font-semibold text-foreground/80">Subtask Execution:</span>
-                                  <div className="space-y-1">
-                                    {message.agentData.subtasks.map((st, idx) => (
-                                      <div
-                                        key={st.id || idx}
-                                        className="flex items-center justify-between rounded-lg bg-background/50 px-2.5 py-1 text-xs"
-                                      >
-                                        <div className="flex items-center gap-1.5 truncate">
-                                          <span className="font-mono text-[10px] text-muted-foreground">{idx + 1}.</span>
-                                          <span className="truncate text-foreground/90">{st.title}</span>
-                                        </div>
-                                        <span
-                                          className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-medium ${
-                                            st.status === "completed"
-                                              ? "bg-emerald-500/20 text-emerald-300"
-                                              : st.status === "in_progress"
-                                              ? "bg-cyan-500/20 text-cyan-300"
-                                              : "bg-slate-700/40 text-slate-400"
-                                          }`}
-                                        >
-                                          {st.status}
-                                        </span>
-                                      </div>
-                                    ))}
-                                  </div>
-                                </div>
-                              )}
-
-                              {/* Verification Evidence */}
-                              {message.agentData.verificationEvidence && (
-                                <div className="mt-2 flex items-center gap-1.5 text-[11px] text-emerald-400">
-                                  <Check size={13} className="shrink-0" />
-                                  <span>Verifikasi otomatis lolos tanpa error.</span>
+                                <div className="mt-2.5 space-y-1">
+                                  {message.agentData.subtasks.map((st, idx) => (
+                                    <div
+                                      key={st.id || idx}
+                                      className="flex items-center justify-between rounded-sm border border-border bg-card px-2.5 py-1.5 text-xs"
+                                    >
+                                      <span className="truncate text-foreground">
+                                        {idx + 1}. {st.title}
+                                      </span>
+                                      <span className="shrink-0 font-mono text-[11px] text-muted-foreground">
+                                        {st.status}
+                                      </span>
+                                    </div>
+                                  ))}
                                 </div>
                               )}
                             </div>
@@ -2981,14 +2831,13 @@ export default function Page() {
                           />
                         </>
                       ) : (
-                        <div className="whitespace-pre-wrap leading-7">
+                        <div className="whitespace-pre-wrap text-sm leading-7">
                           {message.content}
                         </div>
                       )}
 
                       {message.role === "assistant" && (
-                        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border/40 pt-2 text-xs text-muted-foreground">
-                          {/* 1. Listen Voice */}
+                        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border pt-2.5 text-xs text-muted-foreground">
                           <button
                             type="button"
                             onClick={() => {
@@ -2998,10 +2847,9 @@ export default function Page() {
                                 playAiVoice(null, message.content);
                               }
                             }}
-                            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 transition hover:bg-black/10 hover:text-cyan-400"
-                            title={isSpeaking ? "Hentikan Suara" : "Dengarkan Suara Natural AI"}
+                            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-sm px-2.5 py-1 transition hover:bg-accent hover:text-foreground"
                           >
-                            <Volume2 size={13} className="text-cyan-400" />
+                            <Volume2 size={14} className="text-primary" aria-hidden="true" />
                             <span>
                               {isSpeaking
                                 ? isEnglish
@@ -3013,7 +2861,6 @@ export default function Page() {
                             </span>
                           </button>
 
-                          {/* 2. Copy Message */}
                           <button
                             type="button"
                             onClick={async () => {
@@ -3021,28 +2868,26 @@ export default function Page() {
                                 await navigator.clipboard.writeText(message.content);
                                 setCopiedMessageId(message.id);
                                 setTimeout(() => setCopiedMessageId(null), 2000);
-                                toast.success(isEnglish ? "Message copied!" : "Pesan disalin!");
+                                toast.success(isEnglish ? "Message copied!" : "Pesan disalin.");
                               } catch {}
                             }}
-                            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 transition hover:bg-black/10 hover:text-cyan-400"
-                            title={isEnglish ? "Copy message text" : "Salin pesan"}
+                            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-sm px-2.5 py-1 transition hover:bg-accent hover:text-foreground"
                           >
                             {copiedMessageId === message.id ? (
                               <>
-                                <Check size={13} className="text-emerald-400" />
-                                <span className="text-emerald-400 font-medium">
+                                <Check size={14} className="text-primary" aria-hidden="true" />
+                                <span className="font-semibold text-primary">
                                   {isEnglish ? "Copied" : "Tersalin"}
                                 </span>
                               </>
                             ) : (
                               <>
-                                <Copy size={13} />
+                                <Copy size={14} aria-hidden="true" />
                                 <span>{isEnglish ? "Copy" : "Salin"}</span>
                               </>
                             )}
                           </button>
 
-                          {/* 3. Export Message (PDF, DOCX, Notion) */}
                           <div className="relative">
                             <button
                               type="button"
@@ -3051,15 +2896,14 @@ export default function Page() {
                                   exportingMessageId === message.id ? null : message.id
                                 )
                               }
-                              className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 transition hover:bg-black/10 hover:text-cyan-400"
-                              title={isEnglish ? "Export this response" : "Ekspor jawaban ini"}
+                              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-sm px-2.5 py-1 transition hover:bg-accent hover:text-foreground"
                             >
-                              <Download size={13} />
+                              <Download size={14} aria-hidden="true" />
                               <span>{isEnglish ? "Export" : "Ekspor"}</span>
                             </button>
 
                             {exportingMessageId === message.id && (
-                              <div className="absolute left-0 bottom-full mb-1.5 z-50 w-48 overflow-hidden rounded-xl border border-slate-700 bg-slate-900/98 p-1 shadow-2xl backdrop-blur-md">
+                              <div className="absolute bottom-full left-0 z-50 mb-1.5 w-48 overflow-hidden rounded-md border border-border bg-card p-1 shadow-xl">
                                 <button
                                   type="button"
                                   onClick={async () => {
@@ -3070,11 +2914,11 @@ export default function Page() {
                                       singleMessageContent: message.content,
                                       locale: locale === "en" ? "en" : "id",
                                     });
-                                    toast.success(isEnglish ? "PDF downloaded!" : "PDF pesan berhasil diunduh!");
+                                    toast.success(isEnglish ? "PDF downloaded!" : "PDF pesan diunduh.");
                                   }}
-                                  className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-xs text-slate-200 hover:bg-slate-800 hover:text-rose-300 transition"
+                                  className="flex min-h-[36px] w-full items-center gap-2 rounded-sm px-2.5 py-1.5 text-xs text-card-foreground hover:bg-accent"
                                 >
-                                  <FileText size={13} className="text-rose-400" />
+                                  <FileText size={13} className="text-primary" aria-hidden="true" />
                                   <span>PDF (.pdf)</span>
                                 </button>
                                 <button
@@ -3087,11 +2931,11 @@ export default function Page() {
                                       singleMessageContent: message.content,
                                       locale: locale === "en" ? "en" : "id",
                                     });
-                                    toast.success(isEnglish ? "Word (.docx) downloaded!" : "Word (.docx) pesan berhasil diunduh!");
+                                    toast.success(isEnglish ? "Word (.docx) downloaded!" : "Word (.docx) diunduh.");
                                   }}
-                                  className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-xs text-slate-200 hover:bg-slate-800 hover:text-blue-300 transition"
+                                  className="flex min-h-[36px] w-full items-center gap-2 rounded-sm px-2.5 py-1.5 text-xs text-card-foreground hover:bg-accent"
                                 >
-                                  <FileText size={13} className="text-blue-400" />
+                                  <FileText size={13} className="text-primary" aria-hidden="true" />
                                   <span>Word (.docx)</span>
                                 </button>
                                 <button
@@ -3104,11 +2948,11 @@ export default function Page() {
                                       singleMessageContent: message.content,
                                       locale: locale === "en" ? "en" : "id",
                                     });
-                                    if (ok) toast.success(isEnglish ? "Copied Notion format!" : "Format Notion disalin!");
+                                    if (ok) toast.success(isEnglish ? "Copied Markdown format!" : "Format Notion disalin.");
                                   }}
-                                  className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-xs text-slate-200 hover:bg-slate-800 hover:text-amber-300 transition"
+                                  className="flex min-h-[36px] w-full items-center gap-2 rounded-sm px-2.5 py-1.5 text-xs text-card-foreground hover:bg-accent"
                                 >
-                                  <Sparkles size={13} className="text-amber-400" />
+                                  <Copy size={13} className="text-primary" aria-hidden="true" />
                                   <span>{isEnglish ? "Copy for Notion" : "Salin untuk Notion"}</span>
                                 </button>
                               </div>
@@ -3116,488 +2960,341 @@ export default function Page() {
                           </div>
                         </div>
                       )}
-
                     </div>
-
                   </div>
+                ))}
 
-                )
-              )}
-
-
-              {isSpeaking && (
-                <div className="mb-3 flex items-center justify-between rounded-2xl border border-cyan-500/20 bg-cyan-500/10 px-4 py-2.5 text-sm text-cyan-300">
-                  <div className="flex items-center gap-2">
-                    <Volume2 size={18} className="animate-pulse text-cyan-400" />
-                    <span className="font-medium">{ui.speaking}</span>
+                {isSpeaking && (
+                  <div className="flex items-center justify-between rounded-md border border-border bg-card px-4 py-2.5 text-sm text-foreground">
+                    <div className="flex items-center gap-2">
+                      <Volume2 size={17} className="text-primary" aria-hidden="true" />
+                      <span className="font-medium">{ui.speaking}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={stopAiSpeaking}
+                      className="flex min-h-[36px] items-center gap-1 rounded-sm px-2.5 text-xs font-semibold text-primary hover:underline"
+                    >
+                      <VolumeX size={14} aria-hidden="true" />
+                      <span>{isEnglish ? "Stop" : "Hentikan"}</span>
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={stopAiSpeaking}
-                    className="flex items-center gap-1 text-xs text-red-400 transition hover:underline"
-                  >
-                    <VolumeX size={14} />
-                    <span>{isEnglish ? "Stop" : "Hentikan"}</span>
-                  </button>
-                </div>
-              )}
+                )}
 
-              {loading && (
-                <div className="flex justify-start">
-                  <div className="rounded-3xl border border-cyan-500/40 bg-gradient-to-r from-secondary/90 via-slate-900 to-cyan-950/30 px-5 py-4 shadow-lg">
-                    {isAgentMode ? (
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2.5">
-                          <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-cyan-500/20 text-cyan-400">
-                            <Bot size={15} className="animate-spin" />
-                          </div>
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <span className="text-xs font-semibold text-cyan-300">
-                                {isEnglish ? "DNA AI Agent Orchestrating..." : "DNA AI Agent Sedang Bekerja..."}
-                              </span>
-                              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-ping" />
-                            </div>
-                            <p className="text-[11px] text-muted-foreground">
-                              {isEnglish
-                                ? "Multi-agent coordination in progress with streaming keepalive..."
-                                : "Koordinasi multi-agen otonom aktif dengan keepalive streaming..."}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="flex items-center gap-2">
-                        <span className="h-2 w-2 animate-bounce rounded-full bg-cyan-400" />
-                        <span
-                          className="h-2 w-2 animate-bounce rounded-full bg-cyan-400"
-                          style={{
-                            animationDelay: "120ms",
-                          }}
-                        />
-                        <span
-                          className="h-2 w-2 animate-bounce rounded-full bg-cyan-400"
-                          style={{
-                            animationDelay: "240ms",
-                          }}
-                        />
-                      </div>
-                    )}
+                {loading && (
+                  <div className="flex justify-start">
+                    <div className="flex items-center gap-2.5 rounded-md border border-border bg-card px-4 py-3 text-xs font-medium text-muted-foreground">
+                      <Loader2 size={15} className="animate-spin text-primary" aria-hidden="true" />
+                      <span>
+                        {isAgentMode
+                          ? isEnglish
+                            ? "Running multi-step agent task..."
+                            : "Menjalankan tugas bertahap..."
+                          : isEnglish
+                          ? "Generating response..."
+                          : "Menyiapkan jawaban..."}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              )}
-
-            </div>
-
-          )}
-
-        </div>
-
-
-        {/* INPUT AREA */}
-
-        <div className="border-t border-border bg-card p-4 lg:p-6">
-
-          <div className="mx-auto max-w-4xl">
-
-            {imageUrl.trim() && (
-
-              <div className="mb-3 flex items-center justify-between rounded-2xl border border-cyan-500/30 bg-secondary px-4 py-3">
-                <div className="flex min-w-0 items-center gap-3">
-                  <Link2
-                    size={18}
-                    className="shrink-0 text-cyan-400"
-                  />
-                  <span className="truncate text-sm text-foreground">
-                    {imageUrl}
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setImageUrl("");
-                    setImageUrlOpen(false);
-                  }}
-                  className="rounded-lg p-1.5 text-muted-foreground transition hover:bg-accent hover:text-foreground"
-                >
-                  <X size={18} />
-                </button>
+                )}
               </div>
             )}
-
-            {file && (
-
-              <div className="mb-3 flex items-center justify-between rounded-2xl border border-border bg-secondary px-4 py-3">
-
-                <div className="flex min-w-0 items-center gap-3">
-
-                  {file.type.startsWith("image/") ? (
-
-                    <ImageIcon
-                      size={18}
-                      className="shrink-0 text-cyan-400"
-                    />
-
-                  ) : (
-
-                    <FileText
-                      size={18}
-                      className="shrink-0 text-cyan-400"
-                    />
-
-                  )}
-
-                  <span className="truncate text-sm text-foreground">
-                    {file.name}
-                  </span>
-
-                </div>
-
-                <button
-                  type="button"
-                  onClick={removeFile}
-                  className="rounded-lg p-1.5 text-muted-foreground transition hover:bg-accent hover:text-foreground"
-                >
-
-                  <X size={18} />
-
-                </button>
-
-              </div>
-            )}
-
-
-
-            <div className="relative rounded-3xl border border-border bg-input p-2 shadow-lg focus-within:border-cyan-500">
-              {slashMenuOpen && (
-                <AntigravitySlashMenu
-                  filter={slashFilter}
-                  selectedIndex={slashIndex}
-                  onSelect={handleSelectSlashCommand}
-                  onClose={() => setSlashMenuOpen(false)}
-                />
-              )}
-
-              <textarea
-                value={input}
-                onChange={(event) => {
-                  const val = event.target.value;
-                  setInput(val);
-                  if (val.startsWith("/")) {
-                    setSlashMenuOpen(true);
-                    setSlashFilter(val.slice(1));
-                  } else {
-                    setSlashMenuOpen(false);
-                  }
-                }}
-                onKeyDown={handleKeyDown}
-                placeholder={ui.placeholder}
-                rows={3}
-                disabled={loading}
-                className="w-full resize-none bg-transparent px-4 py-3 text-foreground outline-none placeholder:text-muted-foreground disabled:opacity-60"
-              />
-
-
-
-              <div className="flex items-center justify-between px-2 pb-1">
-
-                <div className="relative">
-
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    hidden
-                    accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.png,.jpg,.jpeg,.webp"
-                    onChange={handleFileChange}
-                    disabled={loading}
-                  />
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setToolMenuOpen((prev) => !prev)
-                    }
-                    disabled={loading}
-                    className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-slate-400 transition hover:bg-slate-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
-                    aria-label={ui.tools}
-                    title={ui.tools}
-                  >
-                    <Plus
-                      size={20}
-                      className={`transition-transform ${
-                        toolMenuOpen
-                          ? "rotate-45"
-                          : ""
-                      }`}
-                    />
-                  </button>
-
-                  {toolMenuOpen && (
-                    <div className="absolute bottom-full left-0 z-50 mb-2 w-[275px] sm:w-[290px] rounded-2xl border border-slate-700/80 bg-[#111827]/98 p-1.5 shadow-2xl backdrop-blur-md">
-                      {/* 1. KAMERA (Khusus Mobile: HP / IP / Tablet) */}
-                      {isMobileOrTablet && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setToolMenuOpen(false);
-                            openCamera();
-                          }}
-                          disabled={loading || cameraLoading}
-                          className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
-                        >
-                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10">
-                            <Camera size={18} className="text-cyan-400" />
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <div className="text-sm font-semibold text-white">
-                              {ui.cameraTool}
-                            </div>
-                            <p className="truncate text-xs text-slate-400">
-                              {ui.cameraDescription}
-                            </p>
-                          </div>
-                        </button>
-                      )}
-
-                      {/* 2. LAMPIRKAN FILE */}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setToolMenuOpen(false);
-                          fileInputRef.current?.click();
-                        }}
-                        disabled={loading}
-                        className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
-                      >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-800">
-                          <Paperclip size={18} className="text-slate-200" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="text-sm font-semibold text-white">
-                            {ui.attachTool}
-                          </div>
-                          <p className="truncate text-xs text-slate-400">
-                            {isEnglish
-                              ? "Upload file from device"
-                              : "Unggah file dari perangkat"}
-                          </p>
-                        </div>
-                      </button>
-
-
-                      {/* 4. ARCADE GAME AI */}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setToolMenuOpen(false);
-                          router.push("/ai-arcade");
-                        }}
-                        className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition hover:bg-slate-800/80 group"
-                      >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/20">
-                          <Gamepad2 size={18} className="text-indigo-400" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="text-sm font-semibold text-white group-hover:text-indigo-300 transition-colors">
-                            Arcade Game AI
-                          </div>
-                          <p className="truncate text-xs text-slate-400">
-                            {isEnglish
-                              ? "Play & remix games"
-                              : "Main & remix game langsung"}
-                          </p>
-                        </div>
-                      </button>
-
-                      {/* 5. GALERI INSPIRASI */}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setToolMenuOpen(false);
-                          router.push("/showcase");
-                        }}
-                        className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition hover:bg-slate-800/80 group"
-                      >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20">
-                          <Lightbulb size={18} className="text-emerald-400" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="text-sm font-semibold text-white group-hover:text-emerald-300 transition-colors">
-                            {isEnglish ? "Showcase Gallery" : "Galeri Inspirasi"}
-                          </div>
-                          <p className="truncate text-xs text-slate-400">
-                            {isEnglish
-                              ? "1-click curated prompt presets"
-                              : "Preset prompt siap pakai 1-klik"}
-                          </p>
-                        </div>
-                      </button>
-
-                      {/* 6. AI CODE */}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setToolMenuOpen(false);
-                          router.push("/ai-code");
-                        }}
-                        className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition hover:bg-slate-800 group"
-                      >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10">
-                          <Code2 size={18} className="text-emerald-400" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="text-sm font-semibold text-white group-hover:text-emerald-300 transition-colors">
-                            AI Code
-                          </div>
-                          <p className="truncate text-xs text-slate-400">
-                            {isEnglish
-                              ? "Coding, web & game dev"
-                              : "Coding, pembuatan web, dan game"}
-                          </p>
-                        </div>
-                      </button>
-
-                      {/* 7. DESAIN AI */}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setToolMenuOpen(false);
-                          router.push("/ai-design");
-                        }}
-                        className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition hover:bg-slate-800 group"
-                      >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pink-500/10">
-                          <Palette size={18} className="text-pink-400" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="text-sm font-semibold text-white group-hover:text-pink-300 transition-colors">
-                            {ui.designTool}
-                          </div>
-                          <p className="truncate text-xs text-slate-400">
-                            {isEnglish
-                              ? "Graphic design & remove background"
-                              : "Desain grafis & hapus background"}
-                          </p>
-                        </div>
-                      </button>
-
-                      {/* 8. ANIMASI AI */}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setToolMenuOpen(false);
-                          router.push("/ai-animation");
-                        }}
-                        className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition hover:bg-slate-800 group"
-                      >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-500/10">
-                          <Film size={18} className="text-purple-400" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="text-sm font-semibold text-white group-hover:text-purple-300 transition-colors">
-                            {ui.animationTool}
-                          </div>
-                          <p className="truncate text-xs text-slate-400">
-                            {isEnglish
-                              ? "AI animation & video generator"
-                              : "Video & animasi bergerak AI"}
-                          </p>
-                        </div>
-                      </button>
-                    </div>
-                  )}
-
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setWebSearchEnabled((prev) => !prev)}
-                  disabled={loading}
-                  className={`flex h-10 items-center gap-1.5 rounded-xl px-2.5 text-xs font-semibold transition ${
-                    webSearchEnabled
-                      ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-[0_0_12px_rgba(6,182,212,0.3)]"
-                      : "bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-white"
-                  } disabled:cursor-not-allowed disabled:opacity-40`}
-                  aria-label={isEnglish ? "Web Search" : "Akses Web"}
-                  title={
-                    webSearchEnabled
-                      ? isEnglish
-                        ? "Web Search: ACTIVE (Live Grounding)"
-                        : "Akses Web: AKTIF (Real-Time)"
-                      : isEnglish
-                      ? "Web Search: AUTO (Click to force)"
-                      : "Akses Web: OTOMATIS (Klik untuk aktifkan)"
-                  }
-                >
-                  <Globe
-                    size={16}
-                    className={webSearchEnabled ? "text-cyan-400 animate-spin" : ""}
-                    style={webSearchEnabled ? { animationDuration: "12s" } : undefined}
-                  />
-                  <span className="hidden sm:inline">
-                    {webSearchEnabled
-                      ? isEnglish
-                        ? "Web Active"
-                        : "Web Aktif"
-                      : "Web"}
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleOpenVoiceMode}
-                  disabled={loading}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-slate-400 transition hover:bg-slate-800 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
-                  aria-label={isEnglish ? "Open Voice Mode" : "Buka Mode Suara"}
-                  title={isEnglish ? "ChatGPT Voice Mode" : "Mode Suara ChatGPT"}
-                >
-                  <Mic size={18} />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={sendMessage}
-                  disabled={
-                    loading ||
-                    (!input.trim() &&
-                      !file &&
-                      !imageUrl.trim())
-                  }
-                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40"
-                >
-
-                  <Send size={18} />
-
-                </button>
-
-              </div>
-
-            </div>
-
-            <p className="mt-2 text-center text-[11px] text-muted-foreground">
-              {isEnglish
-                ? "DNA AI can make mistakes. Check important info."
-                : "DNA AI dapat membuat kesalahan. Periksa info penting."}
-            </p>
-
           </div>
 
+          {/* INPUT AREA */}
+          <div className="border-t border-border bg-background px-4 py-3.5 lg:px-6 lg:py-4">
+            <div className="mx-auto max-w-4xl">
+              {imageUrl.trim() && (
+                <div className="mb-3 flex items-center justify-between rounded-md border border-border bg-card px-4 py-2.5">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <Link2 size={16} className="shrink-0 text-primary" aria-hidden="true" />
+                    <span className="truncate text-sm text-foreground">{imageUrl}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setImageUrl("");
+                      setImageUrlOpen(false);
+                    }}
+                    aria-label="Hapus tautan"
+                    className="flex h-9 w-9 items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              )}
+
+              {file && (
+                <div className="mb-3 flex items-center justify-between rounded-md border border-border bg-card px-4 py-2.5">
+                  <div className="flex min-w-0 items-center gap-3">
+                    {file.type.startsWith("image/") ? (
+                      <ImageIcon size={16} className="shrink-0 text-primary" aria-hidden="true" />
+                    ) : (
+                      <FileText size={16} className="shrink-0 text-primary" aria-hidden="true" />
+                    )}
+                    <span className="truncate text-sm text-foreground">{file.name}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={removeFile}
+                    aria-label="Hapus lampiran"
+                    className="flex h-9 w-9 items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              )}
+
+              <div className="relative rounded-lg border border-border bg-card p-2 focus-within:border-primary">
+                {slashMenuOpen && (
+                  <AntigravitySlashMenu
+                    filter={slashFilter}
+                    selectedIndex={slashIndex}
+                    onSelect={handleSelectSlashCommand}
+                    onClose={() => setSlashMenuOpen(false)}
+                  />
+                )}
+
+                <textarea
+                  value={input}
+                  onChange={(event) => {
+                    const val = event.target.value;
+                    setInput(val);
+                    if (val.startsWith("/")) {
+                      setSlashMenuOpen(true);
+                      setSlashFilter(val.slice(1));
+                    } else {
+                      setSlashMenuOpen(false);
+                    }
+                  }}
+                  onKeyDown={handleKeyDown}
+                  aria-label={ui.placeholder}
+                  placeholder={ui.placeholder}
+                  rows={3}
+                  disabled={loading}
+                  className="w-full resize-none bg-transparent px-3 py-2.5 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:opacity-60"
+                />
+
+                <div className="flex items-center justify-between gap-2 px-1.5 pb-1">
+                  <div className="flex items-center gap-1.5">
+                    <div className="relative">
+                      <input
+                        ref={fileInputRef}
+                        type="file"
+                        hidden
+                        accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.png,.jpg,.jpeg,.webp"
+                        onChange={handleFileChange}
+                        disabled={loading}
+                      />
+
+                      <button
+                        type="button"
+                        onClick={() => setToolMenuOpen((prev) => !prev)}
+                        disabled={loading}
+                        className="flex h-11 w-11 items-center justify-center rounded-md border border-border bg-secondary text-foreground transition hover:bg-accent disabled:opacity-40"
+                        aria-label={ui.tools}
+                        title={ui.tools}
+                      >
+                        <Plus
+                          size={18}
+                          className={`transition-transform ${toolMenuOpen ? "rotate-45" : ""}`}
+                        />
+                      </button>
+
+                      {toolMenuOpen && (
+                        <div className="absolute bottom-full left-0 z-50 mb-2 w-[275px] rounded-md border border-border bg-card p-1.5 shadow-xl sm:w-[290px]">
+                          {isMobileOrTablet && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setToolMenuOpen(false);
+                                openCamera();
+                              }}
+                              disabled={loading || cameraLoading}
+                              className="flex min-h-[44px] w-full items-center gap-3 rounded-sm px-3 py-2 text-left transition hover:bg-accent disabled:opacity-40"
+                            >
+                              <Camera size={17} className="shrink-0 text-primary" aria-hidden="true" />
+                              <div className="min-w-0 flex-1">
+                                <div className="text-sm font-semibold text-card-foreground">{ui.cameraTool}</div>
+                                <p className="truncate text-xs text-muted-foreground">{ui.cameraDescription}</p>
+                              </div>
+                            </button>
+                          )}
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setToolMenuOpen(false);
+                              fileInputRef.current?.click();
+                            }}
+                            disabled={loading}
+                            className="flex min-h-[44px] w-full items-center gap-3 rounded-sm px-3 py-2 text-left transition hover:bg-accent disabled:opacity-40"
+                          >
+                            <Paperclip size={17} className="shrink-0 text-primary" aria-hidden="true" />
+                            <div className="min-w-0 flex-1">
+                              <div className="text-sm font-semibold text-card-foreground">{ui.attachTool}</div>
+                              <p className="truncate text-xs text-muted-foreground">
+                                {isEnglish ? "Upload file from device" : "Unggah file dari perangkat"}
+                              </p>
+                            </div>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setToolMenuOpen(false);
+                              router.push("/ai-arcade");
+                            }}
+                            className="flex min-h-[44px] w-full items-center gap-3 rounded-sm px-3 py-2 text-left transition hover:bg-accent"
+                          >
+                            <Gamepad2 size={17} className="shrink-0 text-primary" aria-hidden="true" />
+                            <div className="min-w-0 flex-1">
+                              <div className="text-sm font-semibold text-card-foreground">Arcade Game</div>
+                              <p className="truncate text-xs text-muted-foreground">
+                                {isEnglish ? "Mini browser games" : "Koleksi game browser"}
+                              </p>
+                            </div>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setToolMenuOpen(false);
+                              router.push("/showcase");
+                            }}
+                            className="flex min-h-[44px] w-full items-center gap-3 rounded-sm px-3 py-2 text-left transition hover:bg-accent"
+                          >
+                            <Lightbulb size={17} className="shrink-0 text-primary" aria-hidden="true" />
+                            <div className="min-w-0 flex-1">
+                              <div className="text-sm font-semibold text-card-foreground">
+                                {isEnglish ? "Prompt Gallery" : "Galeri Prompt"}
+                              </div>
+                              <p className="truncate text-xs text-muted-foreground">
+                                {isEnglish ? "Ready-to-use prompt templates" : "Contoh prompt siap pakai"}
+                              </p>
+                            </div>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setToolMenuOpen(false);
+                              router.push("/ai-code");
+                            }}
+                            className="flex min-h-[44px] w-full items-center gap-3 rounded-sm px-3 py-2 text-left transition hover:bg-accent"
+                          >
+                            <Code2 size={17} className="shrink-0 text-primary" aria-hidden="true" />
+                            <div className="min-w-0 flex-1">
+                              <div className="text-sm font-semibold text-card-foreground">AI Code Studio</div>
+                              <p className="truncate text-xs text-muted-foreground">
+                                {isEnglish ? "Code, web & app builder" : "Coding, pembuatan web, dan skrip"}
+                              </p>
+                            </div>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setToolMenuOpen(false);
+                              router.push("/ai-design");
+                            }}
+                            className="flex min-h-[44px] w-full items-center gap-3 rounded-sm px-3 py-2 text-left transition hover:bg-accent"
+                          >
+                            <Palette size={17} className="shrink-0 text-primary" aria-hidden="true" />
+                            <div className="min-w-0 flex-1">
+                              <div className="text-sm font-semibold text-card-foreground">{ui.designTool}</div>
+                              <p className="truncate text-xs text-muted-foreground">
+                                {isEnglish ? "Visual design & background remover" : "Desain visual & hapus latar belakang"}
+                              </p>
+                            </div>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setToolMenuOpen(false);
+                              router.push("/ai-animation");
+                            }}
+                            className="flex min-h-[44px] w-full items-center gap-3 rounded-sm px-3 py-2 text-left transition hover:bg-accent"
+                          >
+                            <Film size={17} className="shrink-0 text-primary" aria-hidden="true" />
+                            <div className="min-w-0 flex-1">
+                              <div className="text-sm font-semibold text-card-foreground">{ui.animationTool}</div>
+                              <p className="truncate text-xs text-muted-foreground">
+                                {isEnglish ? "Animation & motion prompts" : "Konsep video & animasi"}
+                              </p>
+                            </div>
+                          </button>
+                        </div>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setWebSearchEnabled((prev) => !prev)}
+                      disabled={loading}
+                      aria-pressed={webSearchEnabled}
+                      className={`flex h-11 items-center gap-1.5 rounded-md border px-3 text-xs font-semibold transition ${
+                        webSearchEnabled
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-border bg-secondary text-foreground hover:bg-accent"
+                      } disabled:opacity-40`}
+                      aria-label={isEnglish ? "Web Search" : "Pencarian Web"}
+                    >
+                      <Globe size={16} aria-hidden="true" />
+                      <span className="hidden sm:inline">
+                        {webSearchEnabled
+                          ? isEnglish
+                            ? "Web Active"
+                            : "Web Aktif"
+                          : "Web"}
+                      </span>
+                    </button>
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={handleOpenVoiceMode}
+                      disabled={loading}
+                      className="flex h-11 w-11 items-center justify-center rounded-md border border-border bg-secondary text-foreground transition hover:bg-accent disabled:opacity-40"
+                      aria-label={isEnglish ? "Open Voice Mode" : "Buka Mode Suara"}
+                      title={isEnglish ? "Voice Mode" : "Mode Suara"}
+                    >
+                      <Mic size={18} />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => sendMessage()}
+                      disabled={loading || (!input.trim() && !file && !imageUrl.trim())}
+                      aria-label={isEnglish ? "Send message" : "Kirim pesan"}
+                      className="flex h-11 w-11 items-center justify-center rounded-md bg-primary text-primary-foreground transition hover:opacity-95 disabled:opacity-40"
+                    >
+                      <Send size={18} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <p className="mt-2 text-center text-xs text-muted-foreground">
+                {isEnglish
+                  ? "DNA AI can make mistakes. Verify important information."
+                  : "DNA AI dapat membuat kesalahan. Periksa kembali informasi penting."}
+              </p>
+            </div>
+          </div>
         </div>
 
-        {/* LIVE CANVAS / ARTIFACTS PANEL */}
+        {/* LIVE CANVAS PANEL */}
         <ChatCanvas
           isOpen={isCanvasOpen}
           onClose={() => setIsCanvasOpen(false)}
           artifact={canvasArtifact}
           isEnglish={isEnglish}
         />
-
       </div>
 
-    </div>
-
-      {/* ChatGPT-Style Voice Mode Overlay */}
       {voiceOverlayOpen && (
         <VoiceModeOverlay
           isOpen={voiceOverlayOpen}
@@ -3614,7 +3311,6 @@ export default function Page() {
           onVoiceToneChange={setVoiceTone}
         />
       )}
-
     </div>
   );
 }

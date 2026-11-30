@@ -8,7 +8,6 @@ import {
   GitBranch,
   Terminal as TerminalIcon,
   Settings,
-  Sparkles,
   ChevronLeft,
   ChevronRight,
   Maximize2,
@@ -53,11 +52,11 @@ export function AntigravityIdeLayout({
       title: "README.md",
       filePath: "README.md",
       type: "artifact",
-      content: `# DNA AI — Antigravity 2.0 Autonomous IDE
+      content: `# DNA AI - Antigravity 2.0 Autonomous IDE
 
 Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otonom bertenaga Gemini, Antigravity Orchestrator, dan Sandbox Terisolasi.
 
-### ✨ Kemampuan Utama:
+### Kemampuan Utama:
 - **Autonomous Multi-Agent DAG**: Koordinasi agen spesialis (*Architect*, *Coder*, *QA Debugger*, *Security*, *Browser*).
 - **Interactive Sandbox Terminal**: Lingkungan shell terisolasi dan aman untuk pengujian kode dan pembuatan file.
 - **Codebase Intelligence**: Navigasi simbol, pencarian regex, dan modifikasi kode presisi (*patch_file*).
@@ -268,7 +267,7 @@ Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otono
   }, [tabs]);
 
   return (
-    <div className="flex h-screen w-screen flex-col bg-[#070a12] text-slate-200 overflow-hidden font-sans select-none">
+    <div className="flex h-screen w-screen flex-col bg-background text-foreground overflow-hidden font-sans select-none">
       {/* 1. TOP WINDOW TITLEBAR (Desktop App Frame) */}
       <AntigravityTitlebar
         workspaceName={workspaceName}
@@ -286,7 +285,7 @@ Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otono
         {/* ========================================================
             ACTIVITY BAR (Left vertical dock - 48px)
         ======================================================== */}
-        <aside className="flex flex-col items-center justify-between w-12 border-r border-[#1a2336] bg-[#090d16] py-2 shrink-0 z-20">
+        <aside className="flex flex-col items-center justify-between w-12 border-r border-border bg-sidebar py-2 shrink-0 z-20">
           <div className="flex flex-col items-center gap-2">
             {/* Explorer Icon */}
             <button
@@ -299,10 +298,11 @@ Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otono
                   setIsSidebarOpen(true);
                 }
               }}
+              aria-label="Explorer"
               className={`flex h-10 w-10 items-center justify-center rounded-xl transition ${
                 activeActivity === "explorer" && isSidebarOpen
-                  ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 shadow-sm"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground hover:bg-accent"
               }`}
               title="Explorer (Files & Workspace)"
             >
@@ -320,10 +320,11 @@ Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otono
                   setIsSidebarOpen(true);
                 }
               }}
+              aria-label="Antigravity Agent"
               className={`flex h-10 w-10 items-center justify-center rounded-xl transition ${
                 activeActivity === "agent" && isSidebarOpen
-                  ? "bg-indigo-500/20 text-indigo-400 border border-indigo-500/40 shadow-sm"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground hover:bg-accent"
               }`}
               title="Antigravity Agent (Chat & Task History)"
             >
@@ -341,10 +342,11 @@ Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otono
                   setIsSidebarOpen(true);
                 }
               }}
+              aria-label="Codebase Search"
               className={`flex h-10 w-10 items-center justify-center rounded-xl transition ${
                 activeActivity === "search" && isSidebarOpen
-                  ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-sm"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground hover:bg-accent"
               }`}
               title="Codebase Intelligence Search"
             >
@@ -362,10 +364,11 @@ Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otono
                   setIsSidebarOpen(true);
                 }
               }}
+              aria-label="Skills"
               className={`flex h-10 w-10 items-center justify-center rounded-xl transition ${
                 activeActivity === "skills" && isSidebarOpen
-                  ? "bg-fuchsia-500/20 text-fuchsia-400 border border-fuchsia-500/40 shadow-sm"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground hover:bg-accent"
               }`}
               title="Antigravity Skills & Customizations"
             >
@@ -376,10 +379,11 @@ Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otono
             <button
               type="button"
               onClick={() => setIsTerminalOpen((v) => !v)}
+              aria-label="Toggle Terminal"
               className={`flex h-10 w-10 items-center justify-center rounded-xl transition ${
                 isTerminalOpen
-                  ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 shadow-sm"
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/60"
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground hover:bg-accent"
               }`}
               title="Toggle Bottom Terminal Drawer (Ctrl+`)"
             >
@@ -391,7 +395,8 @@ Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otono
             <button
               type="button"
               onClick={() => alert("Antigravity Settings: Workspace sandboxed, Gemini Model 2.5, Strict security gate active.")}
-              className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 transition"
+              aria-label="Settings"
+              className="flex h-10 w-10 items-center justify-center rounded-xl text-muted-foreground hover:text-foreground hover:bg-accent transition"
               title="Settings"
             >
               <Settings size={17} />
@@ -403,7 +408,7 @@ Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otono
             PRIMARY SIDEBAR (Collapsible 260px-320px)
         ======================================================== */}
         {isSidebarOpen && (
-          <aside className="w-64 sm:w-72 border-r border-[#1a2336] bg-[#0c121e] flex flex-col shrink-0 z-10 transition-all duration-200">
+          <aside className="w-64 sm:w-72 border-r border-border bg-sidebar flex flex-col shrink-0 z-10 transition-all duration-200">
             {activeActivity === "explorer" && (
               <AntigravityExplorer
                 onOpenFile={handleOpenFile}
@@ -413,8 +418,8 @@ Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otono
             )}
 
             {activeActivity === "skills" && (
-              <div className="flex flex-col h-full bg-[#0d131f] text-xs p-3 space-y-3 overflow-y-auto custom-scrollbar">
-                <span className="font-bold uppercase tracking-wider text-[11px] text-slate-400">
+              <div className="flex flex-col h-full bg-sidebar text-xs p-3 space-y-3 overflow-y-auto custom-scrollbar">
+                <span className="font-bold uppercase tracking-wider text-[11px] text-muted-foreground">
                   Antigravity Skills
                 </span>
                 <div className="space-y-2">
@@ -425,12 +430,12 @@ Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otono
                     { name: "plugin", desc: "Package namespaced bundles of skills, agents, rules, and MCP servers.", badge: "Plugins" },
                     { name: "antigravity_guide", desc: "Comprehensive documentation and quick reference for Antigravity IDE.", badge: "Docs" },
                   ].map((skill) => (
-                    <div key={skill.name} className="p-2.5 rounded-lg border border-slate-800/80 bg-slate-900/60 space-y-1">
+                    <div key={skill.name} className="p-2.5 rounded-lg border border-border bg-card space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-cyan-300 font-mono text-[11px]">{skill.name}</span>
-                        <span className="text-[9px] px-1 py-0.2 rounded bg-indigo-950 text-indigo-300 border border-indigo-800/40">{skill.badge}</span>
+                        <span className="font-bold text-primary font-mono text-[11px]">{skill.name}</span>
+                        <span className="text-[9px] px-1.5 py-0.5 rounded bg-secondary text-foreground border border-border">{skill.badge}</span>
                       </div>
-                      <p className="text-[11px] text-slate-400 leading-relaxed">{skill.desc}</p>
+                      <p className="text-[11px] text-muted-foreground leading-relaxed">{skill.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -438,32 +443,33 @@ Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otono
             )}
 
             {activeActivity === "search" && (
-              <div className="flex flex-col h-full bg-[#0d131f] text-xs p-3 space-y-3">
-                <span className="font-bold uppercase tracking-wider text-[11px] text-slate-400">
+              <div className="flex flex-col h-full bg-sidebar text-xs p-3 space-y-3">
+                <span className="font-bold uppercase tracking-wider text-[11px] text-muted-foreground">
                   Codebase Search
                 </span>
                 <input
                   type="text"
                   placeholder="Cari simbol, function, class..."
-                  className="w-full bg-slate-900 border border-slate-800 rounded px-2.5 py-1.5 text-xs text-white outline-none focus:border-cyan-500 font-mono"
+                  aria-label="Cari simbol"
+                  className="w-full bg-background border border-border rounded px-2.5 py-1.5 text-xs text-foreground outline-none focus:border-primary font-mono"
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
                       handleExecuteTerminal(`node -e "console.log('Search symbol:', '${(e.target as any).value}');"`);
                     }
                   }}
                 />
-                <p className="text-[11px] text-slate-500">Tekan Enter untuk mencari simbol di seluruh basis kode.</p>
+                <p className="text-[11px] text-muted-foreground">Tekan Enter untuk mencari simbol di seluruh basis kode.</p>
               </div>
             )}
 
             {activeActivity === "agent" && (
               <div className="flex flex-col h-full overflow-hidden">
                 {sessionSidebar || (
-                  <div className="flex flex-col h-full bg-[#0d131f] text-xs p-3 space-y-2">
-                    <span className="font-bold uppercase tracking-wider text-[11px] text-slate-400">
+                  <div className="flex flex-col h-full bg-sidebar text-xs p-3 space-y-2">
+                    <span className="font-bold uppercase tracking-wider text-[11px] text-muted-foreground">
                       Antigravity Sessions
                     </span>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-muted-foreground">
                       Gunakan panel di sebelah kanan untuk memulai sesi otonom baru atau memilih subagent.
                     </p>
                   </div>
@@ -478,7 +484,7 @@ Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otono
         ======================================================== */}
         <div className="flex flex-1 min-w-0 min-h-0">
           {/* CENTER: EDITOR + BOTTOM TERMINAL DRAWER */}
-          <div className="flex flex-1 flex-col min-w-0 min-h-0 bg-[#080c14] border-r border-[#1a2336]">
+          <div className="flex flex-1 flex-col min-w-0 min-h-0 bg-background border-r border-border">
             {/* Center Multi-Tab Code & Artifact Editor */}
             <div className="flex-1 min-h-0 min-w-0 overflow-hidden">
               <AntigravityEditor
@@ -496,33 +502,33 @@ Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otono
             </div>
 
             {/* ========================================================
-                BOTTOM DRAWER: TERMINAL & OUTPUT (Like VS Code)
+                BOTTOM DRAWER: TERMINAL & OUTPUT
             ======================================================== */}
             {isTerminalOpen && (
-              <div className="h-64 sm:h-72 border-t border-[#1f293d] bg-[#090d16] flex flex-col shrink-0 select-text font-mono z-30">
+              <div className="h-64 sm:h-72 border-t border-border bg-card flex flex-col shrink-0 select-text font-mono z-30">
                 {/* Drawer Header Tabs */}
-                <div className="flex items-center justify-between border-b border-slate-800/80 px-2.5 py-1 bg-[#0b101b] select-none text-xs">
+                <div className="flex items-center justify-between border-b border-border px-2.5 py-1 bg-secondary select-none text-xs">
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
                       onClick={() => setTerminalActiveTab("terminal")}
                       className={`px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1.5 transition ${
                         terminalActiveTab === "terminal"
-                          ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/30"
-                          : "text-slate-400 hover:text-white"
+                          ? "bg-primary text-primary-foreground"
+                          : "text-muted-foreground hover:text-foreground"
                       }`}
                     >
                       <TerminalIcon size={12} />
                       <span>Terminal</span>
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                     </button>
                     <button
                       type="button"
                       onClick={() => setTerminalActiveTab("output")}
                       className={`px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1.5 transition ${
                         terminalActiveTab === "output"
-                          ? "bg-slate-800 text-white"
-                          : "text-slate-400 hover:text-white"
+                          ? "bg-card text-foreground border border-border"
+                          : "text-muted-foreground hover:text-foreground"
                       }`}
                     >
                       <span>Output</span>
@@ -532,8 +538,8 @@ Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otono
                       onClick={() => setTerminalActiveTab("problems")}
                       className={`px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1.5 transition ${
                         terminalActiveTab === "problems"
-                          ? "bg-slate-800 text-white"
-                          : "text-slate-400 hover:text-white"
+                          ? "bg-card text-foreground border border-border"
+                          : "text-muted-foreground hover:text-foreground"
                       }`}
                     >
                       <span>Problems (0)</span>
@@ -548,7 +554,7 @@ Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otono
                           key={p}
                           type="button"
                           onClick={() => handleExecuteTerminal(p)}
-                          className="px-1.5 py-0.5 rounded text-[10px] bg-slate-800/70 hover:bg-slate-700 text-slate-300 transition"
+                          className="px-1.5 py-0.5 rounded text-[10px] bg-card border border-border hover:bg-accent text-foreground transition"
                         >
                           {p}
                         </button>
@@ -557,7 +563,8 @@ Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otono
                     <button
                       type="button"
                       onClick={() => setIsTerminalOpen(false)}
-                      className="p-1 rounded text-slate-400 hover:text-white hover:bg-slate-800"
+                      aria-label="Close Terminal Drawer"
+                      className="p-1 rounded text-muted-foreground hover:text-foreground hover:bg-accent"
                       title="Close Terminal Drawer"
                     >
                       <X size={13} />
@@ -567,34 +574,34 @@ Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otono
 
                 {/* Terminal Content Body */}
                 <div className="flex-1 overflow-y-auto p-3 space-y-2 text-xs custom-scrollbar">
-                  <div className="text-[11px] text-slate-500 select-none border-b border-slate-800/60 pb-1.5">
+                  <div className="text-[11px] text-muted-foreground select-none border-b border-border pb-1.5">
                     DNA AI Antigravity Interactive Sandbox Terminal [v2.0]
                     <br />
-                    Environment: Isolated Per-User Workspace • Writable Sandbox
+                    Environment: Isolated Per-User Workspace / Writable Sandbox
                   </div>
 
                   {terminalLogs.map((log) => (
                     <div key={log.id} className="space-y-1">
-                      <div className="flex items-center gap-2 text-cyan-400 font-semibold">
-                        <span className="text-slate-500 select-none">PS &gt;</span>
+                      <div className="flex items-center gap-2 text-primary font-semibold">
+                        <span className="text-muted-foreground select-none">PS &gt;</span>
                         <span>{log.command}</span>
                         <span
-                          className={`ml-auto text-[9px] px-1.5 py-0.2 rounded font-mono ${
+                          className={`ml-auto text-[9px] px-1.5 py-0.5 rounded font-mono ${
                             log.exitCode === 0
-                              ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                              : "bg-red-500/20 text-red-300 border border-red-500/30"
+                              ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-600/30"
+                              : "bg-red-500/15 text-red-700 dark:text-red-300 border border-red-600/30"
                           }`}
                         >
                           exit {log.exitCode}
                         </span>
                       </div>
                       {log.stdout && (
-                        <pre className="overflow-x-auto whitespace-pre-wrap leading-relaxed text-slate-300 bg-slate-950/70 p-2 rounded border border-slate-900">
+                        <pre className="overflow-x-auto whitespace-pre-wrap leading-relaxed text-foreground bg-background p-2 rounded border border-border">
                           {log.stdout}
                         </pre>
                       )}
                       {log.stderr && (
-                        <pre className="overflow-x-auto whitespace-pre-wrap leading-relaxed text-red-400 bg-red-950/20 p-2 rounded border border-red-900/40">
+                        <pre className="overflow-x-auto whitespace-pre-wrap leading-relaxed text-red-700 dark:text-red-300 bg-red-500/10 p-2 rounded border border-red-500/30">
                           {log.stderr}
                         </pre>
                       )}
@@ -602,9 +609,9 @@ Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otono
                   ))}
 
                   {terminalRunning && (
-                    <div className="flex items-center gap-2 text-cyan-400 text-xs py-1">
-                      <span className="h-2 w-2 rounded-full bg-cyan-400 animate-ping" />
-                      <span className="animate-pulse">Menjalankan di sandbox...</span>
+                    <div className="flex items-center gap-2 text-primary text-xs py-1">
+                      <RotateCw size={12} className="animate-spin" />
+                      <span>Menjalankan di sandbox...</span>
                     </div>
                   )}
 
@@ -617,21 +624,21 @@ Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otono
                     e.preventDefault();
                     handleExecuteTerminal();
                   }}
-                  className="flex items-center gap-2 border-t border-slate-800 bg-[#0a0f1a] p-2"
+                  className="flex items-center gap-2 border-t border-border bg-secondary p-2"
                 >
-                  <span className="text-cyan-400 font-bold select-none text-xs">PS &gt;</span>
+                  <span className="text-primary font-bold select-none text-xs">PS &gt;</span>
                   <input
                     type="text"
                     value={terminalInput}
                     onChange={(e) => setTerminalInput(e.target.value)}
                     placeholder="Ketik perintah terminal (e.g. dir, node isEven.js, node --test isEven.test.js)..."
                     disabled={terminalRunning}
-                    className="flex-1 bg-transparent text-xs text-white outline-none placeholder:text-slate-600 font-mono"
+                    className="flex-1 bg-transparent text-xs text-foreground outline-none placeholder:text-muted-foreground font-mono"
                   />
                   <button
                     type="submit"
                     disabled={!terminalInput.trim() || terminalRunning}
-                    className="flex items-center gap-1 rounded bg-cyan-600 hover:bg-cyan-500 text-white px-2 py-0.5 text-xs font-semibold disabled:opacity-40"
+                    className="flex items-center gap-1 rounded bg-primary hover:opacity-90 text-primary-foreground px-2.5 py-1 text-xs font-semibold disabled:opacity-40"
                   >
                     <Play size={10} fill="currentColor" />
                     <span>Run</span>
@@ -642,7 +649,7 @@ Selamat datang di **DNA AI Antigravity Platform**, lingkungan pengembangan otono
           </div>
 
           {/* RIGHT: ANTIGRAVITY AGENT PAIR-PROGRAMMER (CHILDREN) */}
-          <div className="flex flex-col h-full w-[420px] lg:w-[480px] xl:w-[540px] shrink-0 border-l border-[#1a2336] bg-[#090d16] overflow-hidden">
+          <div className="flex flex-col h-full w-[420px] lg:w-[480px] xl:w-[540px] shrink-0 border-l border-border bg-card overflow-hidden">
             {children}
           </div>
         </div>

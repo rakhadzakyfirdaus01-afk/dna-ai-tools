@@ -14,7 +14,6 @@ import {
   Search,
   Bell,
   Settings,
-  Sparkles,
   Menu,
   Check,
   Trash2,
@@ -439,15 +438,13 @@ export default function Header({
                     {unreadCount > 0 && (
                       <button
                         type="button"
-                        onClick={
-                          handleMarkAllAsRead
-                        }
+                        onClick={handleMarkAllAsRead}
                         title={
                           locale === "id"
                             ? "Tandai semua sudah dibaca"
                             : "Mark all as read"
                         }
-                        className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-cyan-400"
+                        className="rounded-md p-2 text-muted-foreground transition hover:bg-accent hover:text-primary"
                       >
                         <Check size={17} />
                       </button>
@@ -458,15 +455,13 @@ export default function Header({
                     {notifications.length > 0 && (
                       <button
                         type="button"
-                        onClick={
-                          handleClearAllNotifications
-                        }
+                        onClick={handleClearAllNotifications}
                         title={
                           locale === "id"
                             ? "Hapus semua"
                             : "Clear all"
                         }
-                        className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-red-400"
+                        className="rounded-md p-2 text-muted-foreground transition hover:bg-accent hover:text-primary"
                       >
                         <Trash2 size={17} />
                       </button>
@@ -488,16 +483,16 @@ export default function Header({
 
                       <Bell
                         size={42}
-                        className="mb-4 text-slate-700"
+                        className="mb-4 text-muted-foreground"
                       />
 
-                      <p className="font-medium text-slate-300">
+                      <p className="font-medium text-foreground">
                         {locale === "id"
                           ? "Belum ada notifikasi"
                           : "No notifications yet"}
                       </p>
 
-                      <p className="mt-2 text-xs leading-5 text-slate-500">
+                      <p className="mt-2 text-xs leading-5 text-muted-foreground">
                         {locale === "id"
                           ? "Notifikasi dari fitur AI akan muncul di sini."
                           : "Notifications from AI features will appear here."}
@@ -512,9 +507,9 @@ export default function Header({
 
                         <div
                           key={notification.id}
-                          className={`group relative border-b border-slate-800 transition hover:bg-slate-800/60 ${
+                          className={`group relative border-b border-border transition hover:bg-accent ${
                             !notification.read
-                              ? "bg-slate-800/30"
+                              ? "bg-secondary"
                               : ""
                           }`}
                         >
@@ -539,11 +534,11 @@ export default function Header({
                                 className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${
                                   notification.type ===
                                   "success"
-                                    ? "bg-emerald-400"
+                                    ? "bg-emerald-500"
                                     : notification.type ===
                                       "error"
-                                    ? "bg-red-400"
-                                    : "bg-cyan-400"
+                                    ? "bg-red-500"
+                                    : "bg-primary"
                                 }`}
                               />
 
@@ -551,13 +546,13 @@ export default function Header({
 
                                 <div className="flex items-start justify-between gap-2">
 
-                                  <p className="text-sm font-semibold text-white">
+                                  <p className="text-sm font-semibold text-foreground">
                                     {notification.title}
                                   </p>
 
                                   {!notification.read && (
-                                    <span className="shrink-0 text-[10px] font-medium text-cyan-400">
-                                      NEW
+                                    <span className="shrink-0 text-[10px] font-semibold text-primary">
+                                      BARU
                                     </span>
                                   )}
 
@@ -565,19 +560,19 @@ export default function Header({
 
                                 {/* FEATURE */}
 
-                                <p className="mt-1 text-xs font-medium text-cyan-400">
+                                <p className="mt-1 text-xs font-medium text-primary">
                                   {notification.feature}
                                 </p>
 
                                 {/* MESSAGE */}
 
-                                <p className="mt-2 line-clamp-2 text-xs leading-5 text-slate-400">
+                                <p className="mt-2 line-clamp-2 text-xs leading-5 text-muted-foreground">
                                   {notification.message}
                                 </p>
 
                                 {/* TIME */}
 
-                                <p className="mt-2 text-[10px] text-slate-600">
+                                <p className="mt-2 text-[10px] text-muted-foreground">
                                   {formatNotificationTime(
                                     notification.createdAt
                                   )}
@@ -598,7 +593,7 @@ export default function Header({
                                 notification.id
                               )
                             }
-                            className="absolute right-2 top-1/2 hidden -translate-y-1/2 rounded-lg p-2 text-slate-600 transition hover:bg-slate-700 hover:text-red-400 group-hover:block"
+                            className="absolute right-2 top-1/2 hidden -translate-y-1/2 rounded-md p-2 text-muted-foreground transition hover:bg-secondary hover:text-primary group-hover:block"
                             title={
                               locale === "id"
                                 ? "Hapus"
@@ -631,79 +626,44 @@ export default function Header({
               DOWNLOAD APP TRIGGER (Hanya jika belum terinstall)
           ====================================== */}
           {!isAppInstalled && (
-            <button
-              type="button"
-              onClick={() => {
-                window.dispatchEvent(new CustomEvent("open-app-download-modal"));
-              }}
-              className="flex shrink-0 items-center gap-2 rounded-xl border border-cyan-500/40 bg-gradient-to-r from-cyan-500/15 to-blue-500/15 px-3 py-2 text-xs font-semibold text-cyan-400 transition hover:border-cyan-400/60 hover:bg-cyan-500/25 hover:text-cyan-300 lg:px-4 lg:py-2.5 shadow-sm cursor-pointer touch-manipulation"
+            <Link
+              href="/download"
+              className="flex min-h-[44px] shrink-0 items-center gap-2 rounded-md border border-border bg-card px-3 py-2 text-xs font-semibold text-foreground transition hover:bg-accent lg:px-4"
               title={
                 locale === "id"
-                  ? "Pasang / Download App"
-                  : "Install / Download App"
+                  ? "Unduh Aplikasi"
+                  : "Download App"
               }
             >
-              <Smartphone size={17} className="text-cyan-400" />
-              <span className="hidden sm:inline font-medium">
-                {locale === "id" ? "Pasang App" : "Install App"}
+              <Smartphone size={16} className="text-primary" />
+              <span className="hidden sm:inline font-semibold">
+                {locale === "id" ? "Unduh App" : "Download"}
               </span>
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75"></span>
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-500"></span>
-              </span>
-            </button>
+            </Link>
           )}
 
-          {/* =====================================
-              SETTINGS
-          ====================================== */}
-
+          {/* SETTINGS */}
           <button
             type="button"
             onClick={() => router.push("/settings")}
-            className="hidden shrink-0 rounded-xl bg-secondary p-3 text-foreground transition hover:bg-accent lg:block"
-            title={
-              locale === "id"
-                ? "Pengaturan"
-                : "Settings"
-            }
-            aria-label={
-              locale === "id"
-                ? "Pengaturan"
-                : "Settings"
-            }
+            className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border bg-secondary text-foreground transition hover:bg-accent lg:inline-flex"
+            title={locale === "id" ? "Pengaturan" : "Settings"}
+            aria-label={locale === "id" ? "Pengaturan" : "Settings"}
           >
-            <Settings size={20} />
+            <Settings size={18} />
           </button>
 
-          {/* =====================================
-              GEMINI
-          ====================================== */}
-
-          <button
-            type="button"
-            className="hidden shrink-0 items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-3 font-semibold text-white lg:flex"
-          >
-            <Sparkles size={18} />
-            {t.geminiReady}
-          </button>
-
-          {/* =====================================
-              PROFILE
-          ====================================== */}
-
+          {/* PROFILE */}
           <div className="flex shrink-0 items-center gap-3">
-
             <div className="hidden text-right lg:block">
-
               <p className="text-sm font-semibold text-foreground">
-                {session?.user?.name ?? "User"}
+                {session?.user?.name ?? "Pengguna"}
               </p>
-
-              <p className="text-xs text-cyan-400">
-                {t.user}
-              </p>
-
+              {session?.user?.email && (
+                <p className="text-xs font-mono text-muted-foreground">
+                  {session.user.email}
+                </p>
+              )}
               <button
                 type="button"
                 onClick={() =>
@@ -711,29 +671,25 @@ export default function Header({
                     callbackUrl: "/login",
                   })
                 }
-                className="text-xs text-red-400 transition hover:text-red-300"
+                className="text-xs font-semibold text-primary hover:underline"
               >
-                {t.logout}
+                {locale === "id" ? "Ganti Gmail" : "Switch Gmail"}
               </button>
-
             </div>
 
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 text-base font-bold lg:h-12 lg:w-12 lg:text-lg">
-
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-secondary text-base font-bold text-foreground lg:h-11 lg:w-11">
               {profileImage ? (
                 <ProfileAvatar
                   src={profileImage}
                   alt="Profile"
-                  size={48}
+                  size={44}
                   className="h-full w-full"
                   showLiveBadge={false}
                 />
               ) : (
                 session?.user?.name?.charAt(0) ?? "U"
               )}
-
             </div>
-
           </div>
 
         </div>
@@ -745,112 +701,70 @@ export default function Header({
       ========================================== */}
 
       {selectedNotification && (
-
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-          onClick={() =>
-            setSelectedNotification(null)
-          }
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4"
+          onClick={() => setSelectedNotification(null)}
         >
-
           <div
-            className="max-h-[85vh] w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-700 bg-[#0F172A] shadow-2xl"
-            onClick={(e) =>
-              e.stopPropagation()
-            }
+            role="dialog"
+            aria-modal="true"
+            className="max-h-[85vh] w-full max-w-2xl overflow-hidden rounded-lg border border-border bg-card shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
           >
-
-            {/* MODAL HEADER */}
-
-            <div className="flex items-start justify-between border-b border-slate-800 px-5 py-4">
-
+            <div className="flex items-start justify-between border-b border-border px-5 py-4">
               <div>
-
-                <p className="text-xs font-medium text-cyan-400">
+                <p className="text-xs font-semibold text-primary">
                   {selectedNotification.feature}
                 </p>
-
-                <h2 className="mt-1 text-lg font-bold text-white">
+                <h2 className="mt-1 text-lg font-bold text-card-foreground">
                   {selectedNotification.title}
                 </h2>
-
-                <p className="mt-1 text-[10px] text-slate-600">
-                  {formatNotificationTime(
-                    selectedNotification.createdAt
-                  )}
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {formatNotificationTime(selectedNotification.createdAt)}
                 </p>
-
               </div>
 
               <button
                 type="button"
-                onClick={() =>
-                  setSelectedNotification(null)
-                }
-                className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
-                aria-label={
-                  locale === "id"
-                    ? "Tutup"
-                    : "Close"
-                }
+                onClick={() => setSelectedNotification(null)}
+                className="flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground transition hover:bg-accent hover:text-foreground"
+                aria-label={locale === "id" ? "Tutup" : "Close"}
               >
                 <X size={20} />
               </button>
-
             </div>
 
-            {/* MODAL CONTENT */}
-
             <div className="max-h-[65vh] overflow-y-auto p-5">
-
-              <p className="mb-4 text-sm text-slate-400">
+              <p className="mb-4 text-sm text-muted-foreground">
                 {selectedNotification.message}
               </p>
 
               {selectedNotification.result ? (
-
-                <div className="rounded-xl border border-slate-700 bg-slate-900 p-4">
-
-                  <pre className="whitespace-pre-wrap break-words font-mono text-sm leading-7 text-slate-300">
+                <div className="rounded-md border border-border bg-secondary p-4">
+                  <pre className="whitespace-pre-wrap break-words font-mono text-sm leading-7 text-foreground">
                     {selectedNotification.result}
                   </pre>
-
                 </div>
-
               ) : (
-
-                <p className="rounded-xl border border-slate-800 bg-slate-900 p-4 text-sm text-slate-500">
+                <p className="rounded-md border border-border bg-secondary p-4 text-sm text-muted-foreground">
                   {locale === "id"
                     ? "Notifikasi ini tidak memiliki hasil yang dapat ditampilkan."
                     : "This notification has no result to display."}
                 </p>
-
               )}
-
             </div>
 
-            {/* MODAL FOOTER */}
-
-            <div className="flex justify-end border-t border-slate-800 px-5 py-3">
-
+            <div className="flex justify-end border-t border-border px-5 py-3">
               <button
                 type="button"
-                onClick={() =>
-                  setSelectedNotification(null)
-                }
-                className="rounded-xl bg-cyan-500 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-cyan-600"
+                onClick={() => setSelectedNotification(null)}
+                className="min-h-[44px] rounded-md bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition hover:opacity-95"
               >
-                {locale === "id"
-                  ? "Tutup"
-                  : "Close"}
+                {locale === "id" ? "Tutup" : "Close"}
               </button>
-
             </div>
-
           </div>
-
         </div>
-
       )}
 
     </header>

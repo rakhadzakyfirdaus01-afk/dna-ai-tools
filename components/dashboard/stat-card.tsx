@@ -1,123 +1,39 @@
 "use client";
 
-
 import { LucideIcon } from "lucide-react";
 
-
 interface StatCardProps {
-
   title: string;
-
   value: string;
-
   description: string;
-
   icon: LucideIcon;
-
 }
 
-
-
 export default function StatCard({
-
   title,
-
   value,
-
   description,
-
   icon: Icon,
-
 }: StatCardProps) {
-
-
-
   return (
-
-    <div
-     className="
-      rounded-xl
-      border
-      bg-card
-      text-card-foreground
-      p-4
-      transition
-      duration-300
-      hover:border-cyan-500
-      hover:-translate-y-1
-      hover:shadow-xl
-      lg:rounded-2xl
-      lg:p-6
-      "
-    >
-
-
-
-      <div className="flex items-start justify-between lg:items-center">
-
-
-
+    <div className="rounded-lg border border-border bg-card p-4 text-card-foreground transition hover:border-primary lg:p-5">
+      <div className="flex items-start justify-between gap-3">
         <div>
-
-
-
-          <p className="text-xs opacity-70 lg:text-sm">
-
+          <p className="text-xs font-medium text-muted-foreground lg:text-sm">
             {title}
-
           </p>
-
-
-
-
-          <h2 className="mt-2 text-2xl font-bold lg:mt-3 lg:text-3xl">
-
+          <h2 className="mt-2 text-2xl font-bold text-foreground lg:text-3xl">
             {value}
-
           </h2>
-
-
-
-
-          <p className="mt-2 text-xs opacity-60 lg:mt-3 lg:text-sm">
-
+          <p className="mt-1.5 text-xs text-muted-foreground lg:text-sm">
             {description}
-
           </p>
-
-
-
         </div>
 
-
-
-
-
-        <div
-  className="
-          rounded-lg
-          bg-cyan-500/10
-          p-2.5
-          text-cyan-400
-          lg:rounded-xl
-          lg:p-3
-          "
->
-
-
-        <Icon size={20} className="lg:h-6 lg:w-6" />
-
-
+        <div className="rounded-md border border-border bg-secondary p-2.5 text-primary">
+          <Icon size={20} aria-hidden="true" />
         </div>
-
-
-
       </div>
-
-
-
     </div>
-
   );
-
 }

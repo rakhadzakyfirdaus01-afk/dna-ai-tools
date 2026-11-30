@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Sparkles, Video, Image as ImageIcon, Flame } from "lucide-react";
+import { Video, Image as ImageIcon } from "lucide-react";
 
 /**
  * Deteksi apakah URL merupakan format video atau media live
@@ -90,10 +90,10 @@ export function ProfileAvatar({
         />
       )}
 
-      {/* Badge "LIVE" Gaya TikTok jika foto profil berupa video/GIF */}
+      {/* Badge "LIVE" jika foto profil berupa video/GIF */}
       {isLive && showLiveBadge && (
         <div className="absolute bottom-0 inset-x-0 flex items-center justify-center pointer-events-none pb-0.5">
-          <span className="flex items-center gap-1 px-1.5 py-0.2 rounded-full bg-gradient-to-r from-red-600 to-pink-600 text-[9px] font-black tracking-wider text-white uppercase shadow-md border border-white/20 animate-pulse">
+          <span className="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-red-600 text-[9px] font-black tracking-wider text-white uppercase shadow border border-white/20">
             <span className="h-1.5 w-1.5 rounded-full bg-white inline-block" />
             LIVE
           </span>
@@ -129,87 +129,87 @@ export const BANNER_STORAGE_KEY = "dna_profile_banner_config_v1";
  * Termasuk preset Live Video/Animasi TikTok Style & Foto Biasa Estetik
  */
 export const BANNER_PRESETS = [
-  // --- PRESET LIVE (TikTok Animated Style) ---
+  // --- PRESET LIVE (Animated Canvas Style) ---
   {
     id: "dna-matrix",
-    name: "Cyber DNA Matrix",
+    name: "Carbon DNA Helix",
     mode: "live" as const,
-    description: "Untaian partikel DNA cyber bercahaya cyan & emerald yang berdenyut dinamis.",
-    gradient: "from-cyan-950 via-slate-950 to-emerald-950",
-    accentColor: "#06B6D4",
+    description: "Partikel DNA geometris hangat di atas latar matte carbon.",
+    gradient: "from-stone-900 via-neutral-900 to-zinc-950",
+    accentColor: "#FF734F",
     animationType: "dna-canvas",
   },
   {
     id: "neon-galaxy",
-    name: "Cosmic Neon Galaxy",
+    name: "Amber Ember Flow",
     mode: "live" as const,
-    description: "Aliran bintang kosmik dan nebula ungu bercahaya berputar halus.",
-    gradient: "from-indigo-950 via-purple-950 to-slate-950",
-    accentColor: "#A855F7",
+    description: "Partikel hangat mengalir halus di atas latar charcoal gelap.",
+    gradient: "from-neutral-900 via-stone-900 to-zinc-950",
+    accentColor: "#F59E0B",
     animationType: "galaxy-canvas",
   },
   {
     id: "aurora-wave",
-    name: "Aurora Borealis Glow",
+    name: "Emerald Horizon Wave",
     mode: "live" as const,
-    description: "Gelombang tirai cahaya aurora utara bergerak lembut memukau.",
-    gradient: "from-teal-950 via-emerald-950 to-slate-950",
+    description: "Gelombang garis zamrud lembut di atas permukaan obsidian.",
+    gradient: "from-emerald-950 via-neutral-950 to-zinc-950",
     accentColor: "#10B981",
     animationType: "aurora-canvas",
   },
   {
     id: "synthwave-sunset",
-    name: "Retro Synthwave 80s",
+    name: "Terracotta Horizon Grid",
     mode: "live" as const,
-    description: "Grid horizon neon magenta dan matahari retro bergerak.",
-    gradient: "from-fuchsia-950 via-purple-950 to-slate-950",
-    accentColor: "#EC4899",
+    description: "Grid perspektif bernuansa vermilion dan batu hangat.",
+    gradient: "from-orange-950 via-stone-950 to-neutral-950",
+    accentColor: "#FF734F",
     animationType: "synthwave-canvas",
   },
   {
     id: "electric-cyber",
-    name: "Electric Cyber Grid",
+    name: "Gold Signal Pulse",
     mode: "live" as const,
-    description: "Denyut frekuensi listrik digital kecepatan tinggi dengan efek glowing.",
-    gradient: "from-blue-950 via-cyan-950 to-slate-950",
-    accentColor: "#3B82F6",
+    description: "Garis sinyal ritmis beraksen emas lembut tanpa warna biru.",
+    gradient: "from-amber-950 via-neutral-950 to-stone-950",
+    accentColor: "#D97706",
     animationType: "electric-canvas",
   },
 
-  // --- PRESET FOTO BIASA (Static Aesthetic Style) ---
+  // --- PRESET FOTO BIASA (Static Matte Style) ---
   {
     id: "static-obsidian",
-    name: "Deep Obsidian OLED",
+    name: "Deep Matte Carbon",
     mode: "image" as const,
-    description: "Gradasi hitam pekat minimalis dengan aksen garis presisi heksagonal.",
-    gradient: "from-slate-900 via-zinc-950 to-black",
-    accentColor: "#64748B",
+    description: "Permukaan matte charcoal minimalis dengan garis heksagonal.",
+    gradient: "from-neutral-900 via-zinc-950 to-black",
+    accentColor: "#767268",
     pattern: "grid",
   },
   {
     id: "static-cyberpunk",
-    name: "Cyberpunk High-Tech",
+    name: "Warm Stone Minimal",
     mode: "image" as const,
-    description: "Aksen biru cyan teknologi tinggi bernuansa masa depan.",
-    gradient: "from-cyan-900/60 via-slate-950 to-blue-950",
-    accentColor: "#06B6D4",
+    description: "Tekstur titik geometris bernuansa abu hangat dan vermilion.",
+    gradient: "from-stone-900 via-neutral-900 to-zinc-950",
+    accentColor: "#FF734F",
     pattern: "dots",
   },
   {
     id: "static-crimson",
-    name: "Crimson Velvet Nebula",
+    name: "Vermilion Matte",
     mode: "image" as const,
-    description: "Gradasi merah ruby dan magenta pekat yang mewah dan kontras.",
-    gradient: "from-rose-950 via-pink-950/40 to-slate-950",
-    accentColor: "#F43F5E",
+    description: "Aksen merah bata pekat dan arang gelap yang tegas.",
+    gradient: "from-red-950 via-stone-950 to-neutral-950",
+    accentColor: "#AD2E0F",
     pattern: "mesh",
   },
   {
     id: "static-emerald",
     name: "Emerald Forest Dark",
     mode: "image" as const,
-    description: "Nuansa hijau zamrud elegan dengan bayangan lembut.",
-    gradient: "from-emerald-950 via-slate-950 to-teal-950/60",
+    description: "Nuansa hijau hutan gelap dengan garis tipis presisi.",
+    gradient: "from-emerald-950 via-neutral-950 to-stone-950",
     accentColor: "#10B981",
     pattern: "grid",
   },
@@ -290,16 +290,16 @@ export function ProfileBannerView({
           ctx.beginPath();
           ctx.moveTo(x, y1);
           ctx.lineTo(x, y2);
-          ctx.strokeStyle = `rgba(6, 182, 212, ${0.15 + Math.abs(Math.cos(t)) * 0.25})`;
+          ctx.strokeStyle = `rgba(255, 115, 79, ${0.15 + Math.abs(Math.cos(t)) * 0.25})`;
           ctx.lineWidth = 1.2;
           ctx.stroke();
 
           // Node DNA 1
           ctx.beginPath();
           ctx.arc(x, y1, 2.5, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(6, 182, 212, ${0.6 + Math.sin(t) * 0.4})`;
-          ctx.shadowColor = "#06B6D4";
-          ctx.shadowBlur = 8;
+          ctx.fillStyle = `rgba(255, 115, 79, ${0.6 + Math.sin(t) * 0.4})`;
+          ctx.shadowColor = "#FF734F";
+          ctx.shadowBlur = 4;
           ctx.fill();
 
           // Node DNA 2
@@ -307,12 +307,12 @@ export function ProfileBannerView({
           ctx.arc(x, y2, 2.5, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(16, 185, 129, ${0.6 - Math.sin(t) * 0.4})`;
           ctx.shadowColor = "#10B981";
-          ctx.shadowBlur = 8;
+          ctx.shadowBlur = 4;
           ctx.fill();
           ctx.shadowBlur = 0;
         }
       } else if (animType === "galaxy-canvas") {
-        // Kosmik bintang mengalir
+        // Partikel hangat mengalir
         particles.forEach((p) => {
           p.x += p.speedX;
           p.y += p.speedY;
@@ -323,11 +323,8 @@ export function ProfileBannerView({
 
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fillStyle = `hsla(${p.hue + 80}, 85%, 65%, ${p.alpha})`;
-          ctx.shadowColor = "#C084FC";
-          ctx.shadowBlur = 6;
+          ctx.fillStyle = `rgba(245, 158, 11, ${p.alpha})`;
           ctx.fill();
-          ctx.shadowBlur = 0;
         });
       } else if (animType === "synthwave-canvas") {
         // Grid retro bergerak

@@ -3,20 +3,21 @@ import Image from "next/image";
 export default function Logo() {
   return (
     <div className="flex items-center gap-3">
-      <img
+      <Image
         src="/logo-dna.png"
         alt="DNA AI Logo"
-        className="h-11 w-11 rounded-2xl object-cover shadow-lg shadow-violet-500/20"
+        width={40}
+        height={40}
+        className="h-10 w-10 rounded-md object-contain"
       />
 
       <div>
-        <h1 className="text-lg font-bold tracking-wide text-white">
+        <span className="block text-base font-bold tracking-tight text-foreground">
           DNA AI
-        </h1>
-
-        <p className="text-xs text-zinc-400">
-          Advertising Tools
-        </p>
+        </span>
+        <span className="block text-xs text-muted-foreground">
+          Workspace Platform
+        </span>
       </div>
     </div>
   );

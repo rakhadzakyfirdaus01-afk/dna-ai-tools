@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
-import ProfilePage from "@/app/profile/page";
 import {
   Settings,
   Moon,
@@ -40,14 +39,12 @@ export default function SettingsPage() {
       });
       toast.success(
         newTheme === "system"
-          ? "Tema Sistem (Biru Navy) aktif"
+          ? "Tema mengikuti sistem aktif"
           : newTheme === "dark"
-          ? "Tema Gelap (Dark) aktif"
-          : "Tema Terang (Light) aktif"
+          ? "Tema Gelap (Matte Carbon) aktif"
+          : "Tema Terang (Warm Stone) aktif"
       );
-    } catch {
-      // Abaikan error background auto-save
-    }
+    } catch {}
   }
 
   const [loading, setLoading] = useState(true);
@@ -57,24 +54,16 @@ export default function SettingsPage() {
     async function loadSettings() {
       try {
         const res = await fetch("/api/settings");
-
-        if (!res.ok) {
-          throw new Error("Failed to load settings");
-        }
-
+        if (!res.ok) throw new Error("Failed to load settings");
         const data = await res.json();
-
         const settings = data.settings;
-
         if (!settings) return;
-
         setTheme(settings.theme);
         setNotification(settings.notifications);
         setAnimations(settings.animations);
         setAutoSave(settings.autoSave);
       } catch (error) {
         console.error(error);
-        toast.error("Failed to load settings");
       } finally {
         setLoading(false);
       }
@@ -86,7 +75,6 @@ export default function SettingsPage() {
   async function saveSettings() {
     try {
       setSaving(true);
-
       const res = await fetch("/api/settings", {
         method: "PUT",
         headers: {
@@ -101,17 +89,11 @@ export default function SettingsPage() {
       });
 
       const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(
-          data.error || "Failed to save settings"
-        );
-      }
-
-      toast.success("Settings saved");
+      if (!res.ok) throw new Error(data.error || "Failed to save settings");
+      toast.success("Pengaturan tersimpan");
     } catch (error) {
       console.error(error);
-      toast.error("Failed to save settings");
+      toast.error("Gagal menyimpan pengaturan");
     } finally {
       setSaving(false);
     }
@@ -119,307 +101,151 @@ export default function SettingsPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[400px] items-center justify-center">
-        <p className="text-slate-400">
-          Loading settings...
-        </p>
+      <div className="flex min-h-[300px] items-center justify-center">
+        <p className="text-muted-foreground">Memuat pengaturan...</p>
       </div>
     );
   }
 
   return (
-    <div className="space-y-5 lg:space-y-6">
-
-      {/* Header */}
+    <div className="space-y-6">
       <div className="flex items-start gap-3 lg:items-center">
-
-        <Settings
-          size={26}
-          className="text-cyan-400 lg:h-[30px] lg:w-[30px]"
-        />
-
+        <Settings size={24} className="text-primary" />
         <div>
-
-          <h1 className="text-2xl font-bold text-white lg:text-3xl">
-            Settings
+          <h1 className="text-2xl font-bold text-foreground lg:text-3xl">
+            Pengaturan
           </h1>
-
-          <p className="text-sm text-slate-400 lg:text-base">
-            Customize your AI workspace.
+          <p className="text-sm text-muted-foreground">
+            Sesuaikan preferensi dan tema ruang kerja.
           </p>
-
         </div>
-
       </div>
-             <ProfilePage />
-      {/* Appearance */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4 lg:p-6">
 
-        <h2 className="mb-5 flex items-center gap-2 text-lg font-semibold text-white lg:mb-6 lg:text-xl">
-
-          <Palette size={20} />
-
-          Appearance
-
+      <div className="rounded-lg border border-border bg-card p-5 lg:p-6">
+        <h2 className="mb-5 flex items-center gap-2 text-lg font-semibold text-foreground">
+          <Palette size={18} className="text-primary" />
+          <span>Tema Tampilan</span>
         </h2>
 
         <div className="grid gap-4 md:grid-cols-3">
-          {/* Sistem (Biru Navy) */}
-          <button
-            type="button"
-            onClick={() => handleThemeChange("system")}
-            className={`relative flex flex-col justify-between rounded-2xl border p-5 text-left transition duration-200 ${
-              theme === "system"
-                ? "border-cyan-500 bg-cyan-500/10 ring-2 ring-cyan-500/20 shadow-lg shadow-cyan-500/5"
-                : "border-slate-800 bg-slate-900/60 hover:border-slate-700 hover:bg-slate-800/60"
-            }`}
-          >
-            <div className="flex items-start justify-between">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-400">
-                <Monitor size={22} />
-              </div>
-              {theme === "system" && (
-                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-cyan-500 text-white">
-                  <Check size={14} className="stroke-[3]" />
+          {(
+            [
+              {
+                id: "system",
+                label: "Ikuti Sistem",
+                desc: "Mengikuti mode Gelap atau Terang dari perangkat.",
+                icon: Monitor,
+              },
+              {
+                id: "dark",
+                label: "Gelap (Matte Carbon)",
+                desc: "Permukaan gelap arang dengan kontras tinggi.",
+                icon: Moon,
+              },
+              {
+                id: "light",
+                label: "Terang (Warm Stone)",
+                desc: "Permukaan kertas hangat dengan teks gelap.",
+                icon: Sun,
+              },
+            ] as const
+          ).map((item) => {
+            const Icon = item.icon;
+            const selected = theme === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleThemeChange(item.id)}
+                className={`flex flex-col justify-between rounded-md border p-4 text-left transition ${
+                  selected
+                    ? "border-primary bg-secondary"
+                    : "border-border bg-background hover:bg-accent"
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <Icon size={20} className="text-primary" />
+                  {selected && <Check size={16} className="text-primary" />}
                 </div>
-              )}
-            </div>
-
-            <div className="mt-4">
-              <div className="flex items-center gap-2">
-                <h3 className="font-semibold text-white">Sistem</h3>
-                <span className="rounded-md bg-cyan-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-300">
-                  Biru Navy
-                </span>
-              </div>
-              <p className="mt-1 text-xs text-slate-400">
-                Tema bawaan DNA AI dengan nuansa biru navy modern
-              </p>
-            </div>
-
-            <div className="mt-4 flex items-center gap-1.5 pt-3 border-t border-slate-800/80">
-              <span className="h-3 w-3 rounded-full bg-[#0B1120] border border-slate-700" title="#0B1120" />
-              <span className="h-3 w-3 rounded-full bg-[#0F172A] border border-slate-700" title="#0F172A" />
-              <span className="h-3 w-3 rounded-full bg-[#06B6D4]" title="Cyan Accent" />
-              <span className="ml-auto text-[10px] text-slate-400">Default DNA AI</span>
-            </div>
-          </button>
-
-          {/* Gelap (Dark) */}
-          <button
-            type="button"
-            onClick={() => handleThemeChange("dark")}
-            className={`relative flex flex-col justify-between rounded-2xl border p-5 text-left transition duration-200 ${
-              theme === "dark"
-                ? "border-cyan-500 bg-cyan-500/10 ring-2 ring-cyan-500/20 shadow-lg shadow-cyan-500/5"
-                : "border-slate-800 bg-slate-900/60 hover:border-slate-700 hover:bg-slate-800/60"
-            }`}
-          >
-            <div className="flex items-start justify-between">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-400">
-                <Moon size={22} />
-              </div>
-              {theme === "dark" && (
-                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-cyan-500 text-white">
-                  <Check size={14} className="stroke-[3]" />
+                <div className="mt-4">
+                  <h3 className="font-semibold text-foreground">{item.label}</h3>
+                  <p className="mt-1 text-xs text-muted-foreground">{item.desc}</p>
                 </div>
-              )}
-            </div>
-
-            <div className="mt-4">
-              <div className="flex items-center gap-2">
-                <h3 className="font-semibold text-white">Gelap</h3>
-                <span className="rounded-md bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-300">
-                  OLED Black
-                </span>
-              </div>
-              <p className="mt-1 text-xs text-slate-400">
-                Hitam pekat minimalis, hemat daya dan nyaman di mata
-              </p>
-            </div>
-
-            <div className="mt-4 flex items-center gap-1.5 pt-3 border-t border-slate-800/80">
-              <span className="h-3 w-3 rounded-full bg-black border border-zinc-700" title="Pure Black" />
-              <span className="h-3 w-3 rounded-full bg-zinc-900 border border-zinc-700" title="Zinc 900" />
-              <span className="h-3 w-3 rounded-full bg-[#06B6D4]" title="Cyan Accent" />
-              <span className="ml-auto text-[10px] text-slate-400">Pitch Black</span>
-            </div>
-          </button>
-
-          {/* Terang (Light) */}
-          <button
-            type="button"
-            onClick={() => handleThemeChange("light")}
-            className={`relative flex flex-col justify-between rounded-2xl border p-5 text-left transition duration-200 ${
-              theme === "light"
-                ? "border-cyan-500 bg-cyan-500/10 ring-2 ring-cyan-500/20 shadow-lg shadow-cyan-500/5"
-                : "border-slate-800 bg-slate-900/60 hover:border-slate-700 hover:bg-slate-800/60"
-            }`}
-          >
-            <div className="flex items-start justify-between">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400">
-                <Sun size={22} />
-              </div>
-              {theme === "light" && (
-                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-cyan-500 text-white">
-                  <Check size={14} className="stroke-[3]" />
-                </div>
-              )}
-            </div>
-
-            <div className="mt-4">
-              <div className="flex items-center gap-2">
-                <h3 className="font-semibold text-white">Terang</h3>
-                <span className="rounded-md bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
-                  Clean White
-                </span>
-              </div>
-              <p className="mt-1 text-xs text-slate-400">
-                Latar putih bersih dan cerah dengan kontras tinggi
-              </p>
-            </div>
-
-            <div className="mt-4 flex items-center gap-1.5 pt-3 border-t border-slate-800/80">
-              <span className="h-3 w-3 rounded-full bg-white border border-slate-300" title="White" />
-              <span className="h-3 w-3 rounded-full bg-slate-100 border border-slate-300" title="Slate 100" />
-              <span className="h-3 w-3 rounded-full bg-[#0891B2]" title="Cyan Accent" />
-              <span className="ml-auto text-[10px] text-slate-400">Light Mode</span>
-            </div>
-          </button>
+              </button>
+            );
+          })}
         </div>
-
       </div>
 
-      {/* Preferences */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4 lg:p-6">
-
-        <h2 className="mb-5 flex items-center gap-2 text-lg font-semibold text-white lg:mb-6 lg:text-xl">
-
-          <Bell size={20} />
-
-          Preferences
-
+      <div className="rounded-lg border border-border bg-card p-5 lg:p-6">
+        <h2 className="mb-5 flex items-center gap-2 text-lg font-semibold text-foreground">
+          <Bell size={18} className="text-primary" />
+          <span>Preferensi</span>
         </h2>
 
-        <div className="space-y-5">
-
-          {/* Notifications */}
-          <div className="flex flex-col gap-3 rounded-xl border border-slate-800 p-4 lg:flex-row lg:items-center lg:justify-between">
-
+        <div className="space-y-3">
+          <label className="flex items-center justify-between gap-3 rounded-md border border-border bg-secondary p-4">
             <div>
-
-              <h3 className="font-medium text-white">
-                Notifications
-              </h3>
-
-              <p className="text-sm text-slate-400">
-                Enable toast notifications.
-              </p>
-
+              <span className="block font-medium text-foreground">Notifikasi</span>
+              <span className="text-xs text-muted-foreground">Aktifkan notifikasi toast hasil AI.</span>
             </div>
-
             <input
               type="checkbox"
               checked={notification}
-              onChange={(e) =>
-                setNotification(e.target.checked)
-              }
-              className="h-5 w-5 self-start accent-cyan-500 lg:self-auto"
+              onChange={(e) => setNotification(e.target.checked)}
+              className="h-5 w-5 accent-[var(--primary)]"
             />
+          </label>
 
-          </div>
-
-          {/* Animations */}
-          <div className="flex flex-col gap-3 rounded-xl border border-slate-800 p-4 lg:flex-row lg:items-center lg:justify-between">
-
+          <label className="flex items-center justify-between gap-3 rounded-md border border-border bg-secondary p-4">
             <div>
-
-              <h3 className="font-medium text-white">
-                Animations
-              </h3>
-
-              <p className="text-sm text-slate-400">
-                Enable interface animations.
-              </p>
-
+              <span className="block font-medium text-foreground">Transisi UI</span>
+              <span className="text-xs text-muted-foreground">Aktifkan efek transisi antar panel.</span>
             </div>
-
             <input
               type="checkbox"
               checked={animations}
-              onChange={(e) =>
-                setAnimations(e.target.checked)
-              }
-              className="h-5 w-5 self-start accent-cyan-500 lg:self-auto"
+              onChange={(e) => setAnimations(e.target.checked)}
+              className="h-5 w-5 accent-[var(--primary)]"
             />
+          </label>
 
-          </div>
-
-          {/* Auto Save */}
-          <div className="flex flex-col gap-3 rounded-xl border border-slate-800 p-4 lg:flex-row lg:items-center lg:justify-between">
-
+          <label className="flex items-center justify-between gap-3 rounded-md border border-border bg-secondary p-4">
             <div>
-
-              <h3 className="font-medium text-white">
-                Auto Save
-              </h3>
-
-              <p className="text-sm text-slate-400">
-                Automatically save AI history.
-              </p>
-
+              <span className="block font-medium text-foreground">Simpan Riwayat Otomatis</span>
+              <span className="text-xs text-muted-foreground">Simpan otomatis riwayat per akun Gmail.</span>
             </div>
-
             <input
               type="checkbox"
               checked={autoSave}
-              onChange={(e) =>
-                setAutoSave(e.target.checked)
-              }
-              className="h-5 w-5 self-start accent-cyan-500 lg:self-auto"
+              onChange={(e) => setAutoSave(e.target.checked)}
+              className="h-5 w-5 accent-[var(--primary)]"
             />
-
-          </div>
-
+          </label>
         </div>
-
       </div>
 
-      {/* Privacy */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4 lg:p-6">
-
-        <h2 className="mb-5 flex items-center gap-2 text-lg font-semibold text-white lg:mb-6 lg:text-xl">
-
-          <Shield size={20} />
-
-          Privacy
-
+      <div className="rounded-lg border border-border bg-card p-5 lg:p-6">
+        <h2 className="mb-3 flex items-center gap-2 text-lg font-semibold text-foreground">
+          <Shield size={18} className="text-primary" />
+          <span>Privasi</span>
         </h2>
-
-        <p className="text-sm text-slate-400 lg:text-base">
-          Your prompts and generated results are stored securely
-          and are only accessible from your account.
+        <p className="text-sm text-muted-foreground">
+          Prompt dan riwayat tersimpan per alamat Gmail yang masuk melalui Google Sign-In.
         </p>
-
       </div>
 
-      {/* Save */}
-      <div className="flex">
-
+      <div className="flex justify-end">
         <button
+          type="button"
           onClick={saveSettings}
           disabled={saving}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-600 px-6 py-3 font-medium text-white transition hover:bg-cyan-500 disabled:cursor-not-allowed disabled:opacity-50 lg:ml-auto lg:w-auto"
+          className="flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-95 disabled:opacity-50"
         >
-
-          <Save size={18} />
-
-          {saving ? "Saving..." : "Save Settings"}
-
+          <Save size={16} />
+          <span>{saving ? "Menyimpan..." : "Simpan Pengaturan"}</span>
         </button>
-
       </div>
-
     </div>
   );
 }

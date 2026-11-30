@@ -1,34 +1,35 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSession, signOut } from "next-auth/react";
 import { useLanguage } from "@/components/shared/language-provider";
 import { useIsAppInstalled } from "@/components/shared/use-app-installed";
 
 import {
-  MessageCircle,
   History,
   Settings,
   Smartphone,
   Code2,
   Terminal,
+  LogOut,
+  LayoutDashboard,
 } from "lucide-react";
 
 interface SidebarProps {
   onNavigate?: () => void;
 }
 
-export default function Sidebar({
-  onNavigate,
-}: SidebarProps) {
+export default function Sidebar({ onNavigate }: SidebarProps) {
   const pathname = usePathname();
-
+  const { data: session } = useSession();
   const { t, locale } = useLanguage();
   const isAppInstalled = useIsAppInstalled();
 
   const menus = [
     {
-      title: "Google Antigravity Agent",
+      title: locale === "id" ? "AI Assistant" : "AI Assistant",
       href: "/ai-assistant",
       icon: Terminal,
     },
@@ -36,6 +37,11 @@ export default function Sidebar({
       title: "AI Code Studio",
       href: "/ai-code",
       icon: Code2,
+    },
+    {
+      title: locale === "id" ? "Ringkasan" : "Dashboard",
+      href: "/dashboard",
+      icon: LayoutDashboard,
     },
     {
       title: t.history,
@@ -50,101 +56,91 @@ export default function Sidebar({
   ];
 
   return (
-    <aside className="flex h-full w-[280px] flex-col border-r border-border bg-sidebar text-sidebar-foreground shadow-2xl lg:h-screen lg:w-72">
-      <div className="border-b border-border p-4 lg:p-6">
-        <div className="flex items-center gap-2 lg:gap-3">
-          <img
+    <aside className="flex h-full w-[280px] flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground lg:h-screen lg:w-72">
+      <div className="border-b border-sidebar-border px-4 py-4 lg:px-5 lg:py-5">
+        <Link
+          href="/ai-assistant"
+          onClick={onNavigate}
+          className="flex items-center gap-3 min-h-[44px]"
+        >
+          <Image
             src="/logo-dna.png"
-            alt="DNA Logo"
-            className="h-10 w-10 rounded-xl object-cover transition duration-300 hover:scale-110 lg:h-12 lg:w-12 lg:rounded-2xl"
+            alt="Logo DNA AI"
+            width={36}
+            height={36}
+            className="h-9 w-9 rounded-md object-contain"
           />
-
-          <div>
-            <h1 className="text-lg font-bold text-foreground lg:text-xl">
+          <div className="min-w-0">
+            <span className="block truncate text-base font-bold text-sidebar-foreground">
               DNA AI
-            </h1>
-
-            <p className="text-xs text-muted-foreground lg:text-sm">
+            </span>
+            <span className="block truncate text-xs text-muted-foreground">
               {t.advertisingPlatform}
-            </p>
+            </span>
           </div>
-        </div>
+        </Link>
       </div>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4 lg:space-y-2 lg:p-4">
+      <nav
+        aria-label="Navigasi utama"
+        className="flex-1 space-y-1 overflow-y-auto px-3 py-4"
+      >
         {menus.map((menu) => {
           const Icon = menu.icon;
-
           const active =
-            pathname === menu.href ||
-            pathname.startsWith(`${menu.href}/`);
+            pathname === menu.href || pathname.startsWith(`${menu.href}/`);
 
           return (
             <Link
               key={menu.href}
               href={menu.href}
               onClick={onNavigate}
-              className={`group flex items-center gap-3 rounded-xl px-4 py-3 transition-all duration-300 active:scale-[0.98] lg:gap-4 lg:rounded-2xl lg:px-5 lg:py-4 ${
+              className={`flex min-h-[44px] items-center gap-3 rounded-md px-3.5 py-2.5 text-sm font-medium transition ${
                 active
-                  ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg"
-                  : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                  ? "bg-primary text-primary-foreground font-semibold"
+                  : "text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground"
               }`}
             >
-              <Icon
-                size={20}
-                className="transition duration-300 group-hover:scale-110 group-active:scale-95"
-              />
-
-              <span className="truncate text-sm font-medium lg:text-base">
-                {menu.title}
-              </span>
+              <Icon size={18} aria-hidden="true" className="shrink-0" />
+              <span className="truncate">{menu.title}</span>
             </Link>
           );
         })}
 
-        {/* =========================
-            DOWNLOAD APP BUTTON (Hanya jika belum terinstall)
-        ========================== */}
         {!isAppInstalled && (
-          <button
-            type="button"
-            onClick={() => {
-              if (onNavigate) onNavigate();
-              window.dispatchEvent(new CustomEvent("open-app-download-modal"));
-            }}
-            className="group flex w-full items-center justify-between rounded-xl px-4 py-3 text-cyan-400 transition-all duration-300 hover:bg-cyan-500/10 active:scale-[0.98] lg:rounded-2xl lg:px-5 lg:py-4 cursor-pointer touch-manipulation"
+          <Link
+            href="/download"
+            onClick={onNavigate}
+            className="mt-2 flex min-h-[44px] items-center gap-3 rounded-md border border-border bg-card px-3.5 py-2.5 text-sm font-medium text-foreground transition hover:bg-accent"
           >
-            <div className="flex items-center gap-3 lg:gap-4">
-              <Smartphone
-                size={20}
-                className="transition duration-300 group-hover:scale-110"
-              />
-              <span className="truncate text-sm font-medium lg:text-base">
-                {locale === "id" ? "Pasang Aplikasi" : "Install App"}
-              </span>
-            </div>
-
-            <span className="rounded-full bg-cyan-500/20 px-2 py-0.5 text-[10px] font-bold text-cyan-300 border border-cyan-500/30">
-              Multi
+            <Smartphone size={18} aria-hidden="true" className="shrink-0 text-primary" />
+            <span className="truncate">
+              {locale === "id" ? "Unduh Aplikasi" : "Download App"}
             </span>
-          </button>
+          </Link>
         )}
       </nav>
 
-      <div className="hidden lg:block lg:p-4">
-        <div className="rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 p-4 transition duration-300 hover:-translate-y-1 hover:shadow-xl lg:rounded-2xl lg:p-5">
-          <h3 className="text-lg font-bold text-white">
-            Gemini AI
-          </h3>
+      <div className="border-t border-sidebar-border p-3.5 space-y-2.5">
+        {session?.user?.email && (
+          <div className="rounded-md border border-border bg-card px-3 py-2.5">
+            <p className="truncate text-xs font-semibold text-card-foreground">
+              {session.user.name || "Pengguna Gmail"}
+            </p>
+            <p className="truncate font-mono text-[11px] text-muted-foreground">
+              {session.user.email}
+            </p>
+          </div>
+        )}
 
-          <p className="mt-2 text-sm text-cyan-100">
-            {t.geminiDescription}
-          </p>
-
-          <button className="mt-5 w-full rounded-xl bg-white py-3 font-semibold text-slate-900 transition hover:scale-105">
-            {t.connected}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => signOut({ callbackUrl: "/login" })}
+          className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border border-border bg-card px-3 py-2 text-xs font-semibold text-foreground transition hover:bg-accent"
+        >
+          <LogOut size={15} aria-hidden="true" />
+          <span>{locale === "id" ? "Ganti Akun Gmail" : "Switch Gmail Account"}</span>
+        </button>
       </div>
     </aside>
   );

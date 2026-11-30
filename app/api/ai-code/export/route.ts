@@ -437,8 +437,8 @@ export async function POST(
             short_name: projectName.slice(0, 12),
             start_url: "./index.html",
             display: "standalone",
-            background_color: "#020617",
-            theme_color: "#06B6D4",
+            background_color: "#141413",
+            theme_color: "#FF734F",
           },
           null,
           2

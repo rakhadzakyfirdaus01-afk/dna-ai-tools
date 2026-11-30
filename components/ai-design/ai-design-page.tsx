@@ -5,7 +5,6 @@ import {
   Download,
   Loader2,
   Palette,
-  Sparkles,
 } from "lucide-react";
 
 type DesignResult = {
@@ -100,180 +99,102 @@ export default function AIDesignPage() {
 
   return (
     <div className="min-h-[calc(100vh-120px)] px-4 py-6 lg:px-8">
-      <div className="mx-auto w-full max-w-7xl">
-
-        {/* HEADER */}
-        <div className="mb-6 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-600 p-6 text-white shadow-xl">
+      <div className="mx-auto w-full max-w-7xl space-y-6">
+        <div className="rounded-lg border border-border bg-card p-6">
           <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15">
-              <Palette size={30} />
+            <div className="flex h-12 w-12 items-center justify-center rounded-md border border-border bg-secondary text-primary">
+              <Palette size={24} aria-hidden="true" />
             </div>
-
             <div>
-              <h1 className="text-3xl font-bold">
+              <h1 className="text-2xl font-bold text-foreground lg:text-3xl">
                 AI Design
               </h1>
-
-              <p className="mt-1 text-sm text-white/80">
-                Buat desain menggunakan AI berdasarkan
-                kebutuhanmu.
+              <p className="mt-1 text-sm text-muted-foreground">
+                Buat desain visual dari deskripsi teks.
               </p>
             </div>
           </div>
         </div>
 
-        {/* FORM */}
-        <div className="rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-xl">
-          <div className="mb-5 flex items-center gap-2">
-            <Sparkles
-              size={22}
-              className="text-purple-400"
-            />
-
-            <h2 className="text-xl font-bold text-white">
-              Buat Desain
-            </h2>
-          </div>
-
-          <p className="mb-3 text-sm text-slate-400">
-            Jelaskan secara detail desain yang ingin
-            dibuat oleh AI.
+        <div className="rounded-lg border border-border bg-card p-6">
+          <h2 className="mb-1 text-xl font-bold text-foreground">Buat Desain</h2>
+          <p className="mb-4 text-sm text-muted-foreground">
+            Jelaskan secara detail desain yang ingin dibuat.
           </p>
 
-          {/* PROMPT */}
           <textarea
             value={prompt}
-            onChange={(event) =>
-              setPrompt(event.target.value)
-            }
-            placeholder="Contoh: Buat poster lowongan kerja modern untuk posisi Frontend Developer..."
-            className="min-h-[180px] w-full resize-y rounded-xl border border-slate-700 bg-slate-950 p-4 text-sm leading-6 text-white outline-none transition placeholder:text-slate-600 focus:border-purple-500"
+            onChange={(event) => setPrompt(event.target.value)}
+            aria-label="Prompt desain"
+            placeholder="Contoh: Poster lowongan kerja modern untuk posisi Frontend Developer"
+            className="min-h-[180px] w-full resize-y rounded-md border border-border bg-input p-4 text-sm leading-6 text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary"
           />
 
-          {/* OPTIONS */}
           <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
-
             <SelectField
               label="Jenis Desain"
               value={designType}
               onChange={setDesignType}
-              options={[
-                "Auto",
-                "Poster",
-                "Flyer",
-                "Banner",
-                "Brosur",
-                "Logo",
-                "Thumbnail",
-                "Undangan",
-                "Sosial Media",
-              ]}
+              options={["Auto", "Poster", "Flyer", "Banner", "Brosur", "Logo", "Thumbnail", "Undangan", "Sosial Media"]}
             />
-
             <SelectField
               label="Gaya"
               value={style}
               onChange={setStyle}
-              options={[
-                "Auto",
-                "Modern",
-                "Minimalis",
-                "Profesional",
-                "Luxury",
-                "Cinematic",
-                "Playful",
-                "Photorealistic",
-                "Illustration",
-              ]}
+              options={["Auto", "Modern", "Minimalis", "Profesional", "Luxury", "Cinematic", "Playful", "Photorealistic", "Illustration"]}
             />
-
             <SelectField
               label="Template"
               value={template}
               onChange={setTemplate}
-              options={[
-                "Auto",
-                "Clean",
-                "Modern",
-                "Elegant",
-                "Bold",
-                "Creative",
-              ]}
+              options={["Auto", "Clean", "Modern", "Elegant", "Bold", "Creative"]}
             />
-
             <SelectField
               label="Ukuran"
               value={size}
               onChange={setSize}
-              options={[
-                "Auto",
-                "Square",
-                "Portrait",
-                "Landscape",
-                "Instagram Post",
-                "Instagram Story",
-                "YouTube Thumbnail",
-              ]}
+              options={["Auto", "Square", "Portrait", "Landscape", "Instagram Post", "Instagram Story", "YouTube Thumbnail"]}
             />
-
             <SelectField
               label="Warna"
               value={color}
               onChange={setColor}
-              options={[
-                "Auto",
-                "Biru",
-                "Merah",
-                "Hijau",
-                "Ungu",
-                "Hitam",
-                "Putih",
-                "Gold",
-              ]}
+              options={["Auto", "Merah", "Hijau", "Hitam", "Putih", "Emas", "Netral"]}
             />
           </div>
 
-          {/* ERROR */}
           {error && (
-            <div className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300">
+            <div className="mt-5 rounded-md border border-red-500 bg-secondary p-4 text-sm text-foreground">
               {error}
             </div>
           )}
 
-          {/* GENERATE */}
           <button
             type="button"
             onClick={generateDesign}
             disabled={loading}
-            className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-4 font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-6 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:opacity-95 disabled:opacity-50"
           >
             {loading ? (
               <>
-                <Loader2
-                  size={20}
-                  className="animate-spin"
-                />
-                Sedang membuat desain...
+                <Loader2 size={18} className="animate-spin" />
+                <span>Sedang membuat desain...</span>
               </>
             ) : (
               <>
-                <Palette size={20} />
-                Generate Desain
+                <Palette size={18} />
+                <span>Generate Desain</span>
               </>
             )}
           </button>
         </div>
 
-        {/* RESULT */}
-        <div className="mt-6 rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-xl">
+        <div className="rounded-lg border border-border bg-card p-6">
           <div className="mb-5 flex items-center justify-between gap-4">
             <div>
-              <h2 className="text-xl font-bold text-white">
-                Hasil Desain
-              </h2>
-
-              <p className="mt-1 text-sm text-slate-500">
-                Hasil visual dari AI akan muncul di sini.
+              <h2 className="text-xl font-bold text-foreground">Hasil Desain</h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Hasil visual akan tampil di bawah.
               </p>
             </div>
 
@@ -281,30 +202,22 @@ export default function AIDesignPage() {
               <button
                 type="button"
                 onClick={downloadDesign}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-700"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-border bg-secondary px-4 py-2 text-sm font-semibold text-foreground transition hover:bg-accent"
               >
                 <Download size={17} />
-                Download
+                <span>Unduh</span>
               </button>
             )}
           </div>
 
-          <div className="flex min-h-[400px] items-center justify-center overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
+          <div className="flex min-h-[400px] items-center justify-center overflow-hidden rounded-md border border-border bg-secondary">
             {loading ? (
               <div className="flex flex-col items-center justify-center gap-4 text-center">
-                <Loader2
-                  size={42}
-                  className="animate-spin text-purple-400"
-                />
-
+                <Loader2 size={36} className="animate-spin text-primary" />
                 <div>
-                  <p className="font-semibold text-white">
-                    AI sedang membuat desain
-                  </p>
-
-                  <p className="mt-1 text-sm text-slate-500">
-                    Proses ini dapat membutuhkan beberapa
-                    saat.
+                  <p className="font-semibold text-foreground">Memproses desain</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Tunggu beberapa saat.
                   </p>
                 </div>
               </div>
@@ -316,18 +229,10 @@ export default function AIDesignPage() {
               />
             ) : (
               <div className="px-6 text-center">
-                <Palette
-                  size={48}
-                  className="mx-auto text-slate-700"
-                />
-
-                <p className="mt-4 font-semibold text-slate-500">
-                  Belum ada desain
-                </p>
-
-                <p className="mt-1 text-sm text-slate-600">
-                  Masukkan prompt kemudian tekan
-                  Generate Desain.
+                <Palette size={44} className="mx-auto text-muted-foreground" aria-hidden="true" />
+                <p className="mt-4 font-semibold text-foreground">Belum ada desain</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Masukkan prompt lalu tekan Generate Desain.
                 </p>
               </div>
             )}
@@ -351,16 +256,14 @@ function SelectField({
 }) {
   return (
     <div>
-      <label className="mb-2 block text-sm font-medium text-slate-300">
+      <label className="mb-2 block text-sm font-medium text-foreground">
         {label}
       </label>
 
       <select
         value={value}
-        onChange={(event) =>
-          onChange(event.target.value)
-        }
-        className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-3 text-sm text-white outline-none transition focus:border-purple-500"
+        onChange={(event) => onChange(event.target.value)}
+        className="min-h-[44px] w-full rounded-md border border-border bg-input px-3 py-2 text-sm text-foreground outline-none transition focus:border-primary"
       >
         {options.map((option) => (
           <option key={option} value={option}>

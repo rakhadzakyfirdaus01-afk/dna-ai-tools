@@ -815,290 +815,170 @@ export default function DebuggerPage() {
       {/* VOICE MODE */}
 
       {voiceMode && (
-        <div className="fixed inset-0 z-[100] flex min-h-screen items-center justify-center bg-slate-950">
-
+        <div className="fixed inset-0 z-[100] flex min-h-screen items-center justify-center bg-background text-foreground">
           <div className="w-full max-w-md px-6 text-center">
-
-            {/* DNA LOGO */}
-
             <div className="flex justify-center">
-
               <div
-                className={`flex h-32 w-32 items-center justify-center rounded-full bg-slate-900 ${
-                  isListening ||
-                  isSpeaking
-                    ? "shadow-[0_0_80px_rgba(34,211,238,0.35)]"
-                    : "shadow-[0_0_45px_rgba(34,211,238,0.18)]"
+                className={`flex h-32 w-32 items-center justify-center rounded-full border-2 bg-card ${
+                  isListening || isSpeaking ? "border-primary" : "border-border"
                 }`}
               >
-
                 <img
                   src="/logo-dna.png"
                   alt="DNA AI"
-                  className="h-24 w-24 rounded-full object-contain"
+                  className="h-20 w-20 object-contain"
                 />
-
               </div>
-
             </div>
 
-            {/* STATUS */}
-
-            <h2 className="mt-8 text-2xl font-bold text-white">
+            <h2 className="mt-8 text-2xl font-bold text-foreground">
               DNA AI Assistant
             </h2>
 
-            <p className="mt-3 text-sm text-slate-400">
-
+            <p className="mt-3 text-sm text-muted-foreground">
               {isListening
                 ? locale === "id"
                   ? "Mendengarkan..."
                   : "Listening..."
                 : isSpeaking
-                  ? locale === "id"
-                    ? "Sedang berbicara..."
-                    : "Speaking..."
-                  : locale === "id"
-                    ? "Siap mendengarkan"
-                    : "Ready to listen"}
-
+                ? locale === "id"
+                  ? "Sedang berbicara..."
+                  : "Speaking..."
+                : locale === "id"
+                ? "Siap mendengarkan"
+                : "Ready to listen"}
             </p>
-
-            {/* VOICE BUTTON */}
 
             <button
               type="button"
               onClick={startVoice}
               disabled={loading}
-              className={`mx-auto mt-10 flex h-16 w-16 items-center justify-center rounded-full text-white transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50 ${
-                isListening
-                  ? "bg-red-500 hover:bg-red-600"
-                  : "bg-purple-500 hover:bg-purple-600"
-              }`}
+              aria-label={isListening ? "Berhenti merekam" : "Mulai merekam"}
+              className="mx-auto mt-10 flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground transition hover:opacity-95 disabled:opacity-50"
             >
-
-              {isListening ? (
-                <MicOff
-                  size={24}
-                />
-              ) : (
-                <Mic
-                  size={24}
-                />
-              )}
-
+              {isListening ? <MicOff size={24} /> : <Mic size={24} />}
             </button>
-
-            {/* CLOSE */}
 
             <button
               type="button"
               onClick={() => {
                 stopSpeaking();
-
-                if (
-                  recognitionRef.current
-                ) {
+                if (recognitionRef.current) {
                   recognitionRef.current.stop();
-                  recognitionRef.current =
-                    null;
+                  recognitionRef.current = null;
                 }
-
                 setIsListening(false);
                 setVoiceMode(false);
               }}
-              className="mx-auto mt-6 block text-sm text-slate-500 transition hover:text-white"
+              className="mx-auto mt-6 inline-flex min-h-[44px] items-center px-4 text-sm font-semibold text-muted-foreground transition hover:text-foreground"
             >
-
-              {locale === "id"
-                ? "Tutup"
-                : "Close"}
-
+              {locale === "id" ? "Tutup" : "Close"}
             </button>
-
           </div>
-
         </div>
       )}
 
       {/* MAIN PAGE */}
-
       <div className="space-y-5 lg:space-y-8">
-
-        {/* HEADER */}
-
-        <div className="rounded-2xl bg-gradient-to-r from-cyan-600 via-sky-600 to-blue-700 p-5 shadow-xl lg:rounded-3xl lg:p-8">
-
+        <div className="rounded-lg border border-border bg-card p-5 lg:p-8">
           <div className="flex items-start gap-3 lg:items-center lg:gap-4">
-
-            <div className="rounded-xl bg-white/10 p-2.5 backdrop-blur lg:rounded-2xl lg:p-3">
-
-              <Bug
-                className="text-white"
-                size={26}
-              />
-
+            <div className="rounded-md border border-border bg-secondary p-2.5 text-primary lg:p-3">
+              <Bug size={24} aria-hidden="true" />
             </div>
 
             <div>
-
-              <h1 className="text-2xl font-bold text-white lg:text-4xl">
+              <h1 className="text-2xl font-bold text-foreground lg:text-3xl">
                 {t.debugger}
               </h1>
 
-              <p className="mt-2 text-sm text-white/80 lg:text-base">
-
+              <p className="mt-1.5 text-sm text-muted-foreground lg:text-base">
                 {locale === "id"
                   ? "Tanyakan apa saja tentang pemrograman, software, Windows, hardware, jaringan, database, API, atau tempel kode untuk diperbaiki."
                   : "Ask anything about programming, software, Windows, hardware, networking, databases, APIs, or paste code to debug."}
-
               </p>
-
             </div>
-
           </div>
-
         </div>
 
-        {/* INPUT & RESULT */}
-
         <div className="grid gap-4 lg:gap-6 xl:grid-cols-2">
-
-          {/* INPUT */}
-
-          <div className="rounded-2xl border border-slate-800 bg-[#111827] p-4 shadow-xl lg:rounded-3xl lg:p-6">
-
+          <div className="rounded-lg border border-border bg-card p-4 lg:p-6">
             <textarea
               value={prompt}
               onChange={(e) => {
-                setPrompt(
-                  e.target.value
-                );
-
-                voiceQuestionRef.current =
-                  false;
+                setPrompt(e.target.value);
+                voiceQuestionRef.current = false;
               }}
               spellCheck={false}
+              aria-label={
+                locale === "id"
+                  ? "Pertanyaan atau kode"
+                  : "Question or code"
+              }
               placeholder={
                 locale === "id"
                   ? "Masukkan pertanyaan atau tempel kode di sini..."
                   : "Ask a question or paste your code here..."
               }
-              className="h-[320px] w-full resize-none rounded-xl border border-slate-700 bg-slate-900 p-4 font-mono text-sm text-white outline-none transition-all duration-300 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 lg:h-[500px] lg:rounded-2xl lg:p-5"
+              className="h-[320px] w-full resize-none rounded-md border border-border bg-input p-4 font-mono text-sm text-foreground outline-none transition focus:border-primary lg:h-[500px] lg:p-5"
             />
 
             <div className="mt-4 flex flex-col gap-3 lg:mt-5 lg:flex-row">
-
-              {/* VOICE */}
-
               <button
-                onClick={
-                  startVoice
-                }
+                type="button"
+                onClick={startVoice}
                 disabled={loading}
-                className={`flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 font-medium text-white transition-all duration-300 hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-50 lg:w-auto lg:rounded-2xl lg:px-6 ${
-                  isListening
-                    ? "bg-red-500 hover:bg-red-600"
-                    : "bg-purple-500 hover:bg-purple-600"
-                }`}
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border border-border bg-secondary px-5 py-2.5 font-semibold text-foreground transition hover:bg-accent disabled:opacity-50 lg:w-auto lg:px-6"
               >
-
                 {isListening ? (
                   <>
-                    <MicOff
-                      size={18}
-                    />
-
-                    {locale === "id"
-                      ? "Berhenti"
-                      : "Stop"}
+                    <MicOff size={18} />
+                    <span>{locale === "id" ? "Berhenti" : "Stop"}</span>
                   </>
                 ) : (
                   <>
-                    <Mic
-                      size={18}
-                    />
-
-                    {locale === "id"
-                      ? "Bicara"
-                      : "Speak"}
+                    <Mic size={18} />
+                    <span>{locale === "id" ? "Bicara" : "Speak"}</span>
                   </>
                 )}
-
               </button>
 
-              {/* ASK AI */}
-
               <button
-                onClick={() =>
-                  analyze()
-                }
-                disabled={
-                  loading ||
-                  isListening
-                }
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 font-medium text-white transition-all duration-300 hover:scale-[1.02] hover:bg-cyan-600 disabled:cursor-not-allowed disabled:opacity-50 lg:w-auto lg:rounded-2xl lg:px-6"
+                type="button"
+                onClick={() => analyze()}
+                disabled={loading || isListening}
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 font-semibold text-primary-foreground transition hover:opacity-95 disabled:opacity-50 lg:w-auto lg:px-6"
               >
-
                 <Play size={18} />
-
-                {loading
-                  ? locale === "id"
-                    ? "Memproses..."
-                    : "Thinking..."
-                  : locale === "id"
+                <span>
+                  {loading
+                    ? locale === "id"
+                      ? "Memproses..."
+                      : "Thinking..."
+                    : locale === "id"
                     ? "Tanya AI"
                     : "Ask AI"}
-
+                </span>
               </button>
-
-              {/* CLEAR */}
 
               <button
-                onClick={
-                  clearAll
-                }
-                disabled={
-                  !prompt &&
-                  !result &&
-                  !isListening &&
-                  !isSpeaking
-                }
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-500 px-5 py-3 font-medium text-white transition-all duration-300 hover:scale-[1.02] hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50 lg:w-auto lg:rounded-2xl lg:px-6"
+                type="button"
+                onClick={clearAll}
+                disabled={!prompt && !result && !isListening && !isSpeaking}
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border border-border bg-secondary px-5 py-2.5 font-semibold text-foreground transition hover:bg-accent disabled:opacity-50 lg:w-auto lg:px-6"
               >
-
-                <Trash2
-                  size={18}
-                />
-
-                {locale === "id"
-                  ? "Bersihkan"
-                  : "Clear"}
-
+                <Trash2 size={18} />
+                <span>{locale === "id" ? "Bersihkan" : "Clear"}</span>
               </button>
-
             </div>
-
           </div>
 
-          {/* RESULT */}
-
-          <div className="rounded-2xl border border-slate-800 bg-[#111827] p-4 shadow-xl lg:rounded-3xl lg:p-6">
-
-            {/* RESULT ACTIONS */}
-
+          <div className="rounded-lg border border-border bg-card p-4 lg:p-6">
             <div className="mb-3 flex justify-end gap-2 lg:mb-4">
-
-              {/* SPEAK / STOP */}
-
               {result && (
                 <button
+                  type="button"
                   onClick={() =>
-                    isSpeaking
-                      ? stopSpeaking()
-                      : speakResult(
-                          result
-                        )
+                    isSpeaking ? stopSpeaking() : speakResult(result)
                   }
                   title={
                     isSpeaking
@@ -1106,98 +986,51 @@ export default function DebuggerPage() {
                         ? "Hentikan suara"
                         : "Stop speaking"
                       : locale === "id"
-                        ? "Bacakan jawaban"
-                        : "Read response aloud"
+                      ? "Bacakan jawaban"
+                      : "Read response aloud"
                   }
-                  className="rounded-xl border border-slate-700 bg-slate-900 p-2.5 transition-all duration-300 hover:bg-slate-800 lg:rounded-2xl lg:p-3"
+                  aria-label={isSpeaking ? "Hentikan suara" : "Bacakan jawaban"}
+                  className="flex h-11 w-11 items-center justify-center rounded-md border border-border bg-secondary text-foreground transition hover:bg-accent"
                 >
-
-                  {isSpeaking ? (
-                    <VolumeX
-                      size={18}
-                    />
-                  ) : (
-                    <Volume2
-                      size={18}
-                    />
-                  )}
-
+                  {isSpeaking ? <VolumeX size={18} /> : <Volume2 size={18} />}
                 </button>
               )}
 
-              {/* COPY */}
-
               <button
-                onClick={
-                  copyResult
-                }
+                type="button"
+                onClick={copyResult}
                 disabled={!result}
-                title={
-                  locale === "id"
-                    ? "Salin jawaban"
-                    : "Copy response"
-                }
-                className="rounded-xl border border-slate-700 bg-slate-900 p-2.5 transition-all duration-300 hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 lg:rounded-2xl lg:p-3"
+                title={locale === "id" ? "Salin jawaban" : "Copy response"}
+                aria-label={locale === "id" ? "Salin jawaban" : "Copy response"}
+                className="flex h-11 w-11 items-center justify-center rounded-md border border-border bg-secondary text-foreground transition hover:bg-accent disabled:opacity-50"
               >
-
-                <Copy
-                  size={18}
-                />
-
+                <Copy size={18} />
               </button>
-
             </div>
 
-            {/* HAS RESULT */}
-
             {result ? (
-
-              <div className="h-[320px] overflow-auto rounded-xl border border-slate-700 bg-slate-900 p-4 lg:h-[500px] lg:rounded-2xl lg:p-5">
-
-                <pre className="whitespace-pre-wrap break-words font-mono text-sm leading-7 text-slate-300">
+              <div className="h-[320px] overflow-auto rounded-md border border-border bg-secondary p-4 lg:h-[500px] lg:p-5">
+                <pre className="whitespace-pre-wrap break-words font-mono text-sm leading-7 text-foreground">
                   {result}
                 </pre>
-
               </div>
-
             ) : (
-
-              /* EMPTY RESULT */
-
-              <div className="flex h-[320px] items-center justify-center rounded-xl border border-dashed border-slate-700 bg-slate-900 lg:h-[500px] lg:rounded-2xl">
-
-                <div className="text-center">
-
-                  <Bug
-                    size={48}
-                    className="mx-auto mb-5 text-slate-600"
-                  />
-
-                  <h3 className="text-base font-semibold text-slate-300 lg:text-lg">
-
-                    {locale === "id"
-                      ? "Mulai Bertanya ke AI"
-                      : "Start Asking AI"}
-
+              <div className="flex h-[320px] items-center justify-center rounded-md border border-dashed border-border bg-secondary lg:h-[500px]">
+                <div className="px-4 text-center">
+                  <Bug size={42} className="mx-auto mb-4 text-muted-foreground" aria-hidden="true" />
+                  <h3 className="text-base font-semibold text-foreground lg:text-lg">
+                    {locale === "id" ? "Mulai Bertanya ke AI" : "Start Asking AI"}
                   </h3>
-
-                  <p className="mt-2 text-xs text-slate-500 lg:text-sm">
-
+                  <p className="mt-2 text-xs text-muted-foreground lg:text-sm">
                     {locale === "id"
                       ? "Jawaban AI akan muncul di sini."
                       : "Your AI response will appear here."}
-
                   </p>
-
                 </div>
-
               </div>
             )}
-
           </div>
-
         </div>
-
       </div>
     </>
   );

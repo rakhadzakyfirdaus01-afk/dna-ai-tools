@@ -14,7 +14,7 @@ import {
   getCompanionConfig,
 } from "@/lib/companion-store";
 import CompanionAvatar from "./companion-avatar";
-import { X, Sparkles, Check, Power, RefreshCw } from "lucide-react";
+import { X, Check, Power, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 
 interface CompanionModalProps {
@@ -57,54 +57,38 @@ export default function CompanionModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-3 sm:p-4">
       <div
-        className="relative w-full max-w-xl max-h-[92vh] flex flex-col rounded-3xl border border-cyan-500/30 bg-zinc-950/95 text-zinc-100 shadow-[0_0_50px_rgba(6,182,212,0.2)] overflow-hidden"
+        role="dialog"
+        aria-modal="true"
+        className="relative flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-lg border border-border bg-card text-card-foreground shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* HEADER */}
-        <div className="flex items-center justify-between border-b border-zinc-800/80 px-5 py-4 bg-zinc-900/60">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-              <Sparkles size={18} />
-            </div>
-            <div>
-              <h2 className="text-base font-bold text-white flex items-center gap-2">
-                Kustomisasi DNA Companion
-                <span className="rounded-full bg-cyan-500/20 px-2 py-0.5 text-[10px] font-semibold text-cyan-300 border border-cyan-500/30">
-                  MASKOT
-                </span>
-              </h2>
-              <p className="text-xs text-zinc-400">
-                Atur gaya, aksesoris, dan warna neon karakter kecilmu
-              </p>
-            </div>
+        <div className="flex items-center justify-between border-b border-border bg-secondary px-5 py-4">
+          <div>
+            <h2 className="text-base font-bold text-foreground">
+              Kustomisasi DNA Companion
+            </h2>
+            <p className="text-xs text-muted-foreground">
+              Atur gaya dan ukuran karakter pintasan layar.
+            </p>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-400 hover:bg-zinc-800 hover:text-white transition"
+            aria-label="Tutup"
+            className="flex h-11 w-11 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition hover:bg-accent hover:text-foreground"
           >
             <X size={18} />
           </button>
         </div>
 
-        {/* MODAL BODY (SCROLLABLE) */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-6">
-          {/* ====================================================
-              LIVE PREVIEW & STATUS
-              ==================================================== */}
-          <div className="relative flex flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-900/80 to-zinc-950 p-6 overflow-hidden">
-            {/* Cyber Background Glow */}
-            <div
-              className="absolute -top-16 left-1/2 -translate-x-1/2 w-48 h-48 rounded-full blur-3xl opacity-30 pointer-events-none"
-              style={{ backgroundColor: COLOR_MAP[config.color].hex }}
-            />
-
-            {/* Toggle ON/OFF Quick Bar */}
-            <div className="absolute top-3 right-3 flex items-center gap-2 z-20">
-              <span className="text-[11px] text-zinc-400">
-                Status: {config.enabled ? "Aktif (ON)" : "Mati (OFF)"}
+        <div className="flex-1 space-y-6 overflow-y-auto p-5">
+          <div className="relative flex flex-col items-center justify-center rounded-md border border-border bg-secondary p-6">
+            <div className="mb-3 flex items-center gap-2">
+              <span className="text-xs text-muted-foreground">
+                Status: {config.enabled ? "Aktif" : "Nonaktif"}
               </span>
               <button
                 type="button"
@@ -112,8 +96,9 @@ export default function CompanionModal({
                   setConfig((prev) => ({ ...prev, enabled: !prev.enabled }))
                 }
                 className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                  config.enabled ? "bg-cyan-500" : "bg-zinc-700"
+                  config.enabled ? "bg-primary" : "bg-border"
                 }`}
+                aria-label="Aktifkan atau matikan karakter"
               >
                 <span
                   className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
@@ -123,8 +108,7 @@ export default function CompanionModal({
               </button>
             </div>
 
-            {/* Preview Avatar */}
-            <div className="py-2 flex flex-col items-center">
+            <div className="flex flex-col items-center py-2">
               <CompanionAvatar config={config} isFloating={config.enabled} />
               <input
                 type="text"
@@ -132,23 +116,18 @@ export default function CompanionModal({
                 onChange={(e) =>
                   setConfig((prev) => ({ ...prev, name: e.target.value }))
                 }
-                placeholder="Nama Karakter..."
-                className="mt-4 text-center text-sm font-semibold bg-zinc-900/90 border border-zinc-700 rounded-xl px-3 py-1.5 text-zinc-200 focus:outline-none focus:border-cyan-500 transition w-44"
+                aria-label="Nama karakter"
+                placeholder="Nama Karakter"
+                className="mt-4 w-48 rounded-md border border-border bg-input px-3 py-2 text-center text-sm font-semibold text-foreground outline-none focus:border-primary"
               />
-              <span className="mt-1 text-[11px] text-zinc-500">
-                Karakter selalu memakai logo DNA AI bawaan
-              </span>
             </div>
           </div>
 
-          {/* ====================================================
-              1. PILIH SKIN / MODEL KARAKTER
-              ==================================================== */}
           <div>
-            <label className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5 block">
-              1. Model / Kostum Karakter
+            <label className="mb-2.5 block text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              1. Model Karakter
             </label>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
               {SKINS_DATA.map((skin) => {
                 const isSelected = config.skin === skin.id;
                 return (
@@ -158,21 +137,19 @@ export default function CompanionModal({
                     onClick={() =>
                       setConfig((prev) => ({ ...prev, skin: skin.id }))
                     }
-                    className={`flex flex-col text-left p-3 rounded-xl border transition-all ${
+                    className={`flex flex-col rounded-md border p-3 text-left transition ${
                       isSelected
-                        ? "border-cyan-400 bg-cyan-500/10 shadow-[0_0_12px_rgba(6,182,212,0.25)]"
-                        : "border-zinc-800 bg-zinc-900/50 hover:border-zinc-700 hover:bg-zinc-800/50"
+                        ? "border-primary bg-secondary"
+                        : "border-border bg-background hover:bg-accent"
                     }`}
                   >
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="text-xs font-semibold text-white">
+                    <div className="mb-1 flex items-center justify-between">
+                      <span className="text-xs font-semibold text-foreground">
                         {skin.name}
                       </span>
-                      {isSelected && (
-                        <Check size={14} className="text-cyan-400" />
-                      )}
+                      {isSelected && <Check size={14} className="text-primary" />}
                     </div>
-                    <span className="text-[10px] text-zinc-400 line-clamp-1">
+                    <span className="line-clamp-1 text-[11px] text-muted-foreground">
                       {skin.desc}
                     </span>
                   </button>
@@ -181,14 +158,11 @@ export default function CompanionModal({
             </div>
           </div>
 
-          {/* ====================================================
-              2. WARNA NEON GLOW
-              ==================================================== */}
           <div>
-            <label className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5 block">
-              2. Warna Aura Neon
+            <label className="mb-2.5 block text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              2. Warna Aksen
             </label>
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
               {(Object.keys(COLOR_MAP) as CompanionColor[]).map((colorKey) => {
                 const item = COLOR_MAP[colorKey];
                 const isSelected = config.color === colorKey;
@@ -199,20 +173,17 @@ export default function CompanionModal({
                     onClick={() =>
                       setConfig((prev) => ({ ...prev, color: colorKey }))
                     }
-                    className={`flex items-center gap-2 p-2 rounded-xl border transition-all ${
+                    className={`flex items-center gap-2 rounded-md border p-2 transition ${
                       isSelected
-                        ? "border-white bg-zinc-800 shadow-md"
-                        : "border-zinc-800 bg-zinc-900/50 hover:border-zinc-700"
+                        ? "border-primary bg-secondary"
+                        : "border-border bg-background hover:bg-accent"
                     }`}
                   >
                     <span
-                      className="w-4 h-4 rounded-full border border-white/20 shrink-0"
-                      style={{
-                        backgroundColor: item.hex,
-                        boxShadow: `0 0 8px ${item.hex}`,
-                      }}
+                      className="h-4 w-4 shrink-0 rounded-full border border-border"
+                      style={{ backgroundColor: item.hex }}
                     />
-                    <span className="text-[11px] font-medium text-zinc-300 truncate">
+                    <span className="truncate text-xs font-medium text-foreground">
                       {item.label.split(" ")[1] || item.label}
                     </span>
                   </button>
@@ -221,14 +192,11 @@ export default function CompanionModal({
             </div>
           </div>
 
-          {/* ====================================================
-              3. AKSESORIS TAMBAHAN
-              ==================================================== */}
           <div>
-            <label className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5 block">
+            <label className="mb-2.5 block text-xs font-bold uppercase tracking-wider text-muted-foreground">
               3. Aksesoris Tambahan
             </label>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {ACCESSORIES_DATA.map((acc) => {
                 const isSelected = config.accessory === acc.id;
                 return (
@@ -238,14 +206,13 @@ export default function CompanionModal({
                     onClick={() =>
                       setConfig((prev) => ({ ...prev, accessory: acc.id }))
                     }
-                    className={`flex items-center gap-2 p-2.5 rounded-xl border transition-all ${
+                    className={`flex items-center gap-2 rounded-md border p-2.5 text-left transition ${
                       isSelected
-                        ? "border-cyan-400 bg-cyan-500/10 shadow-[0_0_10px_rgba(6,182,212,0.2)]"
-                        : "border-zinc-800 bg-zinc-900/50 hover:border-zinc-700"
+                        ? "border-primary bg-secondary"
+                        : "border-border bg-background hover:bg-accent"
                     }`}
                   >
-                    <span className="text-base">{acc.icon}</span>
-                    <span className="text-xs font-medium text-zinc-200">
+                    <span className="text-xs font-medium text-foreground">
                       {acc.name}
                     </span>
                   </button>
@@ -254,19 +221,16 @@ export default function CompanionModal({
             </div>
           </div>
 
-          {/* ====================================================
-              4. UKURAN KARAKTER
-              ==================================================== */}
           <div>
-            <label className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5 block">
+            <label className="mb-2.5 block text-xs font-bold uppercase tracking-wider text-muted-foreground">
               4. Ukuran Tampilan
             </label>
             <div className="grid grid-cols-3 gap-2">
               {(
                 [
-                  { id: "compact", label: "Kecil (Imut)" },
-                  { id: "normal", label: "Standar (Ideal)" },
-                  { id: "large", label: "Besar (Jelas)" },
+                  { id: "compact", label: "Kecil" },
+                  { id: "normal", label: "Standar" },
+                  { id: "large", label: "Besar" },
                 ] as { id: CompanionSize; label: string }[]
               ).map((sz) => {
                 const isSelected = config.size === sz.id;
@@ -277,10 +241,10 @@ export default function CompanionModal({
                     onClick={() =>
                       setConfig((prev) => ({ ...prev, size: sz.id }))
                     }
-                    className={`py-2 px-3 text-center rounded-xl border text-xs font-semibold transition ${
+                    className={`min-h-[40px] rounded-md border px-3 py-2 text-center text-xs font-semibold transition ${
                       isSelected
-                        ? "border-cyan-400 bg-cyan-500/15 text-cyan-300"
-                        : "border-zinc-800 bg-zinc-900/50 text-zinc-400 hover:text-zinc-200"
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border bg-background text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     {sz.label}
@@ -291,12 +255,11 @@ export default function CompanionModal({
           </div>
         </div>
 
-        {/* FOOTER ACTIONS */}
-        <div className="flex items-center justify-between border-t border-zinc-800/80 px-5 py-3.5 bg-zinc-900/70">
+        <div className="flex items-center justify-between border-t border-border bg-secondary px-5 py-3.5">
           <button
             type="button"
             onClick={handleReset}
-            className="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-200 transition"
+            className="flex min-h-[40px] items-center gap-1.5 text-xs text-muted-foreground transition hover:text-foreground"
           >
             <RefreshCw size={13} />
             <span>Reset Bawaan</span>
@@ -306,14 +269,14 @@ export default function CompanionModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-xs font-medium text-zinc-300 hover:bg-zinc-800 transition"
+              className="min-h-[44px] rounded-md border border-border bg-card px-4 py-2 text-xs font-semibold text-foreground transition hover:bg-accent"
             >
               Batal
             </button>
             <button
               type="button"
               onClick={handleSave}
-              className="px-5 py-2 rounded-xl text-xs font-bold bg-cyan-500 hover:bg-cyan-400 text-zinc-950 shadow-md shadow-cyan-500/20 transition active:scale-95"
+              className="min-h-[44px] rounded-md bg-primary px-5 py-2 text-xs font-semibold text-primary-foreground transition hover:opacity-95"
             >
               Simpan Perubahan
             </button>

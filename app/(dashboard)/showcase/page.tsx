@@ -3,7 +3,6 @@
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import {
-  Sparkles,
   Search,
   Copy,
   Check,
@@ -11,11 +10,6 @@ import {
   Palette,
   Code2,
   Clapperboard,
-  Gamepad2,
-  Flame,
-  Star,
-  ExternalLink,
-  Layers,
   Filter,
 } from "lucide-react";
 import { useLanguage } from "@/components/shared/language-provider";
@@ -50,7 +44,7 @@ const SHOWCASE_ITEMS: ShowcaseItem[] = [
     targetRoute: "ai-design",
     badge: "AI Design",
     tags: ["Billboard", "Commercial", "3D", "Urban"],
-    gradient: "from-amber-500/20 via-orange-600/10 to-purple-600/20",
+    gradient: "bg-card",
     icon: Palette,
     featured: true,
     descId: "Mockup billboard anamorfik megah di pusat metropolitan saat golden hour.",
@@ -115,7 +109,7 @@ const SHOWCASE_ITEMS: ShowcaseItem[] = [
     targetCategory: "web",
     badge: "AI Code",
     tags: ["Web", "Dashboard", "SaaS", "Analytics", "Tailwind"],
-    gradient: "from-cyan-600/20 via-blue-600/10 to-purple-600/20",
+    gradient: "bg-card",
     icon: Code2,
     featured: true,
     descId: "Dashboard analitik modern lengkap dengan metrik KPI, grafik performa dinamis, dan filter data.",
@@ -165,7 +159,7 @@ const SHOWCASE_ITEMS: ShowcaseItem[] = [
     targetCategory: "web",
     badge: "AI Code",
     tags: ["Web", "Calculator", "Finance", "Tool"],
-    gradient: "from-blue-600/20 via-indigo-600/10 to-violet-600/20",
+    gradient: "bg-card",
     icon: Code2,
     descId: "Kalkulator finansial untuk menghitung pertumbuhan investasi tabungan dengan tabel.",
     descEn: "Financial calculator calculating investment compound growth with forecast table.",
@@ -198,7 +192,7 @@ const SHOWCASE_ITEMS: ShowcaseItem[] = [
     targetRoute: "ai-design",
     badge: "AI Design",
     tags: ["Studio", "Footwear", "Nature", "Water"],
-    gradient: "from-blue-600/20 via-cyan-600/10 to-emerald-600/20",
+    gradient: "bg-card",
     icon: Palette,
     descId: "Menempatkan sepatu ke atas batu alam gelap dengan tetesan air segar alami.",
     descEn: "Display sneakers on dark wet river stones with fresh natural water droplets.",
@@ -294,42 +288,42 @@ export default function ShowcasePage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 px-4 py-8 text-slate-100 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-background px-4 py-8 text-foreground sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
-        {/* Header */}
-        <div className="text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/10 px-4 py-1.5 text-xs font-semibold text-purple-300">
-            <Sparkles className="h-3.5 w-3.5 text-purple-400" />
-            <span>{isEn ? "Prompt Inspiration Hub" : "Galeri Inspirasi & Preset 1-Klik"}</span>
-          </div>
-
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-            {isEn ? "Discover & Remix Great Prompts" : "Jelajahi & Gunakan Prompt Terbaik"}
+        <div className="max-w-2xl">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            {isEn ? "Prompt Library" : "Galeri Prompt"}
           </h1>
 
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-400 sm:text-base">
+          <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground sm:text-base">
             {isEn
-              ? "Never run out of ideas. Explore curated prompts for AI Design, AI Code, Studio Staging, and Animation with 1-click execution."
-              : "Gak perlu bingung mau ketik apa. Temukan kumpulan prompt siap pakai untuk Desain, Coding Game, Studio Foto, dan Animasi dalam 1-klik!"}
+              ? "Ready-to-use prompt templates for Design, Code, and Animation."
+              : "Kumpulan template prompt siap pakai untuk Desain, Code Studio, dan Animasi."}
           </p>
         </div>
 
-        {/* Search & Filter Bar */}
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          {/* Search Box */}
+        <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <Search
+              size={16}
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"
+            />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder={isEn ? "Search prompts, games, billboards, posters..." : "Cari ide game, billboard, poster, website..."}
-              className="w-full rounded-xl border border-slate-800 bg-slate-900/80 py-2.5 pl-10 pr-4 text-xs text-white placeholder-slate-500 backdrop-blur focus:border-purple-500 focus:outline-none"
+              aria-label={isEn ? "Search prompts" : "Cari prompt"}
+              placeholder={
+                isEn
+                  ? "Search prompts..."
+                  : "Cari template game, poster, website..."
+              }
+              className="min-h-[44px] w-full rounded-md border border-border bg-input py-2 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
             />
           </div>
 
-          {/* Category Tabs */}
-          <div className="flex flex-wrap gap-1 rounded-xl border border-slate-800 bg-slate-900/80 p-1">
+          <div className="flex flex-wrap gap-1 rounded-md border border-border bg-secondary p-1">
             {[
               { id: "all", label: isEn ? "All" : "Semua" },
               { id: "design", label: "AI Design" },
@@ -338,14 +332,15 @@ export default function ShowcasePage() {
             ].map((tab) => (
               <button
                 key={tab.id}
+                type="button"
                 onClick={() => {
                   setActiveTab(tab.id as any);
                   setSelectedTag("all");
                 }}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                className={`min-h-[36px] rounded-sm px-3 py-1 text-xs font-semibold transition ${
                   activeTab === tab.id
-                    ? "bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {tab.label}
@@ -354,29 +349,30 @@ export default function ShowcasePage() {
           </div>
         </div>
 
-        {/* Quick Tags Filter */}
         <div className="mt-4 flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] font-semibold text-slate-500 mr-1 flex items-center gap-1">
-            <Filter className="h-3 w-3" /> Tags:
+          <span className="mr-1 flex items-center gap-1 text-xs font-semibold text-muted-foreground">
+            <Filter size={13} aria-hidden="true" /> Tags:
           </span>
           <button
+            type="button"
             onClick={() => setSelectedTag("all")}
-            className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition ${
+            className={`min-h-[34px] rounded-sm border px-2.5 py-1 text-xs font-medium transition ${
               selectedTag === "all"
-                ? "bg-purple-600 text-white"
-                : "border border-slate-800 bg-slate-900/60 text-slate-400 hover:text-white"
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-border bg-card text-muted-foreground hover:text-foreground"
             }`}
           >
-            {isEn ? "All Tags" : "Semua Tag"}
+            {isEn ? "All Tags" : "Semua"}
           </button>
           {allTags.slice(0, 8).map((t) => (
             <button
               key={t}
+              type="button"
               onClick={() => setSelectedTag(selectedTag === t ? "all" : t)}
-              className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition ${
+              className={`min-h-[34px] rounded-sm border px-2.5 py-1 text-xs font-medium transition ${
                 selectedTag === t
-                  ? "bg-purple-600 text-white shadow-sm"
-                  : "border border-slate-800 bg-slate-900/60 text-slate-400 hover:border-slate-700 hover:text-white"
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-card text-muted-foreground hover:text-foreground"
               }`}
             >
               #{t}
@@ -384,8 +380,7 @@ export default function ShowcasePage() {
           ))}
         </div>
 
-        {/* Cards Grid */}
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filteredItems.map((item) => {
             const Icon = item.icon;
             const isCopied = copiedId === item.id;
@@ -393,81 +388,71 @@ export default function ShowcasePage() {
             return (
               <div
                 key={item.id}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-5 shadow-xl backdrop-blur transition hover:border-purple-500/50 hover:bg-slate-900/90"
+                className="flex flex-col justify-between rounded-lg border border-border bg-card p-5 transition hover:border-primary"
               >
                 <div>
-                  {/* Top Bar Card */}
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-purple-500/30 bg-purple-500/10 px-2.5 py-1 text-[11px] font-semibold text-purple-300">
-                      <Icon className="h-3 w-3" />
+                    <span className="inline-flex items-center gap-1.5 rounded-sm border border-border bg-secondary px-2.5 py-1 text-xs font-semibold text-foreground">
+                      <Icon size={13} className="text-primary" aria-hidden="true" />
                       {item.badge}
                     </span>
-
-                    {item.featured && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-400">
-                        <Flame className="h-3 w-3" /> Popular
-                      </span>
-                    )}
                   </div>
 
-                  {/* Title & Description */}
-                  <h3 className="mt-3 text-base font-bold text-white group-hover:text-purple-300 transition">
+                  <h3 className="mt-3 text-base font-bold text-foreground">
                     {isEn ? item.titleEn : item.titleId}
                   </h3>
 
-                  <p className="mt-1 text-xs text-slate-400 leading-relaxed">
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                     {isEn ? item.descEn : item.descId}
                   </p>
 
-                  {/* Tags */}
-                  <div className="mt-3 flex flex-wrap gap-1">
+                  <div className="mt-3 flex flex-wrap gap-1.5">
                     {item.tags.map((t) => (
                       <span
                         key={t}
-                        className="rounded-md bg-slate-800/80 px-2 py-0.5 text-[10px] text-slate-400"
+                        className="rounded-sm border border-border bg-secondary px-2 py-0.5 text-[11px] text-muted-foreground"
                       >
                         #{t}
                       </span>
                     ))}
                   </div>
 
-                  {/* Prompt Preview Box */}
-                  <div className="mt-4 rounded-xl border border-slate-800/80 bg-slate-950/70 p-3">
-                    <div className="flex items-center justify-between text-[10px] text-slate-500">
-                      <span className="uppercase font-semibold tracking-wider">Prompt:</span>
+                  <div className="mt-4 rounded-md border border-border bg-secondary p-3">
+                    <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                      <span className="font-semibold uppercase tracking-wider">Prompt</span>
                       <button
+                        type="button"
                         onClick={(e) => handleCopyPrompt(item, e)}
-                        className="flex items-center gap-1 text-slate-400 hover:text-white transition"
-                        title={isEn ? "Copy prompt" : "Salin prompt"}
+                        className="flex min-h-[30px] items-center gap-1 text-foreground hover:text-primary"
                       >
                         {isCopied ? (
                           <>
-                            <Check className="h-3 w-3 text-emerald-400" />
-                            <span className="text-emerald-400">{isEn ? "Copied" : "Tersalin"}</span>
+                            <Check size={12} className="text-primary" />
+                            <span className="font-semibold text-primary">{isEn ? "Copied" : "Tersalin"}</span>
                           </>
                         ) : (
                           <>
-                            <Copy className="h-3 w-3" />
+                            <Copy size={12} />
                             <span>{isEn ? "Copy" : "Salin"}</span>
                           </>
                         )}
                       </button>
                     </div>
 
-                    <p className="mt-1.5 text-xs text-slate-300 line-clamp-3 italic">
-                      "{item.prompt}"
+                    <p className="mt-1.5 line-clamp-3 text-xs text-foreground">
+                      {item.prompt}
                     </p>
                   </div>
                 </div>
 
-                {/* Bottom Action Button: Gunakan Prompt Ini */}
-                <div className="mt-5 pt-3 border-t border-slate-800/80">
+                <div className="mt-5 border-t border-border pt-3.5">
                   <button
+                    type="button"
                     onClick={() => handleUsePrompt(item)}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 py-2.5 text-xs font-bold text-white shadow-md shadow-purple-600/20 transition hover:scale-[1.02] active:scale-95"
+                    className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition hover:opacity-95"
                   >
-                    <span>{isEn ? "Use This Prompt" : "Gunakan Prompt Ini"}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <span>{isEn ? "Use Prompt" : "Gunakan Prompt"}</span>
+                    <ArrowRight size={14} aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -476,10 +461,9 @@ export default function ShowcasePage() {
         </div>
 
         {filteredItems.length === 0 && (
-          <div className="mt-12 text-center text-slate-500">
-            <Sparkles className="mx-auto h-10 w-10 text-slate-700" />
-            <p className="mt-3 text-sm font-medium">{isEn ? "No prompts found" : "Tidak ada prompt yang cocok"}</p>
-            <p className="mt-1 text-xs">{isEn ? "Try adjusting your search query." : "Coba kata kunci pencarian yang lain."}</p>
+          <div className="mt-12 text-center text-muted-foreground">
+            <p className="text-sm font-medium">{isEn ? "No prompts found." : "Tidak ada prompt yang cocok."}</p>
+            <p className="mt-1 text-xs">{isEn ? "Try another search query." : "Coba kata kunci pencarian lain."}</p>
           </div>
         )}
       </div>

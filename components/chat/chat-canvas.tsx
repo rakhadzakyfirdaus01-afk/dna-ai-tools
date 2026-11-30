@@ -14,8 +14,6 @@ import {
   Monitor,
   Tablet,
   Smartphone,
-  ExternalLink,
-  Sparkles,
 } from "lucide-react";
 
 export interface CanvasArtifact {
@@ -88,9 +86,7 @@ export function ChatCanvas({
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #0f172a;
-      background-image: radial-gradient(#1e293b 1px, transparent 1px);
-      background-size: 16px 16px;
+      background: #141413;
       padding: 24px;
     }
     svg {
@@ -133,7 +129,7 @@ export function ChatCanvas({
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background-color: #ffffff;
-      color: #0f172a;
+      color: #161614;
     }
   </style>
 </head>
@@ -222,22 +218,22 @@ export function ChatCanvas({
 
   return (
     <div
-      className={`fixed lg:relative inset-y-0 right-0 z-50 lg:z-10 flex flex-col bg-[#18181b] border-l border-zinc-800 shadow-2xl transition-all duration-300 ${
+      className={`fixed inset-y-0 right-0 z-50 flex flex-col border-l border-border bg-card shadow-2xl transition-all duration-200 lg:relative lg:z-10 ${
         isMaximized
           ? "w-full lg:w-[85vw]"
           : "w-full sm:w-[540px] xl:w-[680px]"
       } h-full overflow-hidden`}
     >
-      {/* 1. Header Toolbar */}
-      <div className="flex items-center justify-between px-4 py-2.5 bg-[#1f1f23] border-b border-zinc-800/90 text-zinc-200">
-        <div className="flex items-center gap-2 min-w-0">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
-            <Sparkles size={14} className="animate-pulse" />
+      {/* Header Toolbar */}
+      <div className="flex items-center justify-between border-b border-border bg-secondary px-4 py-2.5 text-foreground">
+        <div className="flex min-w-0 items-center gap-2">
+          <div className="flex h-8 w-8 items-center justify-center rounded-sm border border-border bg-card text-primary">
+            <Code2 size={15} aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <h3 className="text-xs font-semibold text-zinc-100 truncate flex items-center gap-1.5">
+            <h3 className="flex items-center gap-1.5 truncate text-xs font-semibold text-foreground">
               <span>{title || (isEnglish ? "Canvas Artifact" : "Live Canvas")}</span>
-              <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[10px] font-mono text-zinc-400 uppercase">
+              <span className="rounded-sm border border-border bg-card px-1.5 py-0.5 font-mono text-[10px] uppercase text-muted-foreground">
                 {language || "HTML"}
               </span>
             </h3>
@@ -246,85 +242,80 @@ export function ChatCanvas({
 
         {/* Action Controls */}
         <div className="flex items-center gap-1">
-          {/* Refresh Preview */}
           {activeTab === "preview" && (
             <button
               type="button"
               onClick={() => setIframeKey((k) => k + 1)}
-              className="p-1.5 text-zinc-400 hover:text-zinc-100 rounded-lg hover:bg-zinc-800 transition"
+              className="flex h-9 w-9 items-center justify-center rounded-sm text-muted-foreground transition hover:bg-accent hover:text-foreground"
               title={isEnglish ? "Reload Preview" : "Muat Ulang Preview"}
             >
-              <RotateCw size={14} />
+              <RotateCw size={15} />
             </button>
           )}
 
-          {/* Copy Code */}
           <button
             type="button"
             onClick={handleCopy}
-            className="flex items-center gap-1 px-2 py-1 text-xs text-zinc-300 hover:text-white rounded-lg hover:bg-zinc-800 transition"
+            className="flex h-9 items-center gap-1 rounded-sm px-2.5 text-xs text-foreground transition hover:bg-accent"
             title={isEnglish ? "Copy Code" : "Salin Kode"}
           >
             {copied ? (
               <>
-                <Check size={13} className="text-emerald-400" />
-                <span className="text-[11px] text-emerald-400 font-medium">
+                <Check size={13} className="text-primary" />
+                <span className="text-[11px] font-semibold text-primary">
                   {isEnglish ? "Copied" : "Tersalin"}
                 </span>
               </>
             ) : (
               <>
                 <Copy size={13} />
-                <span className="text-[11px] hidden sm:inline">
+                <span className="hidden text-[11px] sm:inline">
                   {isEnglish ? "Copy" : "Salin"}
                 </span>
               </>
             )}
           </button>
 
-          {/* Download */}
           <button
             type="button"
             onClick={handleDownload}
-            className="p-1.5 text-zinc-400 hover:text-zinc-100 rounded-lg hover:bg-zinc-800 transition"
+            className="flex h-9 w-9 items-center justify-center rounded-sm text-muted-foreground transition hover:bg-accent hover:text-foreground"
             title={isEnglish ? "Download file" : "Unduh File"}
           >
-            <Download size={14} />
+            <Download size={15} />
           </button>
 
-          {/* Maximize Toggle */}
           <button
             type="button"
             onClick={() => setIsMaximized((prev) => !prev)}
-            className="p-1.5 text-zinc-400 hover:text-zinc-100 rounded-lg hover:bg-zinc-800 transition hidden sm:inline-flex"
+            className="hidden h-9 w-9 items-center justify-center rounded-sm text-muted-foreground transition hover:bg-accent hover:text-foreground sm:inline-flex"
             title={isMaximized ? (isEnglish ? "Restore" : "Kecilkan") : (isEnglish ? "Maximize" : "Perbesar")}
           >
-            {isMaximized ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+            {isMaximized ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
           </button>
 
-          {/* Close Canvas */}
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-zinc-400 hover:text-rose-400 rounded-lg hover:bg-rose-500/10 transition ml-1"
+            className="ml-1 flex h-9 w-9 items-center justify-center rounded-sm text-muted-foreground transition hover:bg-accent hover:text-foreground"
             title={isEnglish ? "Close Canvas" : "Tutup Canvas"}
+            aria-label={isEnglish ? "Close Canvas" : "Tutup Canvas"}
           >
-            <X size={15} />
+            <X size={16} />
           </button>
         </div>
       </div>
 
-      {/* 2. Sub-Header: Mode Switcher (Preview vs Code) + Device Simulator */}
-      <div className="flex items-center justify-between px-4 py-2 bg-[#18181b] border-b border-zinc-800/70 text-xs">
-        {/* Tab Buttons */}
-        <div className="flex items-center gap-1 rounded-lg bg-zinc-900/90 p-0.5 border border-zinc-800">
+      {/* Sub-Header */}
+      <div className="flex items-center justify-between border-b border-border bg-card px-4 py-2 text-xs">
+        <div className="flex items-center gap-1 rounded-sm border border-border bg-secondary p-0.5">
           <button
             type="button"
             onClick={() => setActiveTab("preview")}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition ${
+            className={`flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-xs font-semibold transition ${
               activeTab === "preview"
-                ? "bg-zinc-800 text-cyan-300 shadow-sm"
-                : "text-zinc-400 hover:text-zinc-200"
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <Eye size={13} />
@@ -333,10 +324,10 @@ export function ChatCanvas({
           <button
             type="button"
             onClick={() => setActiveTab("code")}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition ${
+            className={`flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-xs font-semibold transition ${
               activeTab === "code"
-                ? "bg-zinc-800 text-cyan-300 shadow-sm"
-                : "text-zinc-400 hover:text-zinc-200"
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <Code2 size={13} />
@@ -344,47 +335,46 @@ export function ChatCanvas({
           </button>
         </div>
 
-        {/* Device Simulator (in Preview Mode) */}
         {activeTab === "preview" && (
-          <div className="flex items-center gap-1 text-zinc-400">
+          <div className="flex items-center gap-1 text-muted-foreground">
             <button
               type="button"
               onClick={() => setDeviceMode("desktop")}
-              className={`p-1 rounded hover:bg-zinc-800 transition ${
-                deviceMode === "desktop" ? "text-cyan-400 bg-zinc-800/80" : ""
+              className={`rounded-sm p-1.5 transition hover:bg-accent ${
+                deviceMode === "desktop" ? "bg-secondary text-primary" : ""
               }`}
               title="Desktop View"
             >
-              <Monitor size={14} />
+              <Monitor size={15} />
             </button>
             <button
               type="button"
               onClick={() => setDeviceMode("tablet")}
-              className={`p-1 rounded hover:bg-zinc-800 transition ${
-                deviceMode === "tablet" ? "text-cyan-400 bg-zinc-800/80" : ""
+              className={`rounded-sm p-1.5 transition hover:bg-accent ${
+                deviceMode === "tablet" ? "bg-secondary text-primary" : ""
               }`}
               title="Tablet View (768px)"
             >
-              <Tablet size={14} />
+              <Tablet size={15} />
             </button>
             <button
               type="button"
               onClick={() => setDeviceMode("mobile")}
-              className={`p-1 rounded hover:bg-zinc-800 transition ${
-                deviceMode === "mobile" ? "text-cyan-400 bg-zinc-800/80" : ""
+              className={`rounded-sm p-1.5 transition hover:bg-accent ${
+                deviceMode === "mobile" ? "bg-secondary text-primary" : ""
               }`}
               title="Mobile View (375px)"
             >
-              <Smartphone size={14} />
+              <Smartphone size={15} />
             </button>
           </div>
         )}
       </div>
 
-      {/* 3. Canvas Content Body */}
-      <div className="flex-1 min-h-0 bg-[#09090b] relative overflow-hidden flex flex-col items-center justify-center">
+      {/* Canvas Content Body */}
+      <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden bg-background">
         {activeTab === "preview" ? (
-          <div className="w-full h-full flex items-center justify-center overflow-auto bg-zinc-950 p-0 sm:p-2">
+          <div className="flex h-full w-full items-center justify-center overflow-auto bg-secondary p-0 sm:p-2">
             <iframe
               key={iframeKey}
               ref={iframeRef}
@@ -395,7 +385,7 @@ export function ChatCanvas({
             />
           </div>
         ) : (
-          <div className="w-full h-full overflow-auto p-4 bg-[#0d1117] text-zinc-200 font-mono text-xs leading-relaxed custom-scrollbar">
+          <div className="h-full w-full overflow-auto bg-background p-4 font-mono text-xs leading-relaxed text-foreground">
             <pre className="whitespace-pre-wrap break-all">
               <code>{code}</code>
             </pre>

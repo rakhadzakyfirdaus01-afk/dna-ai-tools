@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useSession } from "next-auth/react";
-import Image from "next/image";
 import { toast } from "sonner";
 import { ProfileAvatar } from "@/components/profile/profile-media";
 
@@ -17,7 +16,7 @@ export default function ProfilePage() {
 
   async function uploadImage() {
     if (!selectedImage) {
-      toast.error("Please select an image or video");
+      toast.error("Silakan pilih gambar atau video terlebih dahulu.");
       return;
     }
 
@@ -35,30 +34,24 @@ export default function ProfilePage() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message ?? "Upload failed");
+        throw new Error(data.message ?? "Upload gagal");
       }
 
       if (data.image) {
         setProfileImage(data.image);
-
-        await update({
-          image: data.image,
-        });
-
+        await update({ image: data.image });
         setSelectedImage(null);
 
         toast.success(
           selectedImage.type.startsWith("video/")
-            ? "Live Video Profile updated!"
-            : "Profile photo updated!"
+            ? "Video profil berhasil diperbarui."
+            : "Foto profil berhasil diperbarui."
         );
       }
     } catch (error) {
       console.error("PROFILE UPLOAD ERROR:", error);
       toast.error(
-        error instanceof Error
-          ? error.message
-          : "Failed to upload profile media"
+        error instanceof Error ? error.message : "Gagal mengunggah media profil"
       );
     } finally {
       setUploading(false);
@@ -66,65 +59,60 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="space-y-8">
-      <div className="rounded-3xl border border-slate-800 bg-[#111827] p-8">
-        <h1 className="text-3xl font-bold text-white">
-          Profile User
+    <div className="space-y-6">
+      <div className="rounded-lg border border-border bg-card p-6 lg:p-8">
+        <h1 className="text-2xl font-bold text-foreground lg:text-3xl">
+          Profil Pengguna
         </h1>
-
-        <p className="mt-2 text-slate-400">
-          Manage your account information and live/static profile media.
+        <p className="mt-2 text-sm text-muted-foreground">
+          Kelola foto profil dan informasi akun Gmail terhubung.
         </p>
       </div>
 
-      <div className="rounded-2xl border border-slate-800 bg-[#111827] p-8">
-        <div className="flex items-center gap-6">
-          <div className="relative h-[100px] w-[100px] rounded-full overflow-hidden border-2 border-cyan-500/50 shadow-md">
+      <div className="rounded-lg border border-border bg-card p-6 lg:p-8">
+        <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+          <div className="relative h-[96px] w-[96px] shrink-0 overflow-hidden rounded-full border-2 border-primary bg-secondary">
             <ProfileAvatar
               src={profileImage}
               alt="Profile"
-              size={100}
+              size={96}
               className="h-full w-full"
               showLiveBadge={true}
             />
           </div>
 
-          <div>
-            <h2 className="text-2xl font-semibold text-white">
-              {session?.user?.name ?? "User"}
+          <div className="min-w-0">
+            <h2 className="text-xl font-semibold text-foreground lg:text-2xl">
+              {session?.user?.name ?? "Pengguna"}
             </h2>
-
-            <p className="mt-2 text-slate-400">
+            <p className="mt-1 break-all font-mono text-sm text-muted-foreground">
               {session?.user?.email}
             </p>
           </div>
         </div>
 
-        <div className="mt-6">
-          <div className="mb-2">
-            <span className="text-xs text-slate-400">
-              Supports static photos (JPG/PNG) & TikTok-style LIVE video profiles (MP4/WebM/GIF)
-            </span>
+        <div className="mt-6 space-y-3 border-t border-border pt-6">
+          <p className="text-xs text-muted-foreground">
+            Mendukung gambar statis (JPG, PNG) maupun video pendek (MP4, WebM, GIF).
+          </p>
+
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <input
+              type="file"
+              accept="image/*,video/mp4,video/webm,video/quicktime"
+              onChange={(e) => setSelectedImage(e.target.files?.[0] ?? null)}
+              className="w-full text-sm text-muted-foreground file:mr-3 file:rounded-md file:border file:border-border file:bg-secondary file:px-3 file:py-2 file:text-xs file:font-semibold file:text-foreground hover:file:bg-accent sm:w-auto"
+            />
+
+            <button
+              type="button"
+              onClick={uploadImage}
+              disabled={uploading || !selectedImage}
+              className="min-h-[44px] rounded-md bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition hover:opacity-95 disabled:opacity-50"
+            >
+              {uploading ? "Mengunggah..." : "Upload Media Profil"}
+            </button>
           </div>
-
-          <input
-            type="file"
-            accept="image/*,video/mp4,video/webm,video/quicktime"
-            onChange={(e) =>
-              setSelectedImage(
-                e.target.files?.[0] ?? null
-              )
-            }
-            className="text-sm text-slate-400"
-          />
-
-          <button
-            onClick={uploadImage}
-            disabled={uploading || !selectedImage}
-            className="mt-3 rounded-xl bg-cyan-500 px-5 py-2 text-white transition hover:bg-cyan-600 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {uploading ? "Uploading..." : "Upload Photo / Video"}
-          </button>
         </div>
       </div>
     </div>

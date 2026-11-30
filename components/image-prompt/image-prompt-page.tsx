@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import {
-  Sparkles,
   Copy,
   Trash2,
   ImagePlus,
@@ -157,51 +156,30 @@ export default function ImagePromptPage() {
 
   return (
     <div className="space-y-6">
-
-      {/* Header */}
-
       <div className="flex items-start gap-3 lg:items-center">
-
-        <Sparkles
-          className="mt-1 text-purple-500 lg:mt-0"
-          size={24}
-        />
-
+        <ImagePlus className="mt-1 text-primary lg:mt-0" size={24} aria-hidden="true" />
         <div>
-
-          <h1 className="text-2xl font-bold text-white lg:text-3xl">
+          <h1 className="text-2xl font-bold text-foreground lg:text-3xl">
             {locale === "id"
               ? "Generator Prompt Gambar"
               : "Image Prompt Generator"}
           </h1>
-
-          <p className="mt-1 text-sm text-slate-400 lg:text-base">
+          <p className="mt-1 text-sm text-muted-foreground lg:text-base">
             {locale === "id"
-              ? "Buat prompt profesional untuk model gambar AI."
-              : "Generate professional prompts for AI image models."}
+              ? "Buat prompt gambar dari referensi foto atau instruksi."
+              : "Generate prompts for image models."}
           </p>
-
         </div>
-
       </div>
 
-      {/* Upload */}
-
       <div className="space-y-4">
-
-        <div className="rounded-2xl border-2 border-dashed border-slate-700 bg-slate-900 p-4 transition-all duration-300 lg:p-6">
-
+        <div className="rounded-lg border border-dashed border-border bg-card p-4 lg:p-6">
           <label
             htmlFor="image-upload"
-            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-purple-600 px-4 py-3 text-white transition hover:bg-purple-700 lg:w-auto"
+            className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-95 lg:w-auto"
           >
-
-            <ImagePlus size={18} />
-
-            {locale === "id"
-              ? "Pilih Gambar"
-              : "Choose Image"}
-
+            <ImagePlus size={18} aria-hidden="true" />
+            <span>{locale === "id" ? "Pilih Gambar" : "Choose Image"}</span>
           </label>
 
           <input
@@ -214,145 +192,93 @@ export default function ImagePromptPage() {
 
           {previewUrl && (
             <>
-
-              <div className="mt-5 overflow-hidden rounded-2xl border border-slate-700">
-
+              <div className="mt-5 overflow-hidden rounded-md border border-border">
                 <img
                   src={previewUrl}
-                  alt={
-                    locale === "id"
-                      ? "Pratinjau"
-                      : "Preview"
-                  }
+                  alt={locale === "id" ? "Pratinjau" : "Preview"}
                   className="h-56 w-full object-cover"
                 />
-
               </div>
-
-              <p className="mt-4 break-all text-sm text-green-400">
-
-                {locale === "id"
-                  ? "File Dipilih:"
-                  : "Selected File:"}{" "}
-
-                {image?.name}
-
+              <p className="mt-3 break-all font-mono text-xs text-primary">
+                {locale === "id" ? "File Dipilih:" : "Selected File:"} {image?.name}
               </p>
-
             </>
           )}
-
         </div>
 
         <textarea
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
+          aria-label="Instruksi tambahan"
           placeholder={
             locale === "id"
               ? "Instruksi tambahan (opsional)..."
               : "Additional instructions (optional)..."
           }
-          className="h-32 w-full rounded-2xl border border-slate-700 bg-slate-900 p-4 text-sm text-white outline-none transition focus:border-purple-500 lg:h-40 lg:text-base"
+          className="h-32 w-full rounded-md border border-border bg-input p-4 text-sm text-foreground outline-none transition focus:border-primary lg:h-40 lg:text-base"
         />
-
       </div>
 
-      {/* Buttons */}
-
       <div className="grid grid-cols-1 gap-3 lg:flex lg:flex-wrap">
-
         <button
+          type="button"
           onClick={generate}
           disabled={loading}
-          className="w-full rounded-xl bg-purple-600 px-5 py-3 font-medium text-white transition hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-50 lg:w-auto"
+          className="min-h-[44px] w-full rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-95 disabled:opacity-50 lg:w-auto"
         >
-
           {loading
             ? locale === "id"
               ? "Membuat..."
               : "Generating..."
             : locale === "id"
-              ? "Buat Prompt"
-              : "Generate"}
-
+            ? "Buat Prompt"
+            : "Generate"}
         </button>
 
         <button
+          type="button"
           onClick={clearAll}
           disabled={!prompt && !result && !image}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-700 px-5 py-3 text-white transition hover:bg-slate-600 disabled:cursor-not-allowed disabled:opacity-50 lg:w-auto"
+          className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border border-border bg-secondary px-5 py-2.5 text-sm font-semibold text-foreground transition hover:bg-accent disabled:opacity-50 lg:w-auto"
         >
-
-          <Trash2 size={18} />
-
-          <span className="lg:hidden">
-            {locale === "id"
-              ? "Bersihkan"
-              : "Clear"}
-          </span>
-
+          <Trash2 size={16} aria-hidden="true" />
+          <span>{locale === "id" ? "Bersihkan" : "Clear"}</span>
         </button>
 
         <button
+          type="button"
           onClick={copyResult}
           disabled={!result}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-700 px-5 py-3 text-white transition hover:bg-slate-600 disabled:cursor-not-allowed disabled:opacity-50 lg:w-auto"
+          className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border border-border bg-secondary px-5 py-2.5 text-sm font-semibold text-foreground transition hover:bg-accent disabled:opacity-50 lg:w-auto"
         >
-
-          <Copy size={18} />
-
-          <span className="lg:hidden">
-            {locale === "id"
-              ? "Salin"
-              : "Copy"}
-          </span>
-
+          <Copy size={16} aria-hidden="true" />
+          <span>{locale === "id" ? "Salin" : "Copy"}</span>
         </button>
-
       </div>
 
-      {/* Result */}
+      <div className="rounded-lg border border-border bg-card p-5">
+        <h2 className="mb-4 text-lg font-semibold text-foreground">
+          {locale === "id" ? "Prompt yang Dihasilkan" : "Generated Prompt"}
+        </h2>
 
-      <div className="rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow-lg">
-
-        <div className="mb-4 flex items-center justify-between">
-
-          <h2 className="text-lg font-semibold text-white">
-            {locale === "id"
-              ? "Prompt yang Dihasilkan"
-              : "Generated Prompt"}
-          </h2>
-
-        </div>
-
-        <div className="min-h-[220px] whitespace-pre-wrap rounded-xl bg-[#111827] p-4 text-sm leading-7 text-slate-200 lg:min-h-[300px] lg:text-base">
-
+        <div className="min-h-[220px] whitespace-pre-wrap rounded-md border border-border bg-secondary p-4 text-sm leading-7 text-foreground lg:min-h-[300px] lg:text-base">
           {loading ? (
-
-            <p className="animate-pulse text-slate-400">
+            <p className="text-muted-foreground">
               {locale === "id"
-                ? "✨ AI sedang membuat prompt..."
-                : "✨ AI is generating your prompt..."}
+                ? "Sedang membuat prompt..."
+                : "Generating your prompt..."}
             </p>
-
           ) : result ? (
-
             result
-
           ) : (
-
-            <p className="text-slate-500">
+            <p className="text-muted-foreground">
               {locale === "id"
                 ? "Prompt yang dihasilkan akan muncul di sini."
                 : "Your generated prompt will appear here."}
             </p>
-
           )}
-
         </div>
-
       </div>
-
     </div>
   );
 }

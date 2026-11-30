@@ -11,16 +11,14 @@ import {
 } from "@/lib/companion-store";
 import CompanionAvatar from "./companion-avatar";
 import CompanionModal from "./companion-modal";
-import { Sparkles, Palette, X, ChevronRight, Move } from "lucide-react";
+import { Palette, X, ChevronRight, Move } from "lucide-react";
 
 const GREETINGS = [
-  "Halo! DNA AI siap bantu semua tugas & kodinganmu hari ini! 🚀",
-  "Semangat belajarnya! Jangan lupa istirahat & minum air ya ☕",
-  "Keren banget tampilan web kita hari ini! Ada ide apa lagi? ✨",
-  "DNA AI kecepatan penuh, siap menerima perintahmu! ⚡",
-  "Mau ganti kostumku? Klik tombol 'Kustomisasi' di bawah ya! 🎨",
-  "Lagi stuck koding? Yuk tanya ke AI Debugger atau AI Assistant! 💻",
-  "Kamu bisa geser & pindahin posisiku ke mana aja di layar lho! 🛸",
+  "Halo! DNA AI siap membantu tugas dan kodinganmu hari ini.",
+  "Jangan lupa istirahat dan jaga fokus saat bekerja.",
+  "Ada ide atau pertanyaan baru yang ingin dibahas hari ini?",
+  "Klik 'Kustomisasi' di bawah jika ingin mengubah gaya karakter ini.",
+  "Kamu bisa memindahkan posisi karakter ini dengan menggesernya di layar.",
 ];
 
 const POSITION_STORAGE_KEY = "dna_companion_pos_v2";
@@ -258,28 +256,17 @@ export default function DnaCompanion() {
           visibility: position ? "visible" : "hidden",
         }}
       >
-        {/* SPEECH BUBBLE */}
         {showBubble && !isDragging && (
           <div
             onPointerDown={(e) => e.stopPropagation()}
-            className={`absolute max-w-[260px] sm:max-w-[280px] rounded-2xl border border-zinc-800 bg-zinc-950/95 p-3.5 shadow-2xl backdrop-blur-md animate-in fade-in zoom-in-95 duration-200 z-50 ${
+            className={`absolute z-50 max-w-[260px] rounded-md border border-border bg-card p-3.5 text-card-foreground shadow-xl sm:max-w-[280px] ${
               isNearTop ? "top-full mt-3" : "bottom-full mb-3"
             } ${isNearLeft ? "left-0" : "right-0"}`}
           >
-            {/* Pointer Arrow */}
-            <div
-              className={`absolute h-3 w-3 rotate-45 border-zinc-800 bg-zinc-950 ${
-                isNearTop
-                  ? "-top-1.5 border-t border-l"
-                  : "-bottom-1.5 border-b border-r"
-              } ${isNearLeft ? "left-6" : "right-6"}`}
-            />
-
-            {/* Header info */}
-            <div className="flex items-center justify-between gap-2 mb-1.5 pb-1 border-b border-zinc-800/60">
-              <span className="flex items-center gap-1.5 text-[11px] font-bold text-white">
+            <div className="mb-1.5 flex items-center justify-between gap-2 border-b border-border pb-1.5">
+              <span className="flex items-center gap-1.5 text-xs font-bold text-foreground">
                 <span
-                  className="h-2 w-2 rounded-full animate-ping"
+                  className="h-2 w-2 rounded-full"
                   style={{ backgroundColor: colorMeta.hex }}
                 />
                 {config.name || "DNA Buddy"}
@@ -290,19 +277,18 @@ export default function DnaCompanion() {
                   e.stopPropagation();
                   setShowBubble(false);
                 }}
-                className="text-zinc-400 hover:text-white transition p-0.5 rounded-md hover:bg-zinc-800"
+                aria-label="Tutup"
+                className="rounded-sm p-1 text-muted-foreground transition hover:bg-accent hover:text-foreground"
               >
-                <X size={12} />
+                <X size={13} />
               </button>
             </div>
 
-            {/* Bubble text content */}
-            <p className="text-xs leading-relaxed text-zinc-300">
+            <p className="text-xs leading-relaxed text-muted-foreground">
               {bubbleText}
             </p>
 
-            {/* Action buttons */}
-            <div className="mt-2.5 flex items-center justify-between gap-1.5 pt-1.5 border-t border-zinc-800/60">
+            <div className="mt-2.5 flex items-center justify-between gap-1.5 border-t border-border pt-2">
               <button
                 type="button"
                 onClick={(e) => {
@@ -310,7 +296,7 @@ export default function DnaCompanion() {
                   setShowBubble(false);
                   setIsModalOpen(true);
                 }}
-                className="flex items-center gap-1 text-[11px] font-medium text-cyan-400 hover:text-cyan-300 transition hover:underline"
+                className="flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
               >
                 <Palette size={12} />
                 <span>Kustomisasi</span>
@@ -323,7 +309,7 @@ export default function DnaCompanion() {
                   setShowBubble(false);
                   router.push("/ai-assistant");
                 }}
-                className="flex items-center gap-0.5 text-[11px] font-medium text-zinc-400 hover:text-zinc-200 transition"
+                className="flex items-center gap-0.5 text-xs font-medium text-foreground hover:text-primary"
               >
                 <span>Chat AI</span>
                 <ChevronRight size={12} />
@@ -332,31 +318,25 @@ export default function DnaCompanion() {
           </div>
         )}
 
-        {/* MASCOT AVATAR */}
-        <div className="relative group">
+        <div className="group relative">
           <CompanionAvatar
             config={config}
             isFloating={!isDragging}
-            className="transition-transform pointer-events-none"
+            className="pointer-events-none transition-transform"
           />
 
-          {/* Mini Drag Badge Indicator */}
           <div
-            className={`absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full px-1.5 py-0.5 bg-zinc-900/90 border border-zinc-700/80 text-[9px] text-zinc-400 flex items-center gap-0.5 shadow-sm transition-opacity duration-200 pointer-events-none ${
-              isDragging
-                ? "opacity-100 text-cyan-300 border-cyan-500/50"
-                : "opacity-0 group-hover:opacity-100"
+            className={`pointer-events-none absolute -bottom-1 left-1/2 flex -translate-x-1/2 items-center gap-0.5 rounded-sm border border-border bg-card px-1.5 py-0.5 text-[10px] text-muted-foreground transition-opacity duration-200 ${
+              isDragging ? "border-primary text-primary opacity-100" : "opacity-0 group-hover:opacity-100"
             }`}
           >
-            <Move size={8} />
+            <Move size={9} />
             <span>Geser</span>
           </div>
 
-          {/* Mini Quick-Open Tooltip on Hover */}
           {!showBubble && !isDragging && (
-            <div className="absolute right-full top-1/2 -translate-y-1/2 mr-2.5 hidden group-hover:flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-zinc-800 bg-zinc-950/90 px-2.5 py-1 text-[11px] font-medium text-zinc-300 shadow-lg pointer-events-none backdrop-blur-sm">
-              <Sparkles size={11} className="text-cyan-400" />
-              <span>Geser atau Klik Aku!</span>
+            <div className="pointer-events-none absolute right-full top-1/2 mr-2.5 hidden -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-md border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground shadow-md group-hover:flex">
+              <span>Klik atau geser</span>
             </div>
           )}
         </div>

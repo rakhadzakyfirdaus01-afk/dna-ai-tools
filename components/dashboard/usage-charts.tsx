@@ -72,8 +72,8 @@ export default function UsageChart() {
           <Line
             type="monotone"
             dataKey="usage"
-            stroke="#06b6d4"
-            strokeWidth={3}
+            stroke="var(--primary)"
+            strokeWidth={2.5}
           />
 
         </LineChart>

@@ -67,10 +67,11 @@ export default function UsageChart() {
           <Line
             type="monotone"
             dataKey="value"
-            stroke="#06b6d4"
-            strokeWidth={3}
+            stroke="var(--primary)"
+            strokeWidth={2.5}
             dot={{
-              r: 5,
+              r: 4,
+              fill: "var(--primary)",
             }}
           />
         </LineChart>

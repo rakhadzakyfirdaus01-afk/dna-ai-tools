@@ -926,426 +926,216 @@ export default function TranslatorPage() {
 
   return (
     <div className="space-y-5 lg:space-y-8">
-
-      {/* Header */}
-
-      <div className="rounded-2xl bg-gradient-to-r from-cyan-600 via-sky-600 to-blue-700 p-5 shadow-xl lg:rounded-3xl lg:p-8">
-
+      <div className="rounded-lg border border-border bg-card p-5 lg:p-8">
         <div className="flex items-start gap-3 lg:items-center lg:gap-4">
-
-          <div className="rounded-xl bg-white/10 p-2.5 backdrop-blur lg:rounded-2xl lg:p-3">
-
-            <Languages
-              size={26}
-              className="text-white"
-            />
-
+          <div className="rounded-md border border-border bg-secondary p-2.5 text-primary lg:p-3">
+            <Languages size={24} aria-hidden="true" />
           </div>
-
           <div>
-
-            <h1 className="text-2xl font-bold text-white lg:text-4xl">
+            <h1 className="text-2xl font-bold text-foreground lg:text-3xl">
               {t.translatorTitle}
             </h1>
-
-            <p className="mt-2 text-sm text-white/80 lg:text-base">
+            <p className="mt-1.5 text-sm text-muted-foreground lg:text-base">
               {t.translatorDescription}
             </p>
-
           </div>
-
         </div>
-
       </div>
 
-      {/* Main Content */}
-
       <div className="grid gap-4 lg:gap-6 xl:grid-cols-2">
-
-        {/* Input */}
-
-        <div className="rounded-2xl border border-slate-800 bg-[#111827] p-4 shadow-xl lg:rounded-3xl lg:p-6">
-
+        <div className="rounded-lg border border-border bg-card p-4 lg:p-6">
           <textarea
             value={prompt}
-            onChange={(e) =>
-              setPrompt(
-                e.target.value
-              )
-            }
-            placeholder={
-              t.typeTextHere
-            }
-            className="h-44 w-full resize-none rounded-xl border border-slate-700 bg-slate-900 p-4 text-white outline-none focus:border-cyan-500 lg:h-52 lg:rounded-2xl lg:p-5"
+            onChange={(e) => setPrompt(e.target.value)}
+            aria-label={t.typeTextHere}
+            placeholder={t.typeTextHere}
+            className="h-44 w-full resize-none rounded-md border border-border bg-input p-4 text-foreground outline-none focus:border-primary lg:h-52 lg:p-5"
           />
 
-          {/* Voice */}
-
           <div className="mt-4 flex flex-col gap-3 lg:flex-row">
-
             <button
-              onClick={
-                startVoice
-              }
-              disabled={
-                loading
-              }
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-purple-500 px-5 py-3 font-medium text-white transition hover:bg-purple-600 disabled:cursor-not-allowed disabled:opacity-50 lg:w-auto lg:rounded-2xl lg:px-6"
+              type="button"
+              onClick={startVoice}
+              disabled={loading}
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border border-border bg-secondary px-5 py-2.5 font-semibold text-foreground transition hover:bg-accent disabled:opacity-50 lg:w-auto lg:px-6"
             >
-
               {isListening ? (
                 <>
-                  <MicOff
-                    size={18}
-                  />
-
-                  {t.listening}
-
+                  <MicOff size={18} />
+                  <span>{t.listening}</span>
                 </>
               ) : (
                 <>
-                  <Mic
-                    size={18}
-                  />
-
-                  {t.voice}
-
+                  <Mic size={18} />
+                  <span>{t.voice}</span>
                 </>
               )}
-
             </button>
 
             <select
               value={speechLanguage}
-              onChange={(e) =>
-                setSpeechLanguage(
-                  e.target.value
-                )
-              }
-              className="w-full rounded-xl border border-slate-700 bg-slate-900 p-3 text-white outline-none focus:border-cyan-500 lg:w-auto lg:rounded-2xl lg:p-3"
+              onChange={(e) => setSpeechLanguage(e.target.value)}
+              aria-label="Bahasa suara"
+              className="min-h-[44px] w-full rounded-md border border-border bg-input p-3 text-foreground outline-none focus:border-primary lg:w-auto"
             >
-
-              {SPEECH_LANGUAGES.map(
-                (voiceLanguage) => (
-                  <option
-                    key={
-                      voiceLanguage.value
-                    }
-                    value={
-                      voiceLanguage.value
-                    }
-                  >
-                    {
-                      voiceLanguage.label
-                    }
-                  </option>
-                )
-              )}
-
+              {SPEECH_LANGUAGES.map((voiceLanguage) => (
+                <option key={voiceLanguage.value} value={voiceLanguage.value}>
+                  {voiceLanguage.label}
+                </option>
+              ))}
             </select>
-
           </div>
-
-          {/* Language */}
 
           <select
             value={language}
-            onChange={(e) =>
-              setLanguage(
-                e.target.value
-              )
-            }
-            className="mt-4 w-full rounded-xl border border-slate-700 bg-slate-900 p-3 text-white outline-none lg:mt-5 lg:rounded-2xl lg:p-4"
+            onChange={(e) => setLanguage(e.target.value)}
+            aria-label="Bahasa tujuan"
+            className="mt-4 min-h-[44px] w-full rounded-md border border-border bg-input p-3 text-foreground outline-none focus:border-primary lg:mt-5"
           >
-
-            {TARGET_LANGUAGES.map(
-              (targetLanguage) => (
-                <option
-                  key={
-                    targetLanguage
-                  }
-                  value={
-                    targetLanguage
-                  }
-                >
-                  {
-                    targetLanguage
-                  }
-                </option>
-              )
-            )}
-
+            {TARGET_LANGUAGES.map((targetLanguage) => (
+              <option key={targetLanguage} value={targetLanguage}>
+                {targetLanguage}
+              </option>
+            ))}
           </select>
 
-          {/* Actions */}
-
           <div className="mt-4 flex flex-col gap-3 lg:mt-5 lg:flex-row">
-
             <button
-              onClick={
-                translate
-              }
-              disabled={
-                loading
-              }
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 font-medium text-white transition hover:bg-cyan-600 disabled:cursor-not-allowed disabled:opacity-50 lg:w-auto lg:rounded-2xl lg:px-6"
+              type="button"
+              onClick={translate}
+              disabled={loading}
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 font-semibold text-primary-foreground transition hover:opacity-95 disabled:opacity-50 lg:w-auto lg:px-6"
             >
-
-              <Play
-                size={18}
-              />
-
-              {loading
-                ? t.translating
-                : t.translate}
-
+              <Play size={18} />
+              <span>{loading ? t.translating : t.translate}</span>
             </button>
 
             <button
-              onClick={
-                clearAll
-              }
-              disabled={
-                !prompt &&
-                !result
-              }
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-500 px-5 py-3 font-medium text-white transition hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50 lg:w-auto lg:rounded-2xl lg:px-6"
+              type="button"
+              onClick={clearAll}
+              disabled={!prompt && !result}
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border border-border bg-secondary px-5 py-2.5 font-semibold text-foreground transition hover:bg-accent disabled:opacity-50 lg:w-auto lg:px-6"
             >
-
-              <Trash2
-                size={18}
-              />
-
-              {t.clear}
-
+              <Trash2 size={18} />
+              <span>{t.clear}</span>
             </button>
-
           </div>
-
         </div>
 
-        {/* Result */}
-
-        <div className="rounded-2xl border border-slate-800 bg-[#111827] p-4 shadow-xl lg:rounded-3xl lg:p-6">
-
+        <div className="rounded-lg border border-border bg-card p-4 lg:p-6">
           <div className="mb-4 flex justify-end gap-2 lg:mb-5">
-
-            {/* SPEAK RESULT */}
-
             {result && (
               <button
                 type="button"
                 onClick={() =>
                   isSpeaking
-                    ? (
-                        window.speechSynthesis.cancel(),
-                        setIsSpeaking(
-                          false
-                        )
-                      )
-                    : speakTranslation(
-                        result
-                      )
+                    ? (window.speechSynthesis.cancel(), setIsSpeaking(false))
+                    : speakTranslation(result)
                 }
-                title={
-                  isSpeaking
-                    ? "Hentikan suara"
-                    : "Dengarkan hasil terjemahan"
-                }
-                className="rounded-xl border border-slate-700 bg-slate-900 p-2.5 transition hover:bg-slate-800 lg:rounded-2xl lg:p-3"
+                title={isSpeaking ? "Hentikan suara" : "Dengarkan hasil terjemahan"}
+                aria-label={isSpeaking ? "Hentikan suara" : "Dengarkan hasil terjemahan"}
+                className="flex h-11 w-11 items-center justify-center rounded-md border border-border bg-secondary text-foreground transition hover:bg-accent"
               >
-
-                {isSpeaking ? (
-                  <VolumeX
-                    size={18}
-                  />
-                ) : (
-                  <Volume2
-                    size={18}
-                  />
-                )}
-
+                {isSpeaking ? <VolumeX size={18} /> : <Volume2 size={18} />}
               </button>
             )}
 
-            {/* COPY */}
-
             <button
-              onClick={
-                copyResult
-              }
-              disabled={
-                !result
-              }
-              title={
-                t.copyResult
-              }
-              className="rounded-xl border border-slate-700 bg-slate-900 p-2.5 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 lg:rounded-2xl lg:p-3"
+              type="button"
+              onClick={copyResult}
+              disabled={!result}
+              title={t.copyResult}
+              aria-label={t.copyResult}
+              className="flex h-11 w-11 items-center justify-center rounded-md border border-border bg-secondary text-foreground transition hover:bg-accent disabled:opacity-50"
             >
-
-              <Copy
-                size={18}
-              />
-
+              <Copy size={18} />
             </button>
-
           </div>
 
           {result ? (
-
-            <div className="h-[320px] overflow-auto rounded-xl border border-slate-700 bg-slate-900 p-4 lg:h-[500px] lg:rounded-2xl lg:p-5">
-
-              <pre className="whitespace-pre-wrap break-words text-sm leading-7 text-slate-300">
+            <div className="h-[320px] overflow-auto rounded-md border border-border bg-secondary p-4 lg:h-[500px] lg:p-5">
+              <pre className="whitespace-pre-wrap break-words text-sm leading-7 text-foreground">
                 {result}
               </pre>
-
             </div>
-
           ) : (
-
-            <div className="flex h-[320px] items-center justify-center rounded-xl border-2 border-dashed border-slate-700 bg-slate-900 lg:h-[500px] lg:rounded-2xl">
-
-              <div className="text-center">
-
-                <Languages
-                  size={48}
-                  className="mx-auto mb-5 text-slate-600"
-                />
-
-                <h2 className="text-xl font-bold text-white lg:text-2xl">
+            <div className="flex h-[320px] items-center justify-center rounded-md border border-dashed border-border bg-secondary lg:h-[500px]">
+              <div className="px-4 text-center">
+                <Languages size={42} className="mx-auto mb-4 text-muted-foreground" aria-hidden="true" />
+                <h2 className="text-xl font-bold text-foreground lg:text-2xl">
                   {t.translatorTitle}
                 </h2>
-
-                <p className="mt-3 text-sm text-slate-400 lg:text-base">
+                <p className="mt-2 text-sm text-muted-foreground lg:text-base">
                   {t.enterTextToTranslate}
                 </p>
-
               </div>
-
             </div>
-
           )}
-
         </div>
-
       </div>
 
-      {/* VOICE MODE */}
-
       {voiceMode && (
-        <div className="fixed inset-0 z-[100] flex min-h-screen items-center justify-center bg-slate-950">
-
+        <div className="fixed inset-0 z-[100] flex min-h-screen items-center justify-center bg-background text-foreground">
           <div className="w-full max-w-md px-6 text-center">
-
             <div className="flex justify-center">
-
               <div
-                className={`flex h-32 w-32 items-center justify-center rounded-full bg-slate-900 ${
-                  isListening ||
-                  isSpeaking
-                    ? "shadow-[0_0_80px_rgba(34,211,238,0.35)]"
-                    : "shadow-[0_0_45px_rgba(34,211,238,0.18)]"
+                className={`flex h-32 w-32 items-center justify-center rounded-full border-2 bg-card ${
+                  isListening || isSpeaking ? "border-primary" : "border-border"
                 }`}
               >
-
                 <img
                   src="/logo-dna.png"
                   alt="DNA AI"
-                  className="h-24 w-24 rounded-full object-contain"
+                  className="h-20 w-20 object-contain"
                 />
-
               </div>
-
             </div>
 
-            <h2 className="mt-8 text-2xl font-bold text-white">
+            <h2 className="mt-8 text-2xl font-bold text-foreground">
               DNA AI Translator
             </h2>
 
-            <p className="mt-3 text-sm text-slate-400">
-
+            <p className="mt-3 text-sm text-muted-foreground">
               {isListening
                 ? locale === "id"
                   ? `Mendengarkan dalam ${speechLanguage}...`
                   : `Listening in ${speechLanguage}...`
                 : isSpeaking
-                  ? locale === "id"
-                    ? `Berbicara dalam ${language}...`
-                    : `Speaking in ${language}...`
-                  : locale === "id"
-                    ? `Bicara: ${speechLanguage} • Tujuan: ${language}`
-                    : `Speech: ${speechLanguage} • Target: ${language}`}
-
+                ? locale === "id"
+                  ? `Berbicara dalam ${language}...`
+                  : `Speaking in ${language}...`
+                : locale === "id"
+                ? `Bicara: ${speechLanguage} | Tujuan: ${language}`
+                : `Speech: ${speechLanguage} | Target: ${language}`}
             </p>
 
             <button
               type="button"
-              onClick={
-                startVoice
-              }
-              disabled={
-                loading
-              }
-              className={`mx-auto mt-10 flex h-16 w-16 items-center justify-center rounded-full text-white transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50 ${
-                isListening
-                  ? "bg-red-500 hover:bg-red-600"
-                  : "bg-purple-500 hover:bg-purple-600"
-              }`}
+              onClick={startVoice}
+              disabled={loading}
+              aria-label={isListening ? "Berhenti merekam" : "Mulai bicara"}
+              className="mx-auto mt-10 flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground transition hover:opacity-95 disabled:opacity-50"
             >
-
-              {isListening ? (
-                <MicOff
-                  size={24}
-                />
-              ) : (
-                <Mic
-                  size={24}
-                />
-              )}
-
+              {isListening ? <MicOff size={24} /> : <Mic size={24} />}
             </button>
 
             <button
               type="button"
               onClick={() => {
-                if (
-                  typeof window !==
-                    "undefined" &&
-                  "speechSynthesis" in
-                    window
-                ) {
+                if (typeof window !== "undefined" && "speechSynthesis" in window) {
                   window.speechSynthesis.cancel();
                 }
-
-                setIsSpeaking(
-                  false
-                );
-
-                if (
-                  isListening
-                ) {
-                  return;
-                }
-
-                setVoiceMode(
-                  false
-                );
+                setIsSpeaking(false);
+                if (isListening) return;
+                setVoiceMode(false);
               }}
-              className="mx-auto mt-6 block text-sm text-slate-500 transition hover:text-white"
+              className="mx-auto mt-6 inline-flex min-h-[44px] items-center px-4 text-sm font-semibold text-muted-foreground transition hover:text-foreground"
             >
-
-              {t.clear ===
-              "Clear"
-                ? "Close"
-                : "Tutup"}
-
+              {t.clear === "Clear" ? "Close" : "Tutup"}
             </button>
-
           </div>
-
         </div>
       )}
-
     </div>
   );
 }

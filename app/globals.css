@@ -2,9 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-
 @custom-variant dark (&:is(.dark *));
-
 
 @theme inline {
   --color-background: var(--background);
@@ -52,114 +50,121 @@
   --radius-3xl: calc(var(--radius) * 2.2);
 }
 
-
+/* ==========================================================================
+   MATTE EDITORIAL PALETTE (NO NAVY BLUE)
+   Dark: Matte Carbon (#141413) + Warm Charcoal (#1E1E1B) + Signal Vermilion (#FF734F)
+   Light: Warm Stone (#F6F4EF) + Paper (#FFFFFF) + Deep Vermilion (#AD2E0F)
+   ========================================================================== */
 :root,
+html.dark,
+.dark,
 html.system {
-  --background: #0B1120;
-  --foreground: #ffffff;
+  --background: #141413;
+  --foreground: #F4F2EC;
 
-  --card: #0F172A;
-  --card-foreground: #ffffff;
+  --card: #1E1E1B;
+  --card-foreground: #F4F2EC;
 
-  --primary: #06b6d4;
-  --primary-foreground: #ffffff;
+  --primary: #FF734F;
+  --primary-foreground: #141413;
 
-  --secondary: #111827;
-  --secondary-foreground: #ffffff;
+  --secondary: #262622;
+  --secondary-foreground: #F4F2EC;
 
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
+  --muted: #262622;
+  --muted-foreground: #B5B1A6;
 
-  --accent: #1e293b;
-  --accent-foreground: #ffffff;
+  --accent: #2E2E29;
+  --accent-foreground: #F4F2EC;
 
-  --border: #1e293b;
-  --input: #111827;
-  --ring: #06b6d4;
+  --border: #767268;
+  --input: #1E1E1B;
+  --ring: #FF734F;
 
-  --sidebar: #0B1120;
-  --sidebar-foreground: #ffffff;
-  --sidebar-primary: #06b6d4;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #1e293b;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #1e293b;
-  --sidebar-ring: #06b6d4;
+  --sidebar: #191916;
+  --sidebar-foreground: #F4F2EC;
+  --sidebar-primary: #FF734F;
+  --sidebar-primary-foreground: #141413;
+  --sidebar-accent: #262622;
+  --sidebar-accent-foreground: #F4F2EC;
+  --sidebar-border: #767268;
+  --sidebar-ring: #FF734F;
 
-  --navbar-bg: rgba(15, 23, 42, 0.95);
-  --radius: 0.625rem;
+  --navbar-bg: rgba(20, 20, 19, 0.96);
+  --radius: 0.5rem;
 }
 
-html.dark,
-.dark {
-  --background: #000000;
-  --foreground: #fafafa;
+@media (prefers-color-scheme: light) {
+  html.system {
+    --background: #F6F4EF;
+    --foreground: #161614;
 
-  --card: #09090b;
-  --card-foreground: #fafafa;
+    --card: #FFFFFF;
+    --card-foreground: #161614;
 
-  --primary: #06b6d4;
-  --primary-foreground: #ffffff;
+    --primary: #AD2E0F;
+    --primary-foreground: #FFFFFF;
 
-  --secondary: #121212;
-  --secondary-foreground: #fafafa;
+    --secondary: #ECE8DF;
+    --secondary-foreground: #161614;
 
-  --muted: #18181b;
-  --muted-foreground: #a1a1aa;
+    --muted: #ECE8DF;
+    --muted-foreground: #525049;
 
-  --accent: #18181b;
-  --accent-foreground: #fafafa;
+    --accent: #E5E0D5;
+    --accent-foreground: #161614;
 
-  --border: #27272a;
-  --input: #121212;
-  --ring: #06b6d4;
+    --border: #858075;
+    --input: #FFFFFF;
+    --ring: #AD2E0F;
 
-  --sidebar: #050505;
-  --sidebar-foreground: #fafafa;
-  --sidebar-primary: #06b6d4;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #18181b;
-  --sidebar-accent-foreground: #fafafa;
-  --sidebar-border: #27272a;
-  --sidebar-ring: #06b6d4;
+    --sidebar: #F0EDE6;
+    --sidebar-foreground: #161614;
+    --sidebar-primary: #AD2E0F;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #E5E0D5;
+    --sidebar-accent-foreground: #161614;
+    --sidebar-border: #858075;
+    --sidebar-ring: #AD2E0F;
 
-  --navbar-bg: rgba(9, 9, 11, 0.96);
+    --navbar-bg: rgba(246, 244, 239, 0.96);
+  }
 }
 
 html.light,
 .light {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #F6F4EF;
+  --foreground: #161614;
 
-  --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card: #FFFFFF;
+  --card-foreground: #161614;
 
-  --primary: #0891b2;
-  --primary-foreground: #ffffff;
+  --primary: #AD2E0F;
+  --primary-foreground: #FFFFFF;
 
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
+  --secondary: #ECE8DF;
+  --secondary-foreground: #161614;
 
-  --muted: #e2e8f0;
-  --muted-foreground: #64748b;
+  --muted: #ECE8DF;
+  --muted-foreground: #525049;
 
-  --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
+  --accent: #E5E0D5;
+  --accent-foreground: #161614;
 
-  --border: #e2e8f0;
-  --input: #ffffff;
-  --ring: #0891b2;
+  --border: #858075;
+  --input: #FFFFFF;
+  --ring: #AD2E0F;
 
-  --sidebar: #ffffff;
-  --sidebar-foreground: #0f172a;
-  --sidebar-primary: #0891b2;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f1f5f9;
-  --sidebar-accent-foreground: #0f172a;
-  --sidebar-border: #e2e8f0;
-  --sidebar-ring: #0891b2;
+  --sidebar: #F0EDE6;
+  --sidebar-foreground: #161614;
+  --sidebar-primary: #AD2E0F;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #E5E0D5;
+  --sidebar-accent-foreground: #161614;
+  --sidebar-border: #858075;
+  --sidebar-ring: #AD2E0F;
 
-  --navbar-bg: rgba(255, 255, 255, 0.97);
+  --navbar-bg: rgba(246, 244, 239, 0.96);
 }
 
 @layer base {
@@ -167,173 +172,122 @@ html.light,
     border-color: var(--border);
   }
 
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
   body {
     background-color: var(--background);
     color: var(--foreground);
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
 
-  html {
-    font-family: var(--font-sans);
+  a,
+  button,
+  [role="button"],
+  label:has(input),
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 
-/* ==========================================================================
-   THEME ADAPTATION UTILITIES
-   Ensures hardcoded background classes smoothly adapt across theme switches
-   ========================================================================== */
-
-/* Dark Mode: Pure OLED Black */
-html.dark,
-html.dark body {
-  background-color: #000000 !important;
-  color: #fafafa !important;
-}
-
-html.dark .bg-\[\#0B1120\] {
-  background-color: #000000 !important;
-}
-
-html.dark .bg-\[\#0F172A\] {
-  background-color: #09090b !important;
-}
-
-html.dark .bg-\[\#0F172A\]\/90 {
-  background-color: rgba(9, 9, 11, 0.96) !important;
+/* Legacy hardcoded slate/navy overrides mapped strictly to neutral tokens */
+html.dark .bg-\[\#0B1120\],
+html.dark .bg-\[\#0F172A\],
+html.dark .bg-\[\#070d18\] {
+  background-color: var(--background) !important;
 }
 
 html.dark .bg-\[\#111827\],
-html.dark .bg-slate-900 {
-  background-color: #121212 !important;
-}
-
-html.dark .bg-slate-900\/60 {
-  background-color: rgba(18, 18, 18, 0.6) !important;
+html.dark .bg-slate-900,
+html.dark .bg-slate-950 {
+  background-color: var(--card) !important;
 }
 
 html.dark .border-slate-800,
 html.dark .border-slate-700 {
-  border-color: #27272a !important;
+  border-color: var(--border) !important;
 }
 
-/* Light Mode: Clean White */
-html.light,
-html.light body {
-  background-color: #f8fafc !important;
-  color: #0f172a !important;
+html.light .bg-\[\#0B1120\],
+html.light .bg-\[\#0F172A\],
+html.light .bg-\[\#070d18\],
+html.light .bg-slate-950 {
+  background-color: var(--background) !important;
+  color: var(--foreground) !important;
 }
 
-html.light .bg-\[\#0B1120\] {
-  background-color: #f8fafc !important;
-}
-
-html.light .bg-\[\#0F172A\] {
-  background-color: #ffffff !important;
-}
-
-html.light .bg-\[\#0F172A\]\/90 {
-  background-color: rgba(255, 255, 255, 0.97) !important;
-}
-
-html.light .bg-\[\#111827\] {
-  background-color: #ffffff !important;
-}
-
+html.light .bg-\[\#111827\],
 html.light .bg-slate-900 {
-  background-color: #f1f5f9 !important;
+  background-color: var(--card) !important;
+  color: var(--foreground) !important;
 }
 
+html.light .bg-slate-800,
 html.light .bg-slate-900\/60 {
-  background-color: rgba(241, 245, 249, 0.8) !important;
+  background-color: var(--secondary) !important;
+  color: var(--foreground) !important;
 }
 
 html.light .border-slate-800,
 html.light .border-slate-700 {
-  border-color: #e2e8f0 !important;
+  border-color: var(--border) !important;
 }
 
-html.light .text-slate-400 {
-  color: #64748b !important;
+html.light .text-white {
+  color: var(--foreground) !important;
+}
+
+html.light .bg-primary.text-white,
+html.light [data-preserve-white="true"] {
+  color: #FFFFFF !important;
+}
+
+html.light .text-slate-400,
+html.light .text-slate-500 {
+  color: var(--muted-foreground) !important;
 }
 
 html.light .text-slate-300,
 html.light .text-slate-200 {
-  color: #334155 !important;
+  color: var(--foreground) !important;
 }
 
-@keyframes splashLogo {
-  0% {
-    opacity: 0;
-    transform: translateX(-45px) scale(0.85);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-  }
-}
-
-@keyframes splashTitle {
-  0% {
-    opacity: 0;
-    transform: translateX(35px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateX(0);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-@keyframes splashDivider {
-  0% {
-    opacity: 0;
-    transform: scaleY(0);
-  }
-
-  100% {
-    opacity: 1;
-    transform: scaleY(1);
-  }
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
-
-@keyframes splashSubtitle {
-  0% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
-
-.animate-splash-logo {
-  animation: splashLogo 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.animate-splash-divider {
-  animation: splashDivider 0.6s ease-out 0.45s forwards;
-  opacity: 0;
-  transform-origin: center;
-}
-
-.animate-splash-title {
-  animation: splashTitle 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
-  opacity: 0;
-}
-
-.animate-splash-subtitle {
-  animation: splashSubtitle 0.7s ease-out 1s forwards;
-  opacity: 0;
-}
-
-@keyframes dnaFloat {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-8px) rotate(1.5deg);
-  }
-}

@@ -8,7 +8,6 @@ import {
   ChevronDown,
   ChevronUp,
   CheckCircle2,
-  Sparkles,
   Bot,
   Copy,
   Check,
@@ -17,6 +16,7 @@ import {
   Play,
   ShieldCheck,
   Eye,
+  ListChecks,
 } from "lucide-react";
 import {
   GroundedSources,
@@ -54,17 +54,17 @@ function CopyCodeButton({ text }: { text: string }) {
     <button
       type="button"
       onClick={handleCopy}
-      className="flex items-center gap-1 rounded-md bg-slate-800/80 hover:bg-slate-700 px-2 py-0.5 text-[11px] text-slate-300 hover:text-white transition"
+      className="flex min-h-[32px] items-center gap-1 rounded-sm border border-border bg-secondary px-2.5 py-1 text-xs font-medium text-foreground transition hover:bg-accent"
       title="Salin kode"
     >
       {copied ? (
         <>
-          <Check size={12} className="text-emerald-400" />
-          <span className="text-emerald-400 font-medium">Tersalin!</span>
+          <Check size={12} className="text-primary" aria-hidden="true" />
+          <span className="font-semibold text-primary">Tersalin</span>
         </>
       ) : (
         <>
-          <Copy size={12} />
+          <Copy size={12} aria-hidden="true" />
           <span>Salin</span>
         </>
       )}
@@ -82,7 +82,6 @@ export function AntigravityMessageContent({
 }: AntigravityMessageContentProps) {
   const [thinkingExpanded, setThinkingExpanded] = useState(false);
 
-  // 1. Ekstrak Thinking Block (<thinking>...</thinking> atau [THINKING]...[/THINKING])
   let thinkingContent: string | null = null;
   let cleanContent = content;
 
@@ -101,7 +100,6 @@ export function AntigravityMessageContent({
     }
   }
 
-  // 2. Ekstrak Subagents Collaboration ([SUBAGENTS: Architect, QA Debugger])
   let subagents: string[] = [];
   const subagentRegex = /\[SUBAGENTS?:\s*([^\]]+)\]/i;
   const subagentMatch = cleanContent.match(subagentRegex);
@@ -114,7 +112,6 @@ export function AntigravityMessageContent({
     cleanContent = cleanContent.replace(subagentRegex, "").trim();
   }
 
-  // 3. Ekstrak Interactive Options ([OPTION: Label Pilihan])
   const options: string[] = [];
   const optionRegex = /\[OPTION:\s*([^\]]+)\]/gi;
   let optMatch: RegExpExecArray | null;
@@ -129,7 +126,6 @@ export function AntigravityMessageContent({
     cleanContent = cleanContent.replace(optionRegex, "").trim();
   }
 
-  // 4. Ekstrak Autonomous Action Commands ([ACTION_COMMAND: terminal command])
   const actionCommands: string[] = [];
   const actionRegex = /\[ACTION_COMMAND:\s*([^\]]+)\]/gi;
   let actionMatch: RegExpExecArray | null;
@@ -144,7 +140,6 @@ export function AntigravityMessageContent({
     cleanContent = cleanContent.replace(actionRegex, "").trim();
   }
 
-  // 5. Ekstrak Web Grounding Sources (dari prop atau markdown fallback)
   const { cleanText: textWithoutRawSources, sources: extractedSources } =
     extractSourcesFromMarkdown(cleanContent);
   const allSources: GroundedSourceItem[] = [
@@ -154,19 +149,17 @@ export function AntigravityMessageContent({
 
   cleanContent = textWithoutRawSources;
 
-  // Formatter untuk GitHub Alerts (> [!NOTE], > [!TIP], etc)
   const formatAlerts = (text: string) => {
     return text
-      .replace(/>\s*\[!NOTE\]\s*(.*)/gi, "> ℹ️ **NOTE:** $1")
-      .replace(/>\s*\[!TIP\]\s*(.*)/gi, "> 💡 **TIP:** $1")
-      .replace(/>\s*\[!IMPORTANT\]\s*(.*)/gi, "> 🟣 **IMPORTANT:** $1")
-      .replace(/>\s*\[!WARNING\]\s*(.*)/gi, "> ⚠️ **WARNING:** $1")
-      .replace(/>\s*\[!CAUTION\]\s*(.*)/gi, "> 🛑 **CAUTION:** $1");
+      .replace(/>\s*\[!NOTE\]\s*(.*)/gi, "> **Catatan:** $1")
+      .replace(/>\s*\[!TIP\]\s*(.*)/gi, "> **Tips:** $1")
+      .replace(/>\s*\[!IMPORTANT\]\s*(.*)/gi, "> **Penting:** $1")
+      .replace(/>\s*\[!WARNING\]\s*(.*)/gi, "> **Peringatan:** $1")
+      .replace(/>\s*\[!CAUTION\]\s*(.*)/gi, "> **Perhatian:** $1");
   };
 
   const processedContent = formatAlerts(cleanContent);
 
-  // Helper untuk mengecek apakah bahasa kode cocok untuk Live Canvas Preview
   const isPreviewableLanguage = (lang: string, code: string) => {
     const l = lang.toLowerCase();
     if (["html", "jsx", "tsx", "svg", "tailwind", "react"].includes(l)) return true;
@@ -182,101 +175,88 @@ export function AntigravityMessageContent({
 
   return (
     <div className="space-y-3.5">
-      {/* ========================================================
-          A. SUBAGENTS ORCHESTRATION BANNER
-      ======================================================== */}
       {subagents.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-cyan-500/30 bg-gradient-to-r from-cyan-950/40 via-slate-900/70 to-blue-950/40 px-3.5 py-2 text-xs shadow-sm">
-          <div className="flex items-center gap-1.5 font-semibold text-cyan-300">
-            <Bot size={14} className="text-cyan-400 animate-pulse" />
-            <span>Subagents:</span>
+        <div className="flex flex-wrap items-center gap-2 rounded-md border border-border bg-secondary px-3.5 py-2 text-xs">
+          <div className="flex items-center gap-1.5 font-semibold text-foreground">
+            <Bot size={14} className="text-primary" aria-hidden="true" />
+            <span>Subagen:</span>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             {subagents.map((agent, i) => (
               <span
                 key={i}
-                className="inline-flex items-center gap-1 rounded-full border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-0.5 text-[11px] font-medium text-cyan-200"
+                className="inline-flex items-center rounded-sm border border-border bg-card px-2 py-0.5 text-xs font-medium text-foreground"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-ping" />
-                <span>{agent}</span>
+                {agent}
               </span>
             ))}
           </div>
         </div>
       )}
 
-      {/* ========================================================
-          B. ANTIGRAVITY THINKING PROCESS (CHAIN OF THOUGHT)
-      ======================================================== */}
       {thinkingContent && (
-        <div className="rounded-2xl border border-indigo-500/30 bg-slate-950/80 shadow-md overflow-hidden">
+        <div className="overflow-hidden rounded-md border border-border bg-secondary">
           <button
             type="button"
             onClick={() => setThinkingExpanded((prev) => !prev)}
-            className="flex w-full items-center justify-between px-3.5 py-2.5 text-left text-xs font-semibold text-indigo-300 transition hover:bg-indigo-500/10"
+            className="flex min-h-[44px] w-full items-center justify-between px-3.5 py-2 text-left text-xs font-semibold text-foreground transition hover:bg-accent"
           >
             <div className="flex items-center gap-2">
-              <BrainCircuit size={15} className="text-indigo-400 animate-pulse" />
+              <BrainCircuit size={15} className="text-primary" aria-hidden="true" />
               <span>
                 {isEnglish
-                  ? "Thinking Process & Hypotheses"
-                  : "Proses Penalaran & Rencana Eksekusi"}
-              </span>
-              <span className="rounded bg-indigo-500/20 px-1.5 py-0.5 text-[10px] text-indigo-200 border border-indigo-500/30 font-mono">
-                Deep CoT
+                  ? "Reasoning Process"
+                  : "Proses Penalaran"}
               </span>
             </div>
-            <div className="flex items-center gap-1 text-[11px] text-indigo-400">
+            <div className="flex items-center gap-1 text-xs text-muted-foreground">
               <span>
                 {thinkingExpanded
                   ? isEnglish
-                    ? "Sembunyikan"
+                    ? "Hide"
                     : "Tutup"
                   : isEnglish
-                  ? "Lihat detail"
-                  : "Lihat proses"}
+                  ? "Show details"
+                  : "Lihat detail"}
               </span>
               {thinkingExpanded ? (
-                <ChevronUp size={14} />
+                <ChevronUp size={14} aria-hidden="true" />
               ) : (
-                <ChevronDown size={14} />
+                <ChevronDown size={14} aria-hidden="true" />
               )}
             </div>
           </button>
 
           {thinkingExpanded && (
-            <div className="border-t border-indigo-500/20 bg-slate-900/60 p-3.5 text-xs text-indigo-200/90 leading-relaxed font-mono whitespace-pre-wrap animate-in fade-in duration-150">
+            <div className="border-t border-border bg-card p-3.5 font-mono text-xs leading-relaxed text-foreground whitespace-pre-wrap">
               {thinkingContent}
             </div>
           )}
         </div>
       )}
 
-      {/* ========================================================
-          C. MAIN MARKDOWN RESPONSE WITH CODE COPY & CANVAS PREVIEW
-      ======================================================== */}
-      <div className="prose prose-invert max-w-none text-sm leading-7 break-words [&>p]:mb-3 [&>ul]:list-disc [&>ul]:pl-5 [&>ol]:list-decimal [&>ol]:pl-5 [&>h1]:text-lg [&>h2]:text-base [&>h3]:text-sm [&>h1]:font-bold [&>h2]:font-bold [&>h3]:font-semibold [&>h1]:mt-4 [&>h2]:mt-3 [&>h3]:mt-2">
+      <div className="prose dark:prose-invert max-w-none text-sm leading-7 text-foreground break-words [&>p]:mb-3 [&>ul]:list-disc [&>ul]:pl-5 [&>ol]:list-decimal [&>ol]:pl-5 [&>h1]:text-lg [&>h2]:text-base [&>h3]:text-sm [&>h1]:font-bold [&>h2]:font-bold [&>h3]:font-semibold [&>h1]:mt-4 [&>h2]:mt-3 [&>h3]:mt-2">
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={{
-            a: ({ node, ...props }) => (
+            a: ({ ...props }) => (
               <a
                 {...props}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-cyan-400 underline decoration-cyan-500/40 hover:text-cyan-300 hover:decoration-cyan-400 font-medium inline-flex items-center gap-0.5 transition"
+                className="font-medium text-primary underline underline-offset-4 hover:opacity-80"
               />
             ),
             blockquote: ({ children, ...props }) => (
               <blockquote
-                className="my-3 border-l-4 border-cyan-500/60 bg-slate-900/50 py-1.5 px-3.5 rounded-r-xl text-slate-300 not-italic shadow-sm"
+                className="my-3 border-l-2 border-primary bg-secondary py-1.5 px-3.5 text-foreground not-italic"
                 {...props}
               >
                 {children}
               </blockquote>
             ),
-            pre: ({ children, ...props }) => (
-              <div className="not-prose my-3 overflow-hidden rounded-2xl border border-slate-700/80 bg-[#0d1117] shadow-xl">
+            pre: ({ children }) => (
+              <div className="not-prose my-3 overflow-hidden rounded-md border border-border bg-secondary">
                 {children}
               </div>
             ),
@@ -287,7 +267,7 @@ export function AntigravityMessageContent({
               if (isInline) {
                 return (
                   <code
-                    className="rounded bg-slate-800/80 px-1.5 py-0.5 font-mono text-xs text-cyan-300 border border-slate-700/50"
+                    className="rounded-sm border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs text-foreground"
                     {...props}
                   >
                     {children}
@@ -301,14 +281,13 @@ export function AntigravityMessageContent({
 
               return (
                 <div>
-                  <div className="flex items-center justify-between border-b border-slate-800 bg-[#161b22] px-4 py-2 text-xs text-slate-400">
-                    <div className="flex items-center gap-1.5 font-mono font-semibold uppercase tracking-wider text-cyan-400">
-                      <Code2 size={13} />
+                  <div className="flex items-center justify-between border-b border-border bg-card px-4 py-2 text-xs text-muted-foreground">
+                    <div className="flex items-center gap-1.5 font-mono font-semibold uppercase tracking-wider text-foreground">
+                      <Code2 size={13} aria-hidden="true" />
                       <span>{lang}</span>
                     </div>
 
                     <div className="flex items-center gap-1.5">
-                      {/* Interactive Artifacts / Live Canvas Button */}
                       {canPreview && onOpenCanvas && (
                         <button
                           type="button"
@@ -319,14 +298,14 @@ export function AntigravityMessageContent({
                               language: lang,
                             })
                           }
-                          className="flex items-center gap-1 rounded-md bg-gradient-to-r from-cyan-600/30 to-blue-600/30 hover:from-cyan-600/50 hover:to-blue-600/50 border border-cyan-500/40 px-2 py-0.5 text-[11px] font-medium text-cyan-300 hover:text-white transition shadow-sm"
+                          className="flex min-h-[32px] items-center gap-1 rounded-sm bg-primary px-2.5 py-1 text-xs font-semibold text-primary-foreground transition hover:opacity-90"
                           title={
                             isEnglish
-                              ? "Open live interactive canvas"
-                              : "Buka pratinjau live di Canvas"
+                              ? "Open interactive preview"
+                              : "Buka pratinjau langsung di Canvas"
                           }
                         >
-                          <Eye size={12} className="text-cyan-400" />
+                          <Eye size={12} aria-hidden="true" />
                           <span>
                             {isEnglish ? "Live Canvas" : "Buka Canvas"}
                           </span>
@@ -336,7 +315,7 @@ export function AntigravityMessageContent({
                       <CopyCodeButton text={codeText} />
                     </div>
                   </div>
-                  <pre className="overflow-x-auto p-4 text-xs font-mono leading-relaxed text-slate-200 custom-scrollbar">
+                  <pre className="overflow-x-auto bg-background p-4 font-mono text-xs leading-relaxed text-foreground">
                     <code>{children}</code>
                   </pre>
                 </div>
@@ -348,57 +327,45 @@ export function AntigravityMessageContent({
         </ReactMarkdown>
       </div>
 
-      {/* ========================================================
-          D. DEEP SEARCH GROUNDED CITATION CARDS
-      ======================================================== */}
       {allSources.length > 0 && (
         <GroundedSources sources={allSources} isEnglish={isEnglish} />
       )}
 
-      {/* ========================================================
-          E. AUTONOMOUS FILE & TERMINAL ACTION COMMANDS (PERMISSION GATE)
-      ======================================================== */}
       {actionCommands.length > 0 && (
-        <div className="mt-3 rounded-2xl border border-amber-500/40 bg-amber-950/20 p-3.5 shadow-lg space-y-2.5">
+        <div className="mt-3 space-y-2.5 rounded-md border border-border bg-secondary p-3.5">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xs font-semibold text-amber-300">
-              <ShieldCheck size={16} className="text-amber-400" />
+            <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
+              <ShieldCheck size={16} className="text-primary" aria-hidden="true" />
               <span>
                 {isEnglish
-                  ? "Permission Gate: System Action Execution"
-                  : "Persetujuan Izin: Eksekusi Perintah Sistem / File"}
+                  ? "System Action Approval"
+                  : "Persetujuan Eksekusi Perintah"}
               </span>
             </div>
-            <span className="text-[10px] font-mono uppercase bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full border border-amber-500/30">
-              Safe Sandbox
+            <span className="rounded-sm border border-border bg-card px-2 py-0.5 font-mono text-[10px] uppercase text-muted-foreground">
+              Sandbox
             </span>
           </div>
-
-          <p className="text-xs text-slate-300 leading-relaxed">
-            {isEnglish
-              ? "Antigravity prepared the following terminal action to modify/optimize your files. Click to execute with your permission:"
-              : "Antigravity telah menyiapkan perintah sistem berikut untuk memeriksa / mengoptimasi file Anda. Klik untuk mengeksekusi dengan izin Anda:"}
-          </p>
 
           <div className="space-y-2">
             {actionCommands.map((cmd, idx) => (
               <div
                 key={idx}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/90 p-2.5 font-mono text-xs"
+                className="flex flex-col justify-between gap-2 rounded-md border border-border bg-card p-2.5 font-mono text-xs sm:flex-row sm:items-center"
               >
-                <div className="flex items-center gap-2 text-cyan-300 truncate">
-                  <Terminal size={13} className="shrink-0 text-cyan-400" />
+                <div className="flex items-center gap-2 truncate text-foreground">
+                  <Terminal size={13} className="shrink-0 text-primary" aria-hidden="true" />
                   <span className="truncate">{cmd}</span>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => onExecuteCommand && onExecuteCommand(cmd)}
-                  className="flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-cyan-600 px-3 py-1.5 text-xs font-semibold text-white shadow transition hover:opacity-95 active:scale-95"
+                  className="flex min-h-[36px] shrink-0 items-center justify-center gap-1.5 rounded-sm bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground transition hover:opacity-90"
                 >
-                  <Play size={11} fill="currentColor" />
+                  <Play size={11} fill="currentColor" aria-hidden="true" />
                   <span>
-                    {isEnglish ? "Grant & Run" : "Izinkan & Jalankan"}
+                    {isEnglish ? "Run" : "Jalankan"}
                   </span>
                 </button>
               </div>
@@ -407,17 +374,14 @@ export function AntigravityMessageContent({
         </div>
       )}
 
-      {/* ========================================================
-          F. INTERACTIVE DECISION & CLARIFICATION BUTTONS
-      ======================================================== */}
       {options.length > 0 && (
-        <div className="mt-3 rounded-2xl border border-cyan-500/30 bg-slate-950/70 p-3 shadow-inner">
-          <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-cyan-300">
-            <Sparkles size={13} className="text-cyan-400 animate-pulse" />
+        <div className="mt-3 rounded-md border border-border bg-secondary p-3.5">
+          <div className="mb-2.5 flex items-center gap-1.5 text-xs font-semibold text-foreground">
+            <ListChecks size={14} className="text-primary" aria-hidden="true" />
             <span>
               {isEnglish
-                ? "Pilih opsi untuk melanjutkan langsung:"
-                : "Pilih jawaban untuk merespon instan (1-Klik):"}
+                ? "Select an option to continue:"
+                : "Pilih langkah lanjutan:"}
             </span>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -426,9 +390,9 @@ export function AntigravityMessageContent({
                 key={idx}
                 type="button"
                 onClick={() => onSelectOption && onSelectOption(opt)}
-                className="flex items-center gap-1.5 rounded-xl border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/25 px-3 py-1.5 text-xs font-medium text-cyan-200 transition hover:border-cyan-400 active:scale-95 shadow-sm"
+                className="flex min-h-[40px] items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground transition hover:border-primary"
               >
-                <CheckCircle2 size={13} className="text-cyan-400" />
+                <CheckCircle2 size={13} className="text-primary" aria-hidden="true" />
                 <span>{opt}</span>
               </button>
             ))}

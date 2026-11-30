@@ -16,7 +16,6 @@ import {
   Shield,
   User as UserIcon,
   ArrowLeft,
-  Sparkles,
   LogOut,
   Bot,
   Sliders,
@@ -248,10 +247,10 @@ export default function SettingsPage() {
       });
       toast.success(
         newTheme === "system"
-          ? "Tema Sistem (Biru Navy) aktif"
+          ? "Tema mengikuti perangkat aktif"
           : newTheme === "dark"
-          ? "Tema Gelap (Hitam) aktif"
-          : "Tema Terang (Putih) aktif"
+          ? "Tema Gelap (Matte Carbon) aktif"
+          : "Tema Terang (Warm Stone) aktif"
       );
     } catch {
       // Abaikan error background save
@@ -386,216 +385,138 @@ export default function SettingsPage() {
           <button
             type="button"
             onClick={() => router.push("/ai-assistant")}
-            className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-2.5 text-sm font-medium text-cyan-400 transition hover:bg-cyan-500 hover:text-white"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground transition hover:bg-accent"
           >
             <ArrowLeft size={16} />
             Kembali ke AI Asisten
           </button>
         </div>
 
-        {/* =========================================================
-            SECTION 1: TEMA TAMPILAN (THEME SELECTION)
-            ========================================================= */}
-        <section className="rounded-2xl border border-border bg-card p-5 shadow-sm lg:p-6">
-          <div className="mb-6 flex items-center justify-between">
+        {/* SECTION 1: TEMA TAMPILAN */}
+        <section className="rounded-lg border border-border bg-card p-5 lg:p-6">
+          <div className="mb-6 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-400">
-                <Palette size={22} />
+              <div className="flex h-10 w-10 items-center justify-center rounded-md border border-border bg-secondary text-primary">
+                <Palette size={20} />
               </div>
               <div>
                 <h2 className="text-lg font-bold text-foreground lg:text-xl">
                   Tema Tampilan
                 </h2>
                 <p className="text-xs text-muted-foreground sm:text-sm">
-                  Pilih skema warna antarmuka workspace DNA AI Anda.
+                  Pilih skema warna antarmuka workspace DNA AI.
                 </p>
               </div>
             </div>
 
-            <span className="hidden rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium text-foreground sm:inline-block">
+            <span className="hidden rounded-sm border border-border bg-secondary px-3 py-1 text-xs font-medium text-foreground sm:inline-block">
               Aktif:{" "}
               {theme === "system"
-                ? "Sistem (Biru Navy)"
+                ? "Ikuti Sistem"
                 : theme === "dark"
-                ? "Gelap (Hitam)"
-                : "Terang (Putih)"}
+                ? "Gelap (Matte Carbon)"
+                : "Terang (Warm Stone)"}
             </span>
           </div>
 
           <div className="grid gap-4 md:grid-cols-3">
-            {/* Sistem (Biru Navy) */}
             <button
               type="button"
               onClick={() => handleThemeChange("system")}
-              className={`relative flex flex-col justify-between rounded-2xl border p-5 text-left transition duration-200 ${
+              className={`relative flex flex-col justify-between rounded-md border p-5 text-left transition ${
                 theme === "system"
-                  ? "border-cyan-500 bg-cyan-500/10 ring-2 ring-cyan-500/20 shadow-lg shadow-cyan-500/5"
-                  : "border-border bg-secondary/50 hover:border-cyan-500/50 hover:bg-secondary"
+                  ? "border-primary bg-secondary"
+                  : "border-border bg-background hover:bg-accent"
               }`}
             >
               <div className="flex items-start justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-400">
-                  <Monitor size={22} />
+                <div className="flex h-11 w-11 items-center justify-center rounded-md border border-border bg-card text-primary">
+                  <Monitor size={20} />
                 </div>
                 {theme === "system" && (
-                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-cyan-500 text-white">
+                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground">
                     <Check size={14} className="stroke-[3]" />
                   </div>
                 )}
               </div>
 
               <div className="mt-4">
-                <div className="flex items-center gap-2">
-                  <h3 className="font-semibold text-foreground">Sistem</h3>
-                  <span className="rounded-md bg-cyan-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-300">
-                    Biru Navy
-                  </span>
-                </div>
+                <h3 className="font-semibold text-foreground">Ikuti Sistem</h3>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Tema bawaan DNA AI dengan nuansa biru navy modern
+                  Menyesuaikan otomatis antara Gelap dan Terang sesuai setelan OS.
                 </p>
-              </div>
-
-              <div className="mt-4 flex items-center gap-1.5 border-t border-border pt-3">
-                <span
-                  className="h-3 w-3 rounded-full bg-[#0B1120] border border-slate-700"
-                  title="#0B1120"
-                />
-                <span
-                  className="h-3 w-3 rounded-full bg-[#0F172A] border border-slate-700"
-                  title="#0F172A"
-                />
-                <span
-                  className="h-3 w-3 rounded-full bg-[#06B6D4]"
-                  title="Cyan Accent"
-                />
-                <span className="ml-auto text-[10px] text-muted-foreground">
-                  Default DNA AI
-                </span>
               </div>
             </button>
 
-            {/* Gelap (Hitam OLED) */}
             <button
               type="button"
               onClick={() => handleThemeChange("dark")}
-              className={`relative flex flex-col justify-between rounded-2xl border p-5 text-left transition duration-200 ${
+              className={`relative flex flex-col justify-between rounded-md border p-5 text-left transition ${
                 theme === "dark"
-                  ? "border-cyan-500 bg-cyan-500/10 ring-2 ring-cyan-500/20 shadow-lg shadow-cyan-500/5"
-                  : "border-border bg-secondary/50 hover:border-cyan-500/50 hover:bg-secondary"
+                  ? "border-primary bg-secondary"
+                  : "border-border bg-background hover:bg-accent"
               }`}
             >
               <div className="flex items-start justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-400">
-                  <Moon size={22} />
+                <div className="flex h-11 w-11 items-center justify-center rounded-md border border-border bg-card text-primary">
+                  <Moon size={20} />
                 </div>
                 {theme === "dark" && (
-                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-cyan-500 text-white">
+                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground">
                     <Check size={14} className="stroke-[3]" />
                   </div>
                 )}
               </div>
 
               <div className="mt-4">
-                <div className="flex items-center gap-2">
-                  <h3 className="font-semibold text-foreground">Gelap</h3>
-                  <span className="rounded-md bg-zinc-800 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-300">
-                    OLED Black
-                  </span>
-                </div>
+                <h3 className="font-semibold text-foreground">Gelap (Matte Carbon)</h3>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Hitam pekat minimalis, hemat daya dan nyaman di mata
+                  Latar arang gelap matte dengan aksen Signal Vermilion.
                 </p>
-              </div>
-
-              <div className="mt-4 flex items-center gap-1.5 border-t border-border pt-3">
-                <span
-                  className="h-3 w-3 rounded-full bg-black border border-zinc-700"
-                  title="Pure Black"
-                />
-                <span
-                  className="h-3 w-3 rounded-full bg-zinc-900 border border-zinc-700"
-                  title="Zinc 900"
-                />
-                <span
-                  className="h-3 w-3 rounded-full bg-[#06B6D4]"
-                  title="Cyan Accent"
-                />
-                <span className="ml-auto text-[10px] text-muted-foreground">
-                  Pitch Black
-                </span>
               </div>
             </button>
 
-            {/* Terang (Clean White) */}
             <button
               type="button"
               onClick={() => handleThemeChange("light")}
-              className={`relative flex flex-col justify-between rounded-2xl border p-5 text-left transition duration-200 ${
+              className={`relative flex flex-col justify-between rounded-md border p-5 text-left transition ${
                 theme === "light"
-                  ? "border-cyan-500 bg-cyan-500/10 ring-2 ring-cyan-500/20 shadow-lg shadow-cyan-500/5"
-                  : "border-border bg-secondary/50 hover:border-cyan-500/50 hover:bg-secondary"
+                  ? "border-primary bg-secondary"
+                  : "border-border bg-background hover:bg-accent"
               }`}
             >
               <div className="flex items-start justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400">
-                  <Sun size={22} />
+                <div className="flex h-11 w-11 items-center justify-center rounded-md border border-border bg-card text-primary">
+                  <Sun size={20} />
                 </div>
                 {theme === "light" && (
-                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-cyan-500 text-white">
+                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground">
                     <Check size={14} className="stroke-[3]" />
                   </div>
                 )}
               </div>
 
               <div className="mt-4">
-                <div className="flex items-center gap-2">
-                  <h3 className="font-semibold text-foreground">Terang</h3>
-                  <span className="rounded-md bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
-                    Clean White
-                  </span>
-                </div>
+                <h3 className="font-semibold text-foreground">Terang (Warm Stone)</h3>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Latar putih bersih dan cerah dengan kontras tinggi
+                  Latar kertas batu hangat bersih dengan kontras baca tinggi.
                 </p>
-              </div>
-
-              <div className="mt-4 flex items-center gap-1.5 border-t border-border pt-3">
-                <span
-                  className="h-3 w-3 rounded-full bg-white border border-slate-300"
-                  title="White"
-                />
-                <span
-                  className="h-3 w-3 rounded-full bg-slate-100 border border-slate-300"
-                  title="Slate 100"
-                />
-                <span
-                  className="h-3 w-3 rounded-full bg-[#0891B2]"
-                  title="Cyan Accent"
-                />
-                <span className="ml-auto text-[10px] text-muted-foreground">
-                  Light Mode
-                </span>
               </div>
             </button>
           </div>
         </section>
 
-        {/* =========================================================
-            SECTION 2: PROFILE USER (DENGAN TIKTOK LIVE / BIASA BACKGROUND)
-            ========================================================= */}
-        <section className="relative overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-sm lg:p-6 transition-all">
-          {/* TIKTOK STYLE PROFILE COVER / BANNER */}
+        {/* SECTION 2: PROFILE USER */}
+        <section className="relative overflow-hidden rounded-lg border border-border bg-card p-5 lg:p-6">
           {bannerConfig.enabled && (
-            <div className="relative -mx-5 -mt-5 mb-6 lg:-mx-6 lg:-mt-6 group">
+            <div className="group relative -mx-5 -mt-5 mb-6 lg:-mx-6 lg:-mt-6">
               <ProfileBannerView
                 config={bannerConfig}
-                className="h-36 sm:h-44 md:h-48 w-full"
+                className="h-36 w-full sm:h-44 md:h-48"
               />
 
-              {/* Tombol Ganti Background Langsung dari Banner lewat File Explorer */}
-              <label className="absolute bottom-3 right-3 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/60 hover:bg-black/80 border border-white/20 backdrop-blur-md text-xs font-semibold text-white shadow-lg cursor-pointer transition active:scale-95">
-                <ImageIcon size={13} className="text-cyan-400" />
+              <label className="absolute bottom-3 right-3 flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground shadow-md transition hover:bg-accent">
+                <ImageIcon size={14} className="text-primary" />
                 <span>Ganti Background</span>
                 <input
                   type="file"
@@ -612,33 +533,31 @@ export default function SettingsPage() {
 
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-400 shrink-0">
-                <UserIcon size={22} />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-secondary text-primary">
+                <UserIcon size={20} />
               </div>
               <div>
                 <h2 className="text-lg font-bold text-foreground lg:text-xl">
-                  Profil Pengguna
+                  Profil Akun Gmail
                 </h2>
                 <p className="text-xs text-muted-foreground sm:text-sm">
-                  Kelola informasi nama dan foto profil akun Anda.
+                  Kelola nama tampilan dan foto profil akun Gmail terhubung.
                 </p>
               </div>
             </div>
 
-            {/* Tombol Kustomisasi Background */}
             <button
               type="button"
               onClick={() => setBannerCustomizerOpen(true)}
-              className="flex items-center gap-2 rounded-xl border border-cyan-500/40 bg-gradient-to-r from-cyan-500/15 to-blue-500/15 px-3.5 py-2 text-xs font-semibold text-cyan-300 hover:border-cyan-400 hover:bg-cyan-500/25 transition active:scale-95 shadow-sm cursor-pointer"
+              className="flex min-h-[44px] items-center gap-2 rounded-md border border-border bg-secondary px-3.5 py-2 text-xs font-semibold text-foreground transition hover:bg-accent"
             >
-              <Sparkles size={14} className="text-cyan-400" />
+              <Sliders size={14} className="text-primary" />
               <span>Kustomisasi Background</span>
             </button>
           </div>
 
           <div className="flex flex-col items-center gap-6 sm:flex-row">
-            {/* Profile Avatar (Mendukung Foto Biasa & Live Video Gaya TikTok) */}
-            <div className="relative h-[96px] w-[96px] overflow-hidden rounded-full border-2 border-cyan-500/40 shadow-md bg-slate-900 shrink-0">
+            <div className="relative h-[96px] w-[96px] shrink-0 overflow-hidden rounded-full border-2 border-primary bg-secondary">
               <ProfileAvatar
                 src={profileImage}
                 alt="Profile"
@@ -648,22 +567,19 @@ export default function SettingsPage() {
               />
             </div>
 
-            {/* User Info */}
             <div className="w-full min-w-0 sm:w-auto">
               <h3 className="text-xl font-semibold text-foreground">
-                {name || "User"}
+                {name || "Pengguna"}
               </h3>
-              <p className="w-full break-all text-sm text-muted-foreground">
+              <p className="w-full break-all font-mono text-sm text-muted-foreground">
                 {session?.user?.email}
               </p>
-              <div className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-cyan-500/10 px-2 py-1 text-xs font-medium text-cyan-400">
-                <Sparkles size={12} />
-                DNA AI Member
-              </div>
+              <p className="mt-1.5 text-xs font-medium text-primary">
+                Terautentikasi via Google Sign-In
+              </p>
             </div>
           </div>
 
-          {/* Change Name */}
           <div className="mt-6 border-t border-border pt-5">
             <label
               htmlFor="profile-name"
@@ -680,28 +596,27 @@ export default function SettingsPage() {
                 onChange={(e) => setName(e.target.value)}
                 maxLength={50}
                 placeholder="Masukkan nama Anda"
-                className="w-full rounded-xl border border-border bg-input px-4 py-2.5 text-foreground outline-none transition focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 text-sm"
+                className="min-h-[44px] w-full rounded-md border border-border bg-input px-4 py-2 text-sm text-foreground outline-none transition focus:border-primary"
               />
 
               <button
                 type="button"
                 onClick={saveName}
                 disabled={savingName || !name.trim()}
-                className="shrink-0 rounded-xl bg-cyan-500 px-5 py-2.5 font-medium text-white transition hover:bg-cyan-600 disabled:cursor-not-allowed disabled:opacity-50 text-sm w-full sm:w-auto"
+                className="min-h-[44px] w-full shrink-0 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-95 disabled:opacity-50 sm:w-auto"
               >
                 {savingName ? "Menyimpan..." : "Simpan Nama"}
               </button>
             </div>
           </div>
 
-          {/* Upload Photo (Mendukung Foto Biasa & Live Video TikTok Style) */}
           <div className="mt-5 border-t border-border pt-5">
-            <div className="flex flex-wrap items-center justify-between gap-1 mb-2">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-1">
               <label className="block text-sm font-medium text-foreground">
                 Ganti Foto Profil
               </label>
-              <span className="text-[11px] text-cyan-400 font-medium">
-                Bisa Foto Biasa atau Video LIVE TikTok
+              <span className="text-xs text-muted-foreground">
+                Mendukung gambar JPG/PNG maupun video singkat
               </span>
             </div>
 
@@ -712,38 +627,31 @@ export default function SettingsPage() {
                 onChange={(e) => {
                   setSelectedImage(e.target.files?.[0] ?? null);
                 }}
-                className="text-sm text-muted-foreground file:mr-3 file:rounded-xl file:border file:border-border file:bg-secondary file:px-3 file:py-2 file:text-xs file:font-semibold file:text-foreground hover:file:bg-accent cursor-pointer w-full"
+                className="w-full cursor-pointer text-sm text-muted-foreground file:mr-3 file:rounded-md file:border file:border-border file:bg-secondary file:px-3 file:py-2 file:text-xs file:font-semibold file:text-foreground hover:file:bg-accent"
               />
 
               <button
                 type="button"
                 onClick={uploadPhoto}
                 disabled={uploading || !selectedImage}
-                className="shrink-0 rounded-xl bg-cyan-500 px-5 py-2.5 font-medium text-white transition hover:bg-cyan-600 disabled:cursor-not-allowed disabled:opacity-50 text-sm w-full sm:w-auto"
+                className="min-h-[44px] w-full shrink-0 rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-95 disabled:opacity-50 sm:w-auto"
               >
                 {uploading ? "Mengunggah..." : "Upload Foto / Video"}
               </button>
             </div>
 
             {selectedImage && (
-              <p className="mt-2 text-xs text-cyan-400 flex items-center gap-1.5">
+              <p className="mt-2 text-xs text-foreground">
                 <span className="font-semibold">File siap diunggah:</span> {selectedImage.name}
-                <span className="rounded bg-cyan-500/20 px-1.5 py-0.2 text-[10px] text-cyan-300 font-bold">
-                  {selectedImage.type.startsWith("video/") ? "🎬 VIDEO LIVE TIKTOK" : "📷 FOTO BIASA"}
-                </span>
               </p>
             )}
           </div>
 
-          {/* Upload Background Profil Langsung dari File Explorer / Galeri HP (Foto Bebas / Live Video) */}
           <div className="mt-5 border-t border-border pt-5">
-            <div className="flex flex-wrap items-center justify-between gap-1 mb-2">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-1">
               <label className="block text-sm font-medium text-foreground">
                 Ganti Background Profil
               </label>
-              <span className="text-[11px] text-cyan-400 font-medium">
-                Pilih foto bebas dari Galeri/Explorer HP (sepak bola, dll.) atau video live
-              </span>
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -754,76 +662,68 @@ export default function SettingsPage() {
                   const file = e.target.files?.[0];
                   if (file) handleDirectBackgroundFile(file);
                 }}
-                className="text-sm text-muted-foreground file:mr-3 file:rounded-xl file:border file:border-border file:bg-secondary file:px-3 file:py-2 file:text-xs file:font-semibold file:text-foreground hover:file:bg-accent cursor-pointer w-full"
+                className="w-full cursor-pointer text-sm text-muted-foreground file:mr-3 file:rounded-md file:border file:border-border file:bg-secondary file:px-3 file:py-2 file:text-xs file:font-semibold file:text-foreground hover:file:bg-accent"
               />
 
               <button
                 type="button"
                 onClick={() => setBannerCustomizerOpen(true)}
-                className="shrink-0 flex items-center justify-center gap-1.5 rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-4 py-2.5 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20 transition active:scale-95 w-full sm:w-auto"
+                className="flex min-h-[44px] w-full shrink-0 items-center justify-center gap-1.5 rounded-md border border-border bg-secondary px-4 py-2 text-xs font-semibold text-foreground transition hover:bg-accent sm:w-auto"
               >
-                <Sliders size={13} />
-                <span>Pilih Efek Animasi & Preset</span>
+                <Sliders size={14} />
+                <span>Pilih Preset</span>
               </button>
             </div>
 
             {bannerUploading && (
-              <p className="mt-2 text-xs text-cyan-400 animate-pulse">
+              <p className="mt-2 text-xs text-primary">
                 Sedang memproses dan menyimpan background...
               </p>
             )}
           </div>
         </section>
 
-        {/* =========================================================
-            SECTION 3: PREFERENCES
-            ========================================================= */}
-        <section className="rounded-2xl border border-border bg-card p-5 shadow-sm lg:p-6">
+        {/* SECTION 3: PREFERENCES */}
+        <section className="rounded-lg border border-border bg-card p-5 lg:p-6">
           <div className="mb-6 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-400">
-              <Bell size={22} />
+            <div className="flex h-10 w-10 items-center justify-center rounded-md border border-border bg-secondary text-primary">
+              <Bell size={20} />
             </div>
             <div>
               <h2 className="text-lg font-bold text-foreground lg:text-xl">
                 Preferensi Aplikasi
               </h2>
               <p className="text-xs text-muted-foreground sm:text-sm">
-                Atur perilaku sistem notifikasi dan interaksi workspace.
+                Atur notifikasi dan perilaku workspace.
               </p>
             </div>
           </div>
 
-          <div className="space-y-4">
-            {/* DNA Companion (Karakter Kecil Maskot) */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-cyan-500/30 bg-cyan-500/5 p-4 transition-all">
+          <div className="space-y-3">
+            <div className="flex flex-col justify-between gap-3 rounded-md border border-border bg-secondary p-4 sm:flex-row sm:items-center">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
-                  <Bot size={22} />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-card text-primary">
+                  <Bot size={20} />
                 </div>
                 <div>
-                  <div className="flex items-center gap-2">
-                    <h3 className="font-semibold text-foreground">
-                      Karakter Kecil (DNA Companion)
-                    </h3>
-                    <span className="rounded-md bg-cyan-500/20 px-2 py-0.5 text-[10px] font-bold text-cyan-300 border border-cyan-500/30">
-                      INTERAKTIF
-                    </span>
-                  </div>
-                  <p className="text-xs text-muted-foreground sm:text-sm mt-0.5">
-                    Tampilkan maskot kecil interaktif dengan logo DNA AI yang bisa dikustomisasi di layar.
+                  <h3 className="font-semibold text-foreground">
+                    Asisten Mini (DNA Companion)
+                  </h3>
+                  <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
+                    Tampilkan pintasan karakter kecil di sudut layar.
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 self-end sm:self-auto shrink-0">
+              <div className="flex shrink-0 items-center gap-3 self-end sm:self-auto">
                 {companionEnabled && (
                   <button
                     type="button"
                     onClick={() => openCompanionCustomizer()}
-                    className="flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/20 transition active:scale-95 cursor-pointer"
+                    className="flex min-h-[38px] items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground transition hover:bg-accent"
                   >
                     <Sliders size={13} />
-                    <span>Kustomisasi Gaya</span>
+                    <span>Atur Gaya</span>
                   </button>
                 )}
 
@@ -831,142 +731,121 @@ export default function SettingsPage() {
                   type="checkbox"
                   checked={companionEnabled}
                   onChange={(e) => handleToggleCompanion(e.target.checked)}
-                  className="h-5 w-5 accent-cyan-500 cursor-pointer"
-                  title="Aktifkan / Nonaktifkan Karakter Kecil"
+                  className="h-5 w-5 accent-[var(--primary)] cursor-pointer"
+                  aria-label="Aktifkan DNA Companion"
                 />
               </div>
             </div>
 
-            {/* Notifications */}
-            <div className="flex items-center justify-between rounded-xl border border-border bg-secondary/40 p-4">
-
+            <div className="flex items-center justify-between rounded-md border border-border bg-secondary p-4">
               <div>
-                <h3 className="font-medium text-foreground">
-                  Notifikasi Toast
-                </h3>
+                <h3 className="font-medium text-foreground">Notifikasi Toast</h3>
                 <p className="text-xs text-muted-foreground sm:text-sm">
-                  Tampilkan notifikasi toast untuk setiap aksi atau hasil fitur AI.
+                  Tampilkan notifikasi status saat aksi AI selesai.
                 </p>
               </div>
-
               <input
                 type="checkbox"
                 checked={notification}
                 onChange={(e) =>
                   handlePreferenceChange("notifications", e.target.checked)
                 }
-                className="h-5 w-5 accent-cyan-500"
+                aria-label="Aktifkan notifikasi toast"
+                className="h-5 w-5 accent-[var(--primary)] cursor-pointer"
               />
             </div>
 
-            {/* Animations */}
-            <div className="flex items-center justify-between rounded-xl border border-border bg-secondary/40 p-4">
+            <div className="flex items-center justify-between rounded-md border border-border bg-secondary p-4">
               <div>
-                <h3 className="font-medium text-foreground">
-                  Animasi UI
-                </h3>
+                <h3 className="font-medium text-foreground">Transisi UI</h3>
                 <p className="text-xs text-muted-foreground sm:text-sm">
-                  Aktifkan efek transisi dan animasi interaktif pada komponen.
+                  Aktifkan transisi antar-tampilan secara halus.
                 </p>
               </div>
-
               <input
                 type="checkbox"
                 checked={animations}
                 onChange={(e) =>
                   handlePreferenceChange("animations", e.target.checked)
                 }
-                className="h-5 w-5 accent-cyan-500"
+                aria-label="Aktifkan animasi UI"
+                className="h-5 w-5 accent-[var(--primary)] cursor-pointer"
               />
             </div>
 
-            {/* Auto Save */}
-            <div className="flex items-center justify-between rounded-xl border border-border bg-secondary/40 p-4">
+            <div className="flex items-center justify-between rounded-md border border-border bg-secondary p-4">
               <div>
-                <h3 className="font-medium text-foreground">
-                  Simpan Riwayat Otomatis
-                </h3>
+                <h3 className="font-medium text-foreground">Simpan Riwayat Otomatis</h3>
                 <p className="text-xs text-muted-foreground sm:text-sm">
-                  Simpan otomatis sesi prompt dan percakapan ke riwayat akun.
+                  Simpan sesi prompt dan jawaban ke riwayat akun Gmail kamu.
                 </p>
               </div>
-
               <input
                 type="checkbox"
                 checked={autoSave}
                 onChange={(e) =>
                   handlePreferenceChange("autoSave", e.target.checked)
                 }
-                className="h-5 w-5 accent-cyan-500"
+                aria-label="Simpan riwayat otomatis"
+                className="h-5 w-5 accent-[var(--primary)] cursor-pointer"
               />
             </div>
           </div>
         </section>
 
-        {/* =========================================================
-            SECTION 4: PRIVACY
-            ========================================================= */}
-        <section className="rounded-2xl border border-border bg-card p-5 shadow-sm lg:p-6">
-          <div className="mb-4 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-400">
-              <Shield size={22} />
+        {/* SECTION 4: PRIVACY */}
+        <section className="rounded-lg border border-border bg-card p-5 lg:p-6">
+          <div className="mb-3 flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-md border border-border bg-secondary text-primary">
+              <Shield size={20} />
             </div>
             <div>
               <h2 className="text-lg font-bold text-foreground lg:text-xl">
-                Keamanan & Privasi
+                Keamanan & Akun Gmail
               </h2>
               <p className="text-xs text-muted-foreground sm:text-sm">
-                Perlindungan data dan kerahasiaan prompt AI Anda.
+                Data percakapan dipisahkan per akun Google yang masuk.
               </p>
             </div>
           </div>
 
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Semua prompt teks, gambar, dan kode yang dihasilkan dienkripsi secara aman dan hanya dapat diakses melalui akun Anda. Kami mematuhi standar privasi data tertinggi untuk melindungi seluruh materi kreatif Anda.
+            Prompt, gambar, dan riwayat terkait hanya terhubung ke akun Gmail yang terautentikasi melalui Google OAuth. Untuk berpindah ke akun teman atau akun lain di perangkat ini, gunakan tombol Keluar / Ganti Akun Gmail.
           </p>
         </section>
 
-        {/* =========================================================
-            SECTION: LOGOUT KHUSUS HP (ANDROID & IOS)
-            Hanya tampil di layar HP/smartphone (lg:hidden), laptop tetap biarin
-            ========================================================= */}
-        <section className="block lg:hidden rounded-2xl border border-red-500/20 bg-red-500/5 p-5 shadow-sm">
+        {/* SECTION: LOGOUT */}
+        <section className="rounded-lg border border-border bg-card p-5">
           <div className="mb-4 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/10 text-red-400">
-              <LogOut size={22} />
+            <div className="flex h-10 w-10 items-center justify-center rounded-md border border-border bg-secondary text-primary">
+              <LogOut size={18} />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-red-400">
-                Keluar Akun
+              <h2 className="text-lg font-bold text-foreground">
+                Keluar / Ganti Akun Gmail
               </h2>
               <p className="text-xs text-muted-foreground">
-                Keluar dari sesi akun DNA AI pada perangkat smartphone ini.
+                Akhiri sesi di perangkat ini lalu pilih akun Gmail lain.
               </p>
             </div>
           </div>
 
           <button
             type="button"
-            onClick={() =>
-              signOut({
-                callbackUrl: "/login",
-              })
-            }
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-red-500 active:scale-[0.98] cursor-pointer touch-manipulation"
+            onClick={() => signOut({ callbackUrl: "/login" })}
+            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-95 sm:w-auto"
           >
-            <LogOut size={18} />
-            <span>Keluar dari Akun</span>
+            <LogOut size={16} />
+            <span>Keluar & Pilih Akun Gmail</span>
           </button>
         </section>
 
-        {/* =========================================================
-            BOTTOM NAVIGATION
-            ========================================================= */}
+        {/* BOTTOM NAVIGATION */}
         <div className="flex justify-end pt-2">
           <button
             type="button"
             onClick={() => router.push("/ai-assistant")}
-            className="rounded-xl border border-cyan-500 px-6 py-3 font-medium text-cyan-400 transition hover:bg-cyan-500 hover:text-white"
+            className="min-h-[44px] rounded-md border border-border bg-card px-6 py-2.5 text-sm font-semibold text-foreground transition hover:bg-accent"
           >
             Kembali ke AI Asisten
           </button>

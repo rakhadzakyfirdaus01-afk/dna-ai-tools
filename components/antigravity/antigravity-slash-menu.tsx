@@ -11,7 +11,7 @@ import {
   BookOpen,
   Zap,
   ChevronRight,
-  Sparkles,
+  Terminal,
 } from "lucide-react";
 import {
   ANTIGRAVITY_SLASH_COMMANDS,
@@ -75,19 +75,19 @@ export function AntigravitySlashMenu({
   return (
     <div
       ref={menuRef}
-      className="absolute bottom-full left-0 z-50 mb-2 w-full max-w-md overflow-hidden rounded-2xl border border-cyan-500/30 bg-slate-900/95 p-2 shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-bottom-2 duration-150"
+      className="absolute bottom-full left-0 z-50 mb-2 w-full max-w-md overflow-hidden rounded-lg border border-border bg-card p-2 shadow-xl"
     >
-      <div className="flex items-center justify-between border-b border-slate-800/80 px-3 py-2 text-[11px] font-semibold tracking-wide text-cyan-400">
+      <div className="flex items-center justify-between border-b border-border px-3 py-2 text-xs font-semibold text-foreground">
         <div className="flex items-center gap-1.5">
-          <Sparkles size={13} className="text-cyan-400 animate-pulse" />
-          <span>ANTIGRAVITY SLASH COMMANDS</span>
+          <Terminal size={14} className="text-primary" aria-hidden="true" />
+          <span>Perintah Cepat (/slash)</span>
         </div>
-        <span className="text-[10px] text-slate-400 font-normal">
-          Gunakan ↑ ↓ dan Enter
+        <span className="text-[11px] font-normal text-muted-foreground">
+          Panah Atas/Bawah & Enter
         </span>
       </div>
 
-      <div className="mt-1 max-h-64 overflow-y-auto space-y-1 pr-0.5 custom-scrollbar">
+      <div className="mt-1 max-h-64 space-y-1 overflow-y-auto pr-0.5">
         {filteredCommands.map((item, idx) => {
           const Icon = ICON_MAP[item.iconName] || Zap;
           const isSelected = idx === selectedIndex % filteredCommands.length;
@@ -97,45 +97,31 @@ export function AntigravitySlashMenu({
               key={item.command}
               type="button"
               onClick={() => onSelect(item)}
-              className={`flex w-full items-center justify-between rounded-xl p-2.5 text-left transition ${
+              className={`flex min-h-[44px] w-full items-center justify-between rounded-md p-2.5 text-left transition ${
                 isSelected
-                  ? "bg-cyan-500/20 border border-cyan-500/40 text-cyan-100 shadow-sm"
-                  : "hover:bg-slate-800/60 text-slate-300 border border-transparent"
+                  ? "border border-primary bg-secondary text-foreground"
+                  : "border border-transparent text-foreground hover:bg-accent"
               }`}
             >
-              <div className="flex items-start gap-2.5 min-w-0">
-                <div
-                  className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${
-                    isSelected
-                      ? "border-cyan-400/50 bg-cyan-500/30 text-cyan-200"
-                      : "border-slate-700 bg-slate-800/80 text-cyan-400"
-                  }`}
-                >
-                  <Icon size={14} />
+              <div className="flex min-w-0 items-center gap-2.5">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-border bg-background text-primary">
+                  <Icon size={15} aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-cyan-300">
+                    <span className="font-mono text-xs font-bold text-primary">
                       {item.command}
                     </span>
-                    <span className="text-xs font-semibold text-slate-200">
+                    <span className="truncate text-xs font-semibold text-card-foreground">
                       {item.label}
                     </span>
-                    <span className="rounded bg-slate-800 border border-slate-700/60 px-1.5 py-0.2 text-[9px] text-cyan-400/90 font-mono">
-                      {item.badge}
-                    </span>
                   </div>
-                  <p className="mt-0.5 text-[11px] text-slate-400 line-clamp-1">
+                  <p className="truncate text-[11px] text-muted-foreground">
                     {item.description}
                   </p>
                 </div>
               </div>
-              <ChevronRight
-                size={14}
-                className={`shrink-0 ml-2 transition ${
-                  isSelected ? "text-cyan-400 translate-x-0.5" : "text-slate-600"
-                }`}
-              />
+              <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-muted-foreground" />
             </button>
           );
         })}

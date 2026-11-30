@@ -3,7 +3,7 @@ import { ToolRegistry, ToolResult } from "./tools/registry";
 import { TaskStateManager, TaskState } from "./task-state";
 import { ProjectMemory } from "./memory";
 import { SUBAGENT_PERSONAS } from "./agents/personas";
-import { resolveModelCandidates, type AIModelId } from "@/lib/ai-models";
+import { resolveModelCandidates, isModelFallbackError, type AIModelId } from "@/lib/ai-models";
 import { TaskPlanner } from "./planner/task-planner";
 import { AgentCoordinator } from "./coordinator/agent-coordinator";
 
@@ -31,6 +31,12 @@ export interface OrchestrationResult {
 export class AntigravityOrchestrator {
   private static ai = new GoogleGenAI({
     apiKey: getApiKey(),
+    httpOptions: {
+      timeout: 14000,
+      retryOptions: {
+        attempts: 1,
+      },
+    },
   });
 
   public static async executeAutonomousGoal(
@@ -113,12 +119,25 @@ INSTRUKSI PROTOKOL OTONOM GOOGLE ANTIGRAVITY (STAGE 10 CAPABILITY):
 
     let finalAnswer = "";
     let iteration = 0;
-    const maxIterations = 8;
+    const isVercel = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+    const maxIterations = isVercel ? 3 : 6;
+    const maxWallMs = isVercel ? 24000 : 45000;
+    const startTime = Date.now();
     const modelCandidates = resolveModelCandidates(modelId);
-    const activeModel = modelCandidates[0] || "gemini-2.5-flash";
 
     try {
       while (iteration < maxIterations) {
+        if (Date.now() - startTime > maxWallMs) {
+          finalAnswer =
+            finalAnswer ||
+            `Eksekusi agen dihentikan lebih awal setelah ${iteration} langkah untuk mencegah timeout server. Silakan lanjutkan atau sederhanakan instruksi Anda.`;
+          await TaskStateManager.updateTask(task.taskId, {
+            status: "completed",
+            finalReport: finalAnswer,
+          });
+          break;
+        }
+
         // Cek apakah ada pembatalan tugas dari pengguna
         const currentTaskState = await TaskStateManager.getTask(task.taskId);
         if (currentTaskState?.cancelRequested) {
@@ -136,15 +155,31 @@ INSTRUKSI PROTOKOL OTONOM GOOGLE ANTIGRAVITY (STAGE 10 CAPABILITY):
         await TaskStateManager.updateTask(task.taskId, { iterationCount: iteration });
 
       try {
-        // Panggil Gemini model dengan function declarations
-        const response = await this.ai.models.generateContent({
-          model: activeModel,
-          contents: currentConversationHistory,
-          config: {
-            temperature: 0.2,
-            tools: [{ functionDeclarations: toolsDeclarations as any }],
-          },
-        });
+        let response: any = null;
+        let lastModelError: unknown = null;
+
+        for (const candidateModel of modelCandidates) {
+          try {
+            response = await this.ai.models.generateContent({
+              model: candidateModel,
+              contents: currentConversationHistory,
+              config: {
+                temperature: 0.2,
+                tools: [{ functionDeclarations: toolsDeclarations as any }],
+              },
+            });
+            break;
+          } catch (modelErr) {
+            lastModelError = modelErr;
+            if (!isModelFallbackError(modelErr)) {
+              throw modelErr;
+            }
+          }
+        }
+
+        if (!response) {
+          throw lastModelError || new Error("Semua model AI tidak merespons.");
+        }
 
         const candidate = response.candidates?.[0];
         const content = candidate?.content;

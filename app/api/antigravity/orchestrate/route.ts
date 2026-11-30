@@ -119,14 +119,19 @@ export async function POST(req: Request) {
     const encoder = new TextEncoder();
     const stream = new ReadableStream({
       async start(controller) {
-        // Kirim keepalive setiap 4 detik agar Vercel tidak timeout
+        // Kirim sinyal awal agar koneksi HTTP segera terbuka di Vercel
+        try {
+          controller.enqueue(encoder.encode(": connected\n\n"));
+        } catch {}
+
+        // Kirim keepalive setiap 2.5 detik agar Vercel tidak timeout
         const keepalive = setInterval(() => {
           try {
             controller.enqueue(encoder.encode(": keepalive\n\n"));
           } catch {
             clearInterval(keepalive);
           }
-        }, 4000);
+        }, 2500);
 
         try {
           const result = await AntigravityOrchestrator.executeAutonomousGoal(

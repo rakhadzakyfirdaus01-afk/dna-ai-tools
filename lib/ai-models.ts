@@ -2,24 +2,24 @@ export const AUTO_MODEL = "auto" as const;
 
 export const AI_MODELS = [
   {
-    id: "gemini-3.6-flash",
-    name: "Gemini 3.6 Flash",
+    id: "gemini-2.5-flash",
+    name: "Gemini 2.5 Flash",
   },
   {
-    id: "gemini-3.5-flash",
-    name: "Gemini 3.5 Flash",
+    id: "gemini-3-flash-preview",
+    name: "Gemini 3 Flash Preview",
   },
   {
-    id: "gemini-3.5-flash-lite",
-    name: "Gemini 3.5 Flash Lite",
+    id: "gemini-2.5-pro",
+    name: "Gemini 2.5 Pro",
   },
   {
     id: "gemini-3.1-flash-lite",
     name: "Gemini 3.1 Flash Lite",
   },
   {
-    id: "gemini-2.5-flash",
-    name: "Gemini 2.5 Flash",
+    id: "gemini-2.5-flash-lite",
+    name: "Gemini 2.5 Flash Lite",
   },
 ] as const;
 
@@ -49,19 +49,19 @@ export function getActualModelId(
 
 /**
  * Mendapatkan urutan model kandidat untuk dicoba.
- * - Jika model = "auto": mencoba model dari yang paling stabil (gemini-2.5-flash, gemini-3.5-flash, dst).
- * - Jika user memilih model spesifik (misal gemini-3.5-flash): model tersebut dicoba PERTAMA KALI.
+ * - Jika model = "auto": mencoba model dari yang paling stabil dan mendukung Google Search (gemini-2.5-flash terlebih dahulu).
+ * - Jika user memilih model spesifik: model tersebut dicoba PERTAMA KALI.
  *   Jika kuota habis atau error, otomatis fallback ke model lainnya.
  */
 export function resolveModelCandidates(
   selectedModel?: AIModelId | string | null
 ): ActualAIModelId[] {
   const allActualModels: ActualAIModelId[] = [
-    "gemini-3.5-flash",
     "gemini-2.5-flash",
-    "gemini-3.5-flash-lite",
+    "gemini-3-flash-preview",
+    "gemini-2.5-pro",
     "gemini-3.1-flash-lite",
-    "gemini-3.6-flash",
+    "gemini-2.5-flash-lite",
   ];
 
   if (
@@ -153,14 +153,15 @@ export function isModelFallbackError(error: unknown): boolean {
     return true;
   }
 
-  // 4. Model Not Found / Unsupported / Deprecated (404, NOT_FOUND)
+  // 4. Model Not Found / Unsupported / Deprecated (404, NOT_FOUND, 400 INVALID_ARGUMENT for unsupported tool/model)
   if (
     parsedCode === 404 ||
     parsedStatus === "not_found" ||
     normalized.includes("404") ||
     normalized.includes("not found") ||
     normalized.includes("no longer available") ||
-    normalized.includes("not supported")
+    normalized.includes("not supported") ||
+    normalized.includes("does not support")
   ) {
     return true;
   }

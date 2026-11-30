@@ -248,8 +248,8 @@ export default function Page() {
   const [loading, setLoading] = useState(false);
   const [file, setFile] = useState<File | null>(null);
 
-  // DNA AI Agent Mode (Chat Mode vs Autonomous Agent Mode)
-  const [isAgentMode, setIsAgentMode] = useState<boolean>(true);
+  // DNA AI Agent Mode (hanya aktif eksplisit untuk perintah /goal atau /orchestrate)
+  const [isAgentMode, setIsAgentMode] = useState<boolean>(false);
   const [activeTaskId, setActiveTaskId] = useState<string>("");
 
   const [cameraOpen, setCameraOpen] = useState(false);
@@ -1814,18 +1814,44 @@ export default function Page() {
         }
 
         if (finalData) {
+          if (!finalData.finalAnswer && finalData.error) {
+            throw new Error(finalData.error);
+          }
           data = finalData;
           if (finalData.taskId) {
             setActiveTaskId(finalData.taskId);
           }
         } else {
-          try {
-            data = JSON.parse(buffer);
-          } catch {
-            throw new Error(
-              buffer.slice(0, 200) ||
-                (isEnglish ? "Invalid response from agent." : "Respon tidak valid dari agen.")
-            );
+          // Jika stream SSE agen terputus (misal timeout Vercel), fallback otomatis ke /api/ai-assistant
+          const cleanBuffer = buffer
+            .split("\n")
+            .filter((l) => l.trim() && !l.trim().startsWith(":"))
+            .join("\n")
+            .trim();
+
+          let parsedFallback: any = null;
+          if (cleanBuffer) {
+            try {
+              parsedFallback = JSON.parse(cleanBuffer);
+            } catch {}
+          }
+
+          if (parsedFallback) {
+            data = parsedFallback;
+          } else {
+            response = await fetch("/api/ai-assistant", {
+              method: "POST",
+              body: formData,
+            });
+            const fallbackRaw = await response.text();
+            try {
+              data = JSON.parse(fallbackRaw);
+            } catch {
+              throw new Error(
+                fallbackRaw.slice(0, 180) ||
+                  (isEnglish ? "Invalid response from agent." : "Respon tidak valid dari agen.")
+              );
+            }
           }
         }
       } else {
@@ -2278,7 +2304,7 @@ export default function Page() {
         )}
       </div>
 
-      {/* SIDEBAR FOOTER: BACK TO DASHBOARD & SETTINGS */}
+      {/* SIDEBAR FOOTER: BACK TO DASHBOARD, DOWNLOAD & SETTINGS */}
       <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 shrink-0">
         <button
           type="button"
@@ -2289,14 +2315,25 @@ export default function Page() {
           <Image src="/logo-dna.png" alt="DNA" width={16} height={16} className="object-contain" />
           <span className="font-medium text-slate-300">DNA Platform</span>
         </button>
-        <button
-          type="button"
-          onClick={() => router.push("/settings")}
-          className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-white transition"
-          title="Pengaturan Akun"
-        >
-          <Settings size={15} />
-        </button>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => router.push("/download")}
+            className="flex items-center gap-1 px-2 py-1.5 rounded-lg hover:bg-slate-800 hover:text-white transition"
+            title={isEnglish ? "Download DNA AI App" : "Unduh Aplikasi DNA AI"}
+          >
+            <Download size={14} />
+            <span>{isEnglish ? "Get App" : "Unduh"}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => router.push("/settings")}
+            className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-white transition"
+            title="Pengaturan Akun"
+          >
+            <Settings size={15} />
+          </button>
+        </div>
       </div>
     </div>
   );

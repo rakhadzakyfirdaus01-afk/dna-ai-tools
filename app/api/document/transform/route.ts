@@ -552,7 +552,7 @@ Format:
   const response =
     await ai.models.generateContent({
       model:
-        "gemini-3.6-flash",
+        "gemini-2.5-flash",
       contents:
         aiPrompt,
     });
@@ -2121,7 +2121,7 @@ export async function POST(
       await ai.models.generateContent(
         {
           model:
-            "gemini-3.6-flash",
+            "gemini-2.5-flash",
           contents: [
             {
               inlineData: {

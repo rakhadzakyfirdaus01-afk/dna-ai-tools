@@ -13,6 +13,7 @@ import {
   type AIModelId,
   type ActualAIModelId,
   resolveModelCandidates,
+  isModelFallbackError,
 } from "@/lib/ai-models";
 
 import { askDebugger, askAssistantWithWebSearch } from "@/lib/gemini-debugger";
@@ -238,26 +239,6 @@ function isModelUnavailable(error: unknown): boolean {
     message.includes("deadline expired") ||
     message.includes("operation was aborted") ||
     message.includes("aborterror")
-  );
-}
-
-function isModelFallbackError(error: unknown): boolean {
-  const parsed = parseApiError(error);
-  const message = (
-    parsed.message ||
-    (error instanceof Error ? error.message : String(error))
-  ).toLowerCase();
-
-  return (
-    isModelUnavailable(error) ||
-    parsed.code === 429 ||
-    parsed.status === "RESOURCE_EXHAUSTED" ||
-    message.includes("resource_exhausted") ||
-    message.includes("too many requests") ||
-    message.includes("rate limit") ||
-    message.includes("quota") ||
-    message.includes("exceeded your current quota") ||
-    message.includes("429")
   );
 }
 

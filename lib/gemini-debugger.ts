@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import { getLanguageInstruction } from "@/lib/language";
 import type { Locale } from "@/components/shared/language-provider";
-import { DEFAULT_AI_MODEL, type AIModelId, getActualModelId } from "@/lib/ai-models";
+import { DEFAULT_AI_MODEL, type AIModelId, getActualModelId, isModelFallbackError } from "@/lib/ai-models";
 import { generateVoiceAudio } from "@/lib/gemini-voice";
 import {
   shouldSearchWeb,
@@ -129,7 +129,7 @@ export async function askAssistantWithWebSearch(
   const ai = new GoogleGenAI({
     apiKey,
     httpOptions: {
-      timeout: 12000,
+      timeout: 18000,
       retryOptions: {
         attempts: 1,
       },
@@ -140,6 +140,28 @@ export async function askAssistantWithWebSearch(
     getLanguageInstruction(locale),
     `User:\n${cleanPrompt}`,
   ].join("\n\n");
+
+  const extractSearchPayload = (response: any) => {
+    const text = response.text?.trim() ?? "";
+    const cand = response.candidates?.[0];
+    const chunks = (cand as any)?.groundingMetadata?.groundingChunks || [];
+
+    const sources: WebSource[] = chunks
+      .map((chunk: any) => ({
+        title: chunk.web?.title || "Sumber Web",
+        url: chunk.web?.uri || "",
+      }))
+      .filter((s: WebSource) => Boolean(s.url));
+
+    const formattedSources = formatGroundingSources(sources, locale);
+    const fullText = text + (formattedSources ? formattedSources : "");
+
+    return {
+      text: fullText,
+      sources,
+      webSearchUsed: true,
+    };
+  };
 
   if (useWebSearch) {
     try {
@@ -154,26 +176,39 @@ export async function askAssistantWithWebSearch(
         },
       });
 
-      const text = response.text?.trim() ?? "";
-      const cand = response.candidates?.[0];
-      const chunks = (cand as any)?.groundingMetadata?.groundingChunks || [];
+      return extractSearchPayload(response);
+    } catch (searchError: any) {
+      const msg = String(searchError?.message || searchError || "").toLowerCase();
+      if (
+        actualModel !== "gemini-2.5-flash" &&
+        (msg.includes("404") ||
+          msg.includes("not found") ||
+          msg.includes("not supported") ||
+          msg.includes("tool"))
+      ) {
+        try {
+          const retrySearch = await ai.models.generateContent({
+            model: "gemini-2.5-flash",
+            contents,
+            config: {
+              systemInstruction: SYSTEM_PROMPT,
+              tools: [{ googleSearch: {} }],
+              temperature: 0.3,
+              maxOutputTokens: 8192,
+            },
+          });
+          return extractSearchPayload(retrySearch);
+        } catch (retryErr) {
+          if (isModelFallbackError(retryErr)) {
+            throw retryErr;
+          }
+        }
+      }
 
-      const sources: WebSource[] = chunks
-        .map((chunk: any) => ({
-          title: chunk.web?.title || "Sumber Web",
-          url: chunk.web?.uri || "",
-        }))
-        .filter((s: WebSource) => Boolean(s.url));
+      if (isModelFallbackError(searchError)) {
+        throw searchError;
+      }
 
-      const formattedSources = formatGroundingSources(sources, locale);
-      const fullText = text + (formattedSources ? formattedSources : "");
-
-      return {
-        text: fullText,
-        sources,
-        webSearchUsed: true,
-      };
-    } catch (searchError) {
       console.warn(
         "[Web Search] Grounding search failed, falling back to standard generation:",
         searchError

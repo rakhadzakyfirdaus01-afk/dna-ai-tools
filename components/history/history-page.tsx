@@ -643,7 +643,7 @@ export default function HistoryPage() {
 
       formData.append(
         "model",
-        "gemini-3.6-flash"
+        "gemini-2.5-flash"
       );
 
       formData.append(

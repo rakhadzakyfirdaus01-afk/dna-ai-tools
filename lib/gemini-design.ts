@@ -158,10 +158,9 @@ function getCandidateKeys(): string[] {
 }
 
 const CANDIDATE_MODELS = [
-  "gemini-3.5-flash",
+  "gemini-2.5-flash",
   "gemini-flash-lite-latest",
   "gemini-3-flash-preview",
-  "gemini-2.5-flash",
 ];
 
 export type DesignPromptOptions = {
